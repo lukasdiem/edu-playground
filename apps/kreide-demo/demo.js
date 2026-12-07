@@ -13,7 +13,7 @@ import { tonalPalette } from './vendor/hct.js';
   const T = {
     de: {
       skip: 'Zum Inhalt springen',
-      'nav.colors': 'Farben', 'nav.type': 'Schrift', 'nav.space': 'Abstände & Formen', 'nav.components': 'Komponenten',
+      'nav.logo': 'Logo', 'nav.colors': 'Farben', 'nav.type': 'Schrift', 'nav.space': 'Abstände & Formen', 'nav.components': 'Komponenten',
       'nav.catalog': 'Spielekatalog', 'nav.motion': 'Bewegung', 'nav.layout': 'Layout', 'nav.tune': 'Anpassen',
       'hero.kicker': 'Designsprache für Edu Playground · Entwurf 0.1', 'hero.title': 'Kreide',
       'hero.lead': 'Ruhige Flächen, lebendige Momente. Kreidestriche, die Heftecke und das Orange der Marille machen jedes Spiel wiedererkennbar. Probier die Aufgabe aus: so fühlen sich richtig und falsch an.',
@@ -22,6 +22,8 @@ import { tonalPalette } from './vendor/hct.js';
       'game.right': 'Richtig! {f}, gut überlegt.', 'game.wrong': 'Fast! Zähl zuerst alle Stücke, dann die belegten.',
       'game.pizza': 'Pizza mit {n} Stücken, {k} davon belegt', 'game.next': 'Nächste Pizza',
       back: 'Zurück', fullscreen: 'Vollbild', progress: 'Fortschritt', again: 'Nochmal', hintLabel: 'Tipp', checkLabel: 'Prüfen',
+      'logo.h': 'Logo: das Heft zwinkert', 'logo.p': 'Ein Heftblatt als Gesicht: ein Auge, ein Lächeln, und das Eselsohr zwinkert. Einfach genug für 16 px, freundlich genug für die Startseite. Fahr mit der Maus darüber oder tippe darauf.',
+      'logo.label': 'Kreide-Logo, zwinkert beim Antippen', 'logo.sizes': '64 · 32 · 16 px', 'logo.dark': 'Auf Dunkel', 'logo.mono': 'Einfarbig', 'logo.lockup': 'Mit Wortmarke', 'logo.tab': 'Als Favicon im Browser-Tab',
       'colors.h': 'Farben: Donau, Tafel, Marille',
       'colors.p': 'Jede Rolle zeigt hell und dunkel nebeneinander. Komponenten verwenden nur Rollen, nie Töne direkt. Marille ist der eine Akzent pro Bildschirm.',
       'colors.palettes': 'Tonpaletten', 'colors.subjects': 'Fächerfarben', light: 'Hell', dark: 'Dunkel',
@@ -69,7 +71,7 @@ import { tonalPalette } from './vendor/hct.js';
     },
     en: {
       skip: 'Skip to content',
-      'nav.colors': 'Color', 'nav.type': 'Type', 'nav.space': 'Space & shape', 'nav.components': 'Components',
+      'nav.logo': 'Logo', 'nav.colors': 'Color', 'nav.type': 'Type', 'nav.space': 'Space & shape', 'nav.components': 'Components',
       'nav.catalog': 'Game catalog', 'nav.motion': 'Motion', 'nav.layout': 'Layout', 'nav.tune': 'Tune',
       'hero.kicker': 'Design language for Edu Playground · draft 0.1', 'hero.title': 'Kreide',
       'hero.lead': 'Calm surfaces, lively moments. Chalk strokes, the dog-eared corner and the orange of an apricot make every game recognisable. Try the task: this is how right and wrong feel.',
@@ -78,6 +80,8 @@ import { tonalPalette } from './vendor/hct.js';
       'game.right': 'Right! {f}, well thought through.', 'game.wrong': 'Almost! Count all the slices first, then the ones with toppings.',
       'game.pizza': 'Pizza with {n} slices, {k} with toppings', 'game.next': 'Next pizza',
       back: 'Back', fullscreen: 'Fullscreen', progress: 'Progress', again: 'Again', hintLabel: 'Hint', checkLabel: 'Check',
+      'logo.h': 'Logo: the exercise book winks', 'logo.p': 'A sheet of an exercise book as a face: one eye, a smile, and the dog-ear winks. Simple enough for 16 px, friendly enough for the landing page. Hover or tap it.',
+      'logo.label': 'Kreide logo, winks when tapped', 'logo.sizes': '64 · 32 · 16 px', 'logo.dark': 'On dark', 'logo.mono': 'Single color', 'logo.lockup': 'With wordmark', 'logo.tab': 'As favicon in a browser tab',
       'colors.h': 'Color: Donau, Tafel, Marille',
       'colors.p': 'Each role shows light and dark side by side. Components only use roles, never tones directly. Marille is the one accent per screen.',
       'colors.palettes': 'Tonal palettes', 'colors.subjects': 'Subject colors', light: 'Light', dark: 'Dark',
@@ -445,6 +449,14 @@ import { tonalPalette } from './vendor/hct.js';
     for (const en of entries) if (en.isIntersecting) $$('.nav a').forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === '#' + en.target.id));
   }, { rootMargin: '-45% 0px -50% 0px' });
   $$('main > section[id]').forEach((s) => io.observe(s));
+
+  /* ------------------------------------------------------------------ logo */
+  const LOGO = $('.brand__mark').innerHTML;
+  const logo = (variant = 'color') => `<svg class="logo${variant === 'color' ? '' : ' logo--' + variant}" viewBox="0 0 32 32" aria-hidden="true">${LOGO}</svg>`;
+  $('#logo-hero').innerHTML = logo();
+  $('#logo-sizes').innerHTML = logo() + logo() + logo();
+  $$('[data-logo]').forEach((el) => { el.innerHTML = logo(el.dataset.logo); });
+  $('#logo-hero').addEventListener('click', () => replay($('#logo-hero .logo'), 'is-winking'));
 
   /* ------------------------------------------------------------------ boot */
   $$('[data-icon]').forEach((el) => { if (!el.innerHTML.trim()) el.innerHTML = icon(el.dataset.icon); });

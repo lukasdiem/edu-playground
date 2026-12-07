@@ -263,6 +263,23 @@ These make the product recognisable and keep it from looking generic.
 
 ---
 
+## 5a. Logo
+
+The mark is a page from an exercise book turned into a face: one round eye, a smile that lifts a little
+on the right, and the dog-ear in the top-right corner as the wink. Positive, simple, and built from the
+same Heftecke shape as the cards.
+
+| File | Use |
+|---|---|
+| [`brand/logo.svg`](packages/design-tokens/brand/logo.svg) | Default: Donau 40 page, Marille 70 wink, white eye and smile |
+| [`brand/logo-dark.svg`](packages/design-tokens/brand/logo-dark.svg) | On dark backgrounds: Donau 80 page, Marille 80 wink, Donau 20 ink |
+| [`brand/logo-mono.svg`](packages/design-tokens/brand/logo-mono.svg) | Single color (`currentColor`), e.g. on a primary surface or in print |
+| [`brand/favicon.svg`](packages/design-tokens/brand/favicon.svg) | Browser tab; switches to the dark variant with `prefers-color-scheme` |
+
+Rules: minimum size 16 px; keep clear space of a quarter of the mark's width; never rotate, outline or
+recolor the wink in anything but the accent (or the single color in the mono version). The wink may
+animate once on hover or tap (`spring-bouncy`, `duration-long-2`), never loop.
+
 ## 6. Iconography and illustration
 
 - Icons: **Material Symbols Rounded**, self-hosted as an SVG subset, weight 500, grade 0, optical size

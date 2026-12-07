@@ -78,6 +78,17 @@ test.describe('Kreide demo page', () => {
     await expect(sheet).toBeHidden();
   });
 
+  test('shows the winking logo and serves the favicon', async ({ page, request }) => {
+    await page.goto('/');
+    await expect(page.locator('#logo-hero .logo')).toBeVisible();
+    await page.locator('#logo-hero').click();
+    await expect(page.locator('#logo-hero .logo')).toHaveClass(/is-winking/);
+    const href = await page.locator('link[rel="icon"]').getAttribute('href');
+    const res = await request.get(href);
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toContain('svg');
+  });
+
   test('tuner recomputes palettes from a new seed', async ({ page }) => {
     await page.goto('/');
     const before = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--kr-donau-40').trim());
