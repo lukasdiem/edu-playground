@@ -1,0 +1,33 @@
+# Edu Playground
+
+Small educational games and apps for school students, in German and English. Everything runs in the
+browser, works offline after the first visit, and stores nothing about the player beyond the current
+browser tab. No sign-ups, no tracking.
+
+> Status: setting up. The first step defines the rules, architecture and design language; the code
+> skeleton follows.
+
+## Principles in one minute
+
+- **Learning is the game.** Students should want to keep playing.
+- **Deutsch und Englisch** by default.
+- **Any screen**, from phone to fullscreen projector.
+- **Privacy by design**: no accounts, no personal data, `sessionStorage` only, no third-party requests,
+  in line with DSGVO and Austrian law.
+- **Offline first**: one load, then play without internet.
+- **Tested**: every game and page has tests, and nothing ships unless they all pass.
+
+## Documentation
+
+| Document | What's in it |
+|---|---|
+| [CLAUDE.md](CLAUDE.md) | Standing project rules for contributors and AI agents |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Folder structure, technology choices, game manifest, decision log |
+| [docs/COMPLIANCE.md](docs/COMPLIANCE.md) | Austrian law, DSGVO, accessibility, future teacher dashboard |
+| [docs/TESTING.md](docs/TESTING.md) | Required tests and the test-change policy |
+| [docs/ADDING_A_GAME.md](docs/ADDING_A_GAME.md) | Step-by-step guide and game design checklist |
+| [STYLE_GUIDE.md](STYLE_GUIDE.md) | "Kreide" design language: color, type, spacing, motion |
+
+## License
+
+[MIT](LICENSE)
