@@ -267,8 +267,10 @@ These make the product recognisable and keep it from looking generic.
 
 ## 5a. Logo
 
-The mark is a page from an exercise book turned into a face: one round eye, a smile that lifts a little
-on the right, and the dog-ear in the top-right corner as the wink. Positive, simple, and built from the
+The mark is a page from an exercise book turned into a face: one round eye, a short soft smile set under
+the middle of the face (lifting slightly towards the wink), and the dog-ear in the top-right corner as
+the wink. The smile stays narrower than the gap between eye and wink and as heavy as the eye, so the
+face reads as friendly rather than a grin, even at 16 px. Positive, simple, and built from the
 same Heftecke shape as the cards.
 
 | File | Use |

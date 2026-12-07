@@ -23,7 +23,7 @@ import { tonalPalette } from './vendor/hct.js';
       'game.pizza': 'Pizza mit {n} Stücken, {k} davon belegt', 'game.next': 'Nächste Pizza',
       back: 'Zurück', fullscreen: 'Vollbild', progress: 'Fortschritt', again: 'Nochmal', hintLabel: 'Tipp', checkLabel: 'Prüfen',
       'logo.h': 'Logo: das Heft zwinkert', 'logo.p': 'Ein Heftblatt als Gesicht: ein Auge, ein Lächeln, und das Eselsohr zwinkert. Einfach genug für 16 px, freundlich genug für die Startseite. Fahr mit der Maus darüber oder tippe darauf.',
-      'logo.label': 'Kreide-Logo, zwinkert beim Antippen', 'logo.sizes': '64 · 32 · 16 px', 'logo.dark': 'Auf Dunkel', 'logo.mono': 'Einfarbig', 'logo.lockup': 'Mit Wortmarke', 'logo.tab': 'Als Favicon im Browser-Tab',
+      'logo.label': 'Kreide-Logo, zwinkert beim Antippen', 'logo.sizes': '64 · 32 · 16 px', 'logo.dark': 'Auf Dunkel', 'logo.mono': 'Einfarbig', 'logo.lockup': 'Mit Wortmarke', 'logo.tab': 'Als Favicon im Browser-Tab', 'logo.smiles': 'Lächeln zur Wahl: tippen zum Vergleichen',
       'colors.h': 'Farben: Donau, Tafel, Marille',
       'colors.p': 'Jede Rolle zeigt hell und dunkel nebeneinander. Komponenten verwenden nur Rollen, nie Töne direkt. Marille ist der eine Akzent pro Bildschirm.',
       'colors.palettes': 'Tonpaletten', 'colors.subjects': 'Fächerfarben', light: 'Hell', dark: 'Dunkel',
@@ -81,7 +81,7 @@ import { tonalPalette } from './vendor/hct.js';
       'game.pizza': 'Pizza with {n} slices, {k} with toppings', 'game.next': 'Next pizza',
       back: 'Back', fullscreen: 'Fullscreen', progress: 'Progress', again: 'Again', hintLabel: 'Hint', checkLabel: 'Check',
       'logo.h': 'Logo: the exercise book winks', 'logo.p': 'A sheet of an exercise book as a face: one eye, a smile, and the dog-ear winks. Simple enough for 16 px, friendly enough for the landing page. Hover or tap it.',
-      'logo.label': 'Kreide logo, winks when tapped', 'logo.sizes': '64 · 32 · 16 px', 'logo.dark': 'On dark', 'logo.mono': 'Single color', 'logo.lockup': 'With wordmark', 'logo.tab': 'As favicon in a browser tab',
+      'logo.label': 'Kreide logo, winks when tapped', 'logo.sizes': '64 · 32 · 16 px', 'logo.dark': 'On dark', 'logo.mono': 'Single color', 'logo.lockup': 'With wordmark', 'logo.tab': 'As favicon in a browser tab', 'logo.smiles': 'Smile options: tap to compare',
       'colors.h': 'Color: Donau, Tafel, Marille',
       'colors.p': 'Each role shows light and dark side by side. Components only use roles, never tones directly. Marille is the one accent per screen.',
       'colors.palettes': 'Tonal palettes', 'colors.subjects': 'Subject colors', light: 'Light', dark: 'Dark',
@@ -439,6 +439,7 @@ import { tonalPalette } from './vendor/hct.js';
     $$('[data-i18n-label]').forEach((el) => el.setAttribute('aria-label', t(el.dataset.i18nLabel)));
     $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang));
     renderStatic(); renderCatalog(); renderTuner(); applyTheme();
+    renderSmiles();
     const [n, k] = TASKS[game.i]; drawPizza(n, k);
     $('#feedback').innerHTML = '';
   }
@@ -457,6 +458,28 @@ import { tonalPalette } from './vendor/hct.js';
   $('#logo-sizes').innerHTML = logo() + logo() + logo();
   $$('[data-logo]').forEach((el) => { el.innerHTML = logo(el.dataset.logo); });
   $('#logo-hero').addEventListener('click', () => replay($('#logo-hero .logo'), 'is-winking'));
+
+  // Smile variants for review; the chosen one is written into every logo on the page.
+  const SMILES = [
+    { id: 'soft', d: 'M12.2 18.2c1.7 2.6 6.6 2.9 8.9-.4', label: { de: 'Sanft · Empfehlung', en: 'Soft · recommended' } },
+    { id: 'smirk', d: 'M11.6 19.8c3.4 1.4 7.2.9 9.6-2.2', label: { de: 'Einseitig', en: 'One-sided' } },
+    { id: 'open', d: 'M11.8 17.4h9.4a4.7 4.7 0 0 1-9.4 0Z', fill: true, label: { de: 'Offen lachend', en: 'Open laugh' } },
+    { id: 'wide', d: 'M9.8 18.4c2.8 4 9.6 3.9 13-.9', label: { de: 'Bisher', en: 'Previous' } },
+  ];
+  let smile = 'soft';
+  const smileEl = (sm) => (sm.fill ? `<path class="logo__mouth" d="${sm.d}"/>` : `<path class="logo__smile" d="${sm.d}"/>`);
+  const withSmile = (sm) => { const t = document.createElement('template'); t.innerHTML = `<svg>${LOGO}</svg>`; t.content.querySelector('.logo__smile, .logo__mouth').outerHTML = smileEl(sm); return t.content.firstChild.innerHTML; };
+  function renderSmiles() {
+    $('#smiles').innerHTML = SMILES.map((sm) => `<button type="button" role="radio" aria-checked="${sm.id === smile}" data-smile="${sm.id}">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">${withSmile(sm)}</svg><small>${esc(sm.label[lang])}</small></button>`).join('');
+  }
+  $('#smiles').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-smile]'); if (!b) return;
+    smile = b.dataset.smile; const sm = SMILES.find((x) => x.id === smile);
+    $$('svg.logo').forEach((svg) => { const old = svg.querySelector('.logo__smile, .logo__mouth'); if (old) old.outerHTML = smileEl(sm); });
+    renderSmiles();
+  });
+  renderSmiles();
 
   /* ------------------------------------------------------------------ boot */
   $$('[data-icon]').forEach((el) => { if (!el.innerHTML.trim()) el.innerHTML = icon(el.dataset.icon); });
