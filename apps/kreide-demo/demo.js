@@ -31,12 +31,12 @@ import { tonalPalette } from './vendor/hct.js';
       'role.success': 'Richtig, erledigt', 'role.warning': 'Tipp, fast richtig', 'role.error': 'Nur Systemfehler', 'role.info': 'Hinweise',
       'role.surface': 'Seitenhintergrund', 'role.surfaceC': 'Navigation, Panels',
       'subj.math': 'Mathematik', 'subj.language': 'Sprachen', 'subj.science': 'Naturwissenschaften', 'subj.society': 'Gesellschaft', 'subj.arts': 'Kreatives', 'subj.logic': 'Logik & Informatik',
-      'type.h': 'Schrift: Überschrift trifft Atkinson', 'type.pick': 'Überschrift-Schrift zum Vergleichen wählen',
-      'type.p': 'Die Überschrift-Schrift gibt Charakter, Atkinson Hyperlegible Next sorgt für Lesbarkeit. Ziffern in Aufgaben stehen in Atkinson Mono, damit Rechnungen sauber untereinander stehen. Wähl unten eine Überschrift-Schrift: die ganze Seite wechselt mit.',
+      'type.h': 'Schrift: Lexend trifft Atkinson',
+      'type.p': 'Lexend wurde für leichteres Lesen entwickelt und trägt die Überschriften, Atkinson Hyperlegible Next sorgt im Text für Lesbarkeit. Ziffern in Aufgaben stehen in Atkinson Mono, damit Rechnungen sauber untereinander stehen.',
       'spec.display': 'Geschafft, Level 3!', 'spec.headline': 'Brüche entdecken mit Pizza', 'spec.title': 'Teile gerecht auf',
       'spec.body': 'Im Jänner backt die 3b Pizza. Jede Pizza wird in gleich große Stücke geteilt. Wie viele Stücke bekommt jedes Kind, wenn vier Kinder an einem Tisch sitzen?',
       'spec.label': 'Weiter zur nächsten Aufgabe',
-      'space.h': 'Abstände, Formen, Tiefe', 'space.p': 'Ein 4-px-Raster, Ecken nach Material 3 und als Erkennungszeichen die Heftecke: ein Eselsohr oben rechts, dessen Rundung zu den kleinen Ecken passt.',
+      'space.h': 'Abstände, Formen, Tiefe', 'space.p': 'Ein 4-px-Raster, Ecken nach Material 3 und als Erkennungszeichen die Heftecke: ein Eselsohr oben rechts, gerade geknickt, mit derselben kleinen Rundung wie die anderen Ecken.',
       'space.scale': 'Abstandsskala', 'space.shapes': 'Formen', 'space.elev': 'Tiefe',
       'comp.h': 'Komponenten', 'comp.p': 'Die erste Gruppe für packages/ui. Mindestgröße 48 px, in Spielen für 6- bis 10-Jährige 56 px. Fokus mit der Tabulatortaste ausprobieren.',
       'comp.buttons': 'Buttons', 'comp.check': 'Prüfen', 'comp.hint': 'Tipp', 'comp.skip': 'Überspringen', 'comp.cancel': 'Abbrechen',
@@ -87,12 +87,12 @@ import { tonalPalette } from './vendor/hct.js';
       'role.success': 'Correct, done', 'role.warning': 'Hint, almost', 'role.error': 'System errors only', 'role.info': 'Tips',
       'role.surface': 'Page background', 'role.surfaceC': 'Navigation, panels',
       'subj.math': 'Math', 'subj.language': 'Languages', 'subj.science': 'Science', 'subj.society': 'Society', 'subj.arts': 'Arts & music', 'subj.logic': 'Logic & computing',
-      'type.h': 'Type: a heading face meets Atkinson', 'type.pick': 'Pick a heading font to compare',
-      'type.p': 'The heading face brings character, Atkinson Hyperlegible Next keeps everything readable. Numbers in tasks use Atkinson Mono so sums line up. Pick a heading font below: the whole page switches with it.',
+      'type.h': 'Type: Lexend meets Atkinson',
+      'type.p': 'Lexend was designed for reading ease and carries the headings; Atkinson Hyperlegible Next keeps body text readable. Numbers in tasks use Atkinson Mono so sums line up.',
       'spec.display': 'Done, level 3!', 'spec.headline': 'Discover fractions with pizza', 'spec.title': 'Share it fairly',
       'spec.body': 'In January, class 3b bakes pizza. Each pizza is cut into equal slices. How many slices does each child get when four children share a table?',
       'spec.label': 'On to the next task',
-      'space.h': 'Space, shape, depth', 'space.p': 'A 4 px grid, Material 3 corners and, as a signature, the Heftecke: a dog-ear in the top-right corner whose rounding matches the small corners.',
+      'space.h': 'Space, shape, depth', 'space.p': 'A 4 px grid, Material 3 corners and, as a signature, the Heftecke: a dog-ear folded straight across the top-right corner, rounded like the other small corners.',
       'space.scale': 'Spacing scale', 'space.shapes': 'Shapes', 'space.elev': 'Depth',
       'comp.h': 'Components', 'comp.p': 'The first set for packages/ui. Minimum size 48 px, 56 px in games for ages 6–10. Try the focus with the Tab key.',
       'comp.buttons': 'Buttons', 'comp.check': 'Check', 'comp.hint': 'Hint', 'comp.skip': 'Skip', 'comp.cancel': 'Cancel',
@@ -152,23 +152,6 @@ import { tonalPalette } from './vendor/hct.js';
     { n: 'Surface container', tok: 'surface-container', d: 'role.surfaceC', l: ['#ECEEF1', '#181C1F'], k: ['#1C2023', '#E0E3E6'] },
   ];
   const TONES = [10, 20, 30, 40, 50, 60, 70, 80, 90, 95];
-  const FONTS = [
-    // Calm, highly readable
-    { name: 'Lexend', note: { de: 'Für leichteres Lesen entwickelt · Empfehlung (ruhig)', en: 'Designed for reading ease · calm pick' } },
-    { name: 'Figtree', note: { de: 'Klar, freundlich, geometrisch', en: 'Clear, friendly, geometric' } },
-    { name: 'Onest', note: { de: 'Ruhig und modern, auch für Ältere', en: 'Calm and modern, suits older students' } },
-    // More character
-    { name: 'Shantell Sans', note: { de: 'Handschrift wie mit Kreide, trotzdem gut lesbar · Empfehlung (Charakter)', en: 'Hand-drawn like chalk, still readable · characterful pick' } },
-    { name: 'Baloo 2', note: { de: 'Weich und rund, fröhlich', en: 'Soft and round, cheerful' } },
-    { name: 'Fredoka', note: { de: 'Rund und verspielt, eher für Jüngere', en: 'Rounded and playful, leans younger' } },
-    { name: 'Space Grotesk', note: { de: 'Technisch-schrullig, gut für Logik & Informatik', en: 'Quirky and technical, good for logic & computing' } },
-    { name: 'Sora', note: { de: 'Breit und selbstbewusst', en: 'Wide and confident' } },
-    { name: 'Unbounded', note: { de: 'Sehr breit, plakativ, nur für große Titel', en: 'Very wide, poster-like, big titles only' } },
-    // Handwriting (single weight, best for short titles)
-    { name: 'Patrick Hand', note: { de: 'Ordentliche Handschrift, nur ein Schnitt', en: 'Neat handwriting, single weight' } },
-    { name: 'Gochi Hand', note: { de: 'Lockere Tafel-Handschrift, nur ein Schnitt', en: 'Loose chalkboard handwriting, single weight' } },
-    { name: 'Bricolage Grotesque', note: { de: 'Bisherige Wahl, zum Vergleich', en: 'Previous choice, for comparison' } },
-  ];
   const PALETTES = [
     { name: 'Donau', v: 'donau' }, { name: 'Tafel', v: 'tafel' }, { name: 'Marille', v: 'marille' },
   ];
@@ -227,11 +210,10 @@ import { tonalPalette } from './vendor/hct.js';
       <div class="subj heft" style="${subjStyle(s.key)}">${icon(s.icon)}<div><b>${esc(t('subj.' + s.key))}</b><br><code>--kr-${s.key}</code></div></div>`).join('');
 
     const specs = [
-      ['display-lg', `${font} 700`, 'spec.display'], ['headline-lg', `${font} 650`, 'spec.headline'], ['headline-sm', `${font} 600`, 'spec.headline'],
+      ['display-lg', 'Lexend 700', 'spec.display'], ['headline-lg', 'Lexend 650', 'spec.headline'], ['headline-sm', 'Lexend 600', 'spec.headline'],
       ['title-lg', 'Atkinson Next 700', 'spec.title'], ['body-lg', 'Atkinson Next 400', 'spec.body'], ['body-md', 'Atkinson Next 400', 'spec.body'],
       ['label-lg', 'Atkinson Next 700', 'spec.label'], ['task-xl', 'Atkinson Mono 600', null],
     ];
-    renderFontPick();
     $('#specimen').innerHTML = specs.map(([tok, fam, k]) => `
       <div class="spec"><div class="spec__meta"><b>${tok}</b>${fam}</div>
       <div class="spec__sample" style="font:var(--kr-${tok})">${k ? esc(t(k)) : '3/4 + 1/8 = 7/8 · 0 O 1 l I'}</div></div>`).join('');
@@ -389,7 +371,7 @@ import { tonalPalette } from './vendor/hct.js';
 
   /* ------------------------------------------------------------------ palettes + tuner */
   const seeds = { ...DEFAULT_SEEDS };
-  let radius = 8, ear = 36, font = FONTS[0].name;
+  let radius = 8, ear = 36;
   const pal = {};
   function computePalettes() {
     for (const [k, v] of Object.entries(SEEDS)) pal[k] = tonalPalette(seeds[k], v.min);
@@ -397,7 +379,6 @@ import { tonalPalette } from './vendor/hct.js';
     for (const k of Object.keys(pal)) for (const tone of TONES) root.setProperty(`--kr-${k}-${tone}`, pal[k][tone]);
     root.setProperty('--kr-radius-card', `${radius}px`);
     root.setProperty('--kr-ear', `${ear}px`);
-    root.setProperty('--kr-font-display', `'${font}', system-ui, sans-serif`);
   }
   function renderPalettes() {
     $('#palettes').innerHTML = PALETTES.map((p) => `
@@ -407,7 +388,7 @@ import { tonalPalette } from './vendor/hct.js';
   function renderTokens() {
     const lines = ['/* Kreide seeds */', ...Object.entries(seeds).map(([k, v]) => `/* ${k}: ${v.toUpperCase()} */`), ':root {'];
     for (const k of Object.keys(pal)) for (const half of [TONES.slice(0, 5), TONES.slice(5)]) lines.push('  ' + half.map((tn) => `--kr-${k}-${tn}: ${pal[k][tn]};`).join(' '));
-    lines.push(`  --kr-radius-card: ${radius}px; --kr-ear: ${ear}px;`, `  --kr-font-display: '${font}', system-ui, sans-serif;`, '}');
+    lines.push(`  --kr-radius-card: ${radius}px; --kr-ear: ${ear}px;`, '}');
     $('#tokens-out').textContent = lines.join('\n');
   }
   function renderTuner() {
@@ -434,25 +415,6 @@ import { tonalPalette } from './vendor/hct.js';
     const label = $('#copy span');
     try { await navigator.clipboard.writeText($('#tokens-out').textContent); label.textContent = t('tune.copied'); setTimeout(() => (label.textContent = t('tune.copy')), 1600); }
     catch { const sel = getSelection(); const r = document.createRange(); r.selectNodeContents($('#tokens-out')); sel.removeAllRanges(); sel.addRange(r); }
-  });
-
-  /* ------------------------------------------------------------------ heading font picker */
-  function renderFontPick() {
-    $('#fontpick').innerHTML = FONTS.map((f) => `
-      <button type="button" role="radio" aria-checked="${f.name === font}" data-font="${esc(f.name)}" tabindex="${f.name === font ? 0 : -1}">
-        <b style="font-family:'${f.name}'">Aufgabe fff</b><span>${esc(f.name)} · ${esc(f.note[lang])}</span>
-      </button>`).join('');
-  }
-  function pickFont(name) {
-    font = name; applyTuning(); renderStatic();
-    $(`#fontpick [data-font="${name}"]`).focus();
-  }
-  $('#fontpick').addEventListener('click', (e) => { const b = e.target.closest('[data-font]'); if (b) pickFont(b.dataset.font); });
-  $('#fontpick').addEventListener('keydown', (e) => {
-    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!step) return;
-    e.preventDefault();
-    const i = FONTS.findIndex((f) => f.name === font);
-    pickFont(FONTS[(i + step + FONTS.length) % FONTS.length].name);
   });
 
   /* ------------------------------------------------------------------ theme + language */

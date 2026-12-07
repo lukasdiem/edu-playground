@@ -25,7 +25,7 @@ test.describe('Kreide demo page', () => {
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);
     const loaded = await page.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, '')));
-    expect(loaded).toEqual(expect.arrayContaining(['Bricolage Grotesque', 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible Mono']));
+    expect(loaded).toEqual(expect.arrayContaining(['Lexend', 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible Mono']));
   });
 
   test('never scrolls sideways', async ({ page }) => {
@@ -76,14 +76,6 @@ test.describe('Kreide demo page', () => {
     await expect(sheet).toContainText('Volksschule');
     await page.keyboard.press('Escape');
     await expect(sheet).toBeHidden();
-  });
-
-  test('heading font picker switches the display font', async ({ page }) => {
-    await page.goto('/');
-    await page.getByRole('radio', { name: /Figtree/ }).click();
-    await expect(page.getByRole('radio', { name: /Figtree/ })).toHaveAttribute('aria-checked', 'true');
-    const family = await page.locator('h1').evaluate((el) => getComputedStyle(el).fontFamily);
-    expect(family).toContain('Figtree');
   });
 
   test('tuner recomputes palettes from a new seed', async ({ page }) => {

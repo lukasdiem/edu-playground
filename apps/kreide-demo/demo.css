@@ -3,7 +3,7 @@ VOICE   Calm classroom, lively moments: a teacher's well-kept Heft, not a toy bo
 IDEA    An Austrian classroom: chalk strokes, dog-eared exercise-book corners, a teacher's stamp.
 PICTURE A playable fraction task in the hero; the catalog cards and motion tiles do the rest.
 COLOUR  Donau petrol leads, Tafel green supports, Marille apricot is the one sharp accent.
-TYPE    Heading face under review (Lexend default) over Atkinson Hyperlegible Next; Atkinson Mono for numbers.
+TYPE    Lexend headings over Atkinson Hyperlegible Next; Atkinson Mono for numbers.
 LAYOUT  Full-width bands alternate paper, plain and tint; content ≤ 1240 px; stacks under 600 px.
 */
 
@@ -15,7 +15,6 @@ body {
   color: var(--kr-on-surface);
   font: var(--kr-body-md);
   overflow-x: clip;
-  font-synthesis-weight: none; /* single-weight hand fonts stay crisp instead of fake bold */
 }
 p { hyphens: auto; }
 h1, h2, h3, p { margin: 0; }
@@ -34,7 +33,7 @@ h1, h2 { text-wrap: balance; }
 
 /* ---------- Heftecke: small radius + dog-ear fold that shares the same radius ---------- */
 .heft { position: relative; overflow: hidden; border-radius: var(--kr-shape-heft); border: 1px solid var(--kr-outline-variant); }
-.heft::before { /* fold, as in v0.1: page-colored corner over a subject-colored flap */
+.heft::before { /* fold: page-colored corner cut straight over a subject-colored flap with the card radius */
   content: ""; position: absolute; top: -1px; right: -1px; z-index: 1; width: var(--kr-ear); height: var(--kr-ear);
   background: linear-gradient(225deg, var(--heft-bg) 50%, var(--subj-strong, var(--kr-primary)) 50%);
   border-bottom-left-radius: var(--kr-radius-card);
@@ -239,16 +238,6 @@ h1, h2 { text-wrap: balance; }
 .spec__meta b { display: block; font: var(--kr-label-lg); color: var(--kr-on-surface); }
 .spec__sample { overflow-wrap: break-word; }
 @media (max-width: 599px) { .spec { grid-template-columns: minmax(0, 1fr); gap: var(--kr-space-1); padding: var(--kr-space-4); } }
-
-/* ---------- Heading font picker ---------- */
-.fontpick { display: grid; gap: var(--kr-space-2); grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); margin-bottom: var(--kr-space-6); }
-.fontpick button {
-  display: grid; gap: 2px; text-align: left; padding: var(--kr-space-3) var(--kr-space-4); min-height: 48px; cursor: pointer;
-  border: 1px solid var(--kr-outline-variant); border-radius: var(--kr-radius-card); background: var(--kr-surface-container-lowest); color: var(--kr-on-surface);
-}
-.fontpick button[aria-checked='true'] { background: var(--kr-primary-container); color: var(--kr-on-primary-container); border-color: var(--kr-primary); box-shadow: inset 0 0 0 1px var(--kr-primary); }
-.fontpick b { font-size: 1.75rem; line-height: 1.15; font-weight: 600; }
-.fontpick span { font: var(--kr-label-md); font-weight: 400; }
 
 /* ---------- Space & shape ---------- */
 .split { display: grid; gap: var(--kr-space-8); grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }

@@ -88,7 +88,6 @@
   --kr-logic: light-dark(#9cf1ef, #00504f);      --kr-on-logic: light-dark(#00201f, #9cf1ef);      --kr-logic-strong: light-dark(#006a68, #80d5d2);
 
   /* ---------- Typography ---------- */
-  /* Heading face under review: Lexend (default), Figtree, Fredoka, Onest. See STYLE_GUIDE.md §3. */
   --kr-font-display: 'Lexend', system-ui, sans-serif;
   --kr-font-body: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
   --kr-font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
@@ -118,11 +117,11 @@
   /* ---------- Shape ---------- */
   --kr-shape-xs: 4px; --kr-shape-sm: 8px; --kr-shape-md: 12px; --kr-shape-lg: 16px; --kr-shape-xl: 28px;
   --kr-shape-full: 9999px;
-  /* Heftecke: small radius on three corners; the top-right corner is a folded dog-ear.
-     The card's top-right rounding is derived from the ear size, so the two always match. */
+  /* Heftecke: small radius on three corners; the top-right corner is cut straight by the folded
+     dog-ear, whose own corner uses the same small radius. */
   --kr-radius-card: 8px;
   --kr-ear: 36px;
-  --kr-shape-heft: var(--kr-radius-card) calc(var(--kr-ear) * 0.78) var(--kr-radius-card) var(--kr-radius-card);
+  --kr-shape-heft: var(--kr-radius-card) 0 var(--kr-radius-card) var(--kr-radius-card);
 
   /* ---------- Elevation (tinted with Donau 10) ---------- */
   --kr-elevation-1: 0 1px 2px rgb(0 30 45 / 0.12), 0 1px 3px 1px rgb(0 30 45 / 0.08);

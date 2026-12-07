@@ -164,3 +164,4 @@ Kept in mind so today's design does not block it:
 | 3 | 2026-12-07 | Monorepo tooling: pnpm workspaces | accepted |
 | 4 | 2026-12-07 | Test stack: Vitest + Playwright + axe | accepted |
 | 5 | 2026-12-07 | i18n: i18next behind a shared `packages/i18n` wrapper | accepted |
+| 6 | 2026-12-07 | Fonts: Lexend for headings, Atkinson Hyperlegible Next for body, Atkinson Hyperlegible Mono for numbers; all self-hosted | accepted |
