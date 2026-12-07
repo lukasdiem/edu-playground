@@ -1,0 +1,165 @@
+# Architecture
+
+Status: **accepted** for the core stack (see decision log). Items marked _proposed_ are reasonable
+defaults that can still change without a formal decision. Record every new decision in the log at the end.
+
+## Goals that shape the architecture
+
+1. Many small, independent games and apps; adding one never means rewriting the others.
+2. Each game may use the technology that suits it (DOM UI, canvas, a game engine, a UI framework).
+3. Everything builds to static files for GitHub Pages and works offline after the first load.
+4. Nothing about a student leaves the browser. State lives in `sessionStorage`.
+5. Shared look, language handling and storage, so games feel like one product.
+6. Tests gate every merge and deploy.
+
+## Folder structure
+
+```
+edu-playground/
+├── apps/
+│   └── portal/                  # Landing page: catalog, filters, about, Impressum, Datenschutz
+│       ├── src/
+│       │   ├── pages/           # /de/…, /en/… routes
+│       │   ├── components/
+│       │   └── catalog/         # reads game manifests at build time
+│       └── tests/
+│           ├── unit/
+│           └── e2e/
+├── games/
+│   └── <game-id>/               # One folder per game, kebab-case id, e.g. "bruch-pizza"
+│       ├── game.manifest.ts     # Metadata the portal reads (see "Game manifest")
+│       ├── index.html
+│       ├── package.json         # Own dependencies; may pick its own framework or engine
+│       ├── vite.config.ts       # Uses the shared preset from tooling/
+│       ├── src/
+│       │   ├── logic/           # Pure TypeScript: rules, scoring, task generation. No DOM.
+│       │   ├── ui/              # Rendering: DOM, canvas, framework components
+│       │   ├── i18n/            # de.json, en.json – i18next resources
+│       │   ├── assets/          # Self-hosted images, sounds, data
+│       │   └── main.ts          # Boot: i18n, storage, tokens, service worker, mount
+│       └── tests/
+│           ├── unit/            # Vitest, against src/logic
+│           └── e2e/             # Playwright: phone + desktop, offline, a11y, privacy
+├── packages/                    # Shared, framework-agnostic building blocks
+│   ├── design-tokens/           # CSS custom properties + TS export, generated from STYLE_GUIDE values
+│   ├── ui/                      # Accessible primitives (buttons, dialogs, game chrome) as Web Components
+│   ├── i18n/                    # Thin wrapper around i18next: shared config, typed resources, locale detection
+│   ├── storage/                 # Versioned, namespaced sessionStorage adapter (swappable backend)
+│   ├── game-sdk/                # Manifest types, game lifecycle, progress events, fullscreen helpers
+│   ├── pwa/                     # Service worker / precache configuration helpers
+│   └── test-utils/              # Shared Playwright fixtures: viewports, offline, no-third-party, axe
+├── templates/
+│   └── game-vanilla/            # Scaffold copied by `pnpm new:game <id>`
+├── tooling/                     # Shared tsconfig, ESLint, Prettier and Vite presets
+├── docs/                        # Architecture, compliance, testing, how-tos
+├── .github/
+│   ├── workflows/               # ci.yml (every PR), deploy.yml (main → Pages)
+│   └── pull_request_template.md
+├── CLAUDE.md                    # Standing project rules
+├── STYLE_GUIDE.md
+└── README.md
+```
+
+Rules for the structure:
+
+- `games/*` may depend on `packages/*`, never on another game or on `apps/portal`.
+- `packages/*` never depend on `games/*` or `apps/*`.
+- `packages/*` stay framework-agnostic (plain TS, CSS, Web Components) so any game can use them.
+  Framework-specific adapters, if ever needed, go in their own package (e.g. `packages/ui-react`).
+- Anything used by two or more games moves into a package.
+
+## Technology choices
+
+| Area | Choice | Status | Why |
+|---|---|---|---|
+| Language | TypeScript, `strict` | decided | Safety across many small projects |
+| Runtime / package manager | Node 22 LTS, **pnpm** workspaces | decided | Fast installs, strict per-package dependencies |
+| Build orchestration | none at first; Turborepo later if builds get slow | decided | Keep the toolchain small until it hurts |
+| Portal | **Astro** (static output) | decided | Ships almost no JS, great for a catalog, first-class i18n routing |
+| Games | **Vite** per game; framework free choice | decided | One build tool, any rendering tech |
+| Default game stack | Plain TS + Web Components from `packages/ui`; canvas games may use an engine such as Phaser or PixiJS | proposed | Smallest footprint; framework only when a game needs it |
+| Shared UI primitives | Web Components (Lit or hand-written) | proposed | Usable from Astro, plain TS, React, Svelte |
+| Styling | CSS custom properties from `design-tokens`, modern CSS (container queries, `:has`, `clamp`) | proposed | No runtime CSS-in-JS, works everywhere |
+| i18n | **i18next**, wrapped by `packages/i18n` | decided | Mature (plurals, interpolation, `Intl` formatting), framework bindings exist for React, Svelte, Vue and Astro; the wrapper keeps setup and typing in one place |
+| Storage | `packages/storage` over `sessionStorage`, versioned and namespaced per game | decided by brief | DSGVO-friendly default, swappable later |
+| Offline | Service worker via `vite-plugin-pwa` (Workbox), precache per game | proposed | Proven, works with static hosting |
+| Unit tests | **Vitest** | decided | Native to Vite, fast |
+| E2E tests | **Playwright** (Chromium, WebKit, Firefox; phone + desktop viewports) | decided | Real browsers, offline emulation, request interception |
+| Accessibility tests | **axe-core** via `@axe-core/playwright` | decided | Catches WCAG regressions automatically |
+| Lint / format | ESLint (typescript-eslint) + Prettier | proposed | Widely known, good TS rules |
+| CI / deploy | GitHub Actions → GitHub Pages | decided by brief | Free static hosting next to the code |
+
+## Game manifest
+
+Every game exports a manifest. The portal imports all manifests at build time to build the catalog, so
+adding a game needs no portal code change.
+
+```ts
+// games/bruch-pizza/game.manifest.ts
+import { defineGame } from '@edu/game-sdk';
+
+export default defineGame({
+  id: 'bruch-pizza',
+  version: '0.1.0',
+  status: 'experimental',            // 'experimental' | 'beta' | 'stable'
+  title: { de: 'Bruch-Pizza', en: 'Fraction Pizza' },
+  summary: {
+    de: 'Teile Pizzen gerecht auf und entdecke Brüche.',
+    en: 'Share pizzas fairly and discover fractions.',
+  },
+  subjects: ['math'],                 // controlled vocabulary, see game-sdk
+  purposes: ['discover', 'practice'], // 'practice' | 'discover' | 'challenge' | 'create'
+  age: { min: 8, max: 11 },           // school level is derived: Volksschule / Sek I / Sek II
+  languages: ['de', 'en'],
+  topics: ['fractions'],              // free tags, shown as chips
+  offline: true,
+  privacy: { stores: ['progress:session'] }, // what is kept, where; empty list is the goal
+  input: ['touch', 'mouse', 'keyboard'],
+  estimatedMinutes: 10,
+});
+```
+
+`defineGame` validates the manifest at build time (unknown subject, missing translation, invalid age
+range all fail the build).
+
+## Runtime contracts
+
+- **Storage** – `createStore(gameId, { version, migrate })` returns a typed, namespaced store backed by
+  `sessionStorage`. Keys are prefixed `edu:<gameId>:v<version>:`. A future backend (e.g. an opt-in
+  class link) implements the same interface, so games do not change.
+- **i18n** – `createI18n({ de, en })` returns a configured **i18next** instance: `lng` from the URL
+  (`/de/`, `/en/`), then the browser, `fallbackLng: 'de'`, resources bundled (no HTTP backend, so it
+  works offline and makes no requests). Keys are typed from the German resources through i18next's
+  `CustomTypeOptions`, so a wrong key is a type error. In tests, `saveMissing` with a throwing handler
+  turns a missing key into a failure. Games using React, Svelte or Vue may add the matching i18next
+  binding on top of the same instance.
+- **Game lifecycle** – games emit typed events (`game:start`, `task:solved`, `level:complete`) through
+  `game-sdk`. Today these only drive local UI (progress, celebrations). Later, a teacher-dashboard
+  adapter could listen to the same events without touching game code.
+
+## Build and deploy
+
+- `pnpm build` builds the portal into `dist/` and every game into `dist/games/<id>/`.
+- Base path is `/edu-playground/` (GitHub Pages project site); every package reads it from one config.
+- Each game registers its own service worker scoped to its folder, so games can be updated and cached
+  independently. The portal's worker caches the portal shell and catalog.
+- `ci.yml` runs on every pull request: install → lint → type check → unit tests → build → e2e + a11y.
+- `deploy.yml` runs on `main` with the same steps and publishes `dist/` to Pages only if all pass.
+
+## Future: anonymous teacher dashboard (not built yet)
+
+Kept in mind so today's design does not block it:
+
+- The lifecycle events and the storage interface are the only seams it needs.
+- Concept and legal constraints are in [`COMPLIANCE.md`](COMPLIANCE.md#future-teacher-dashboard).
+- It will need a backend, which GitHub Pages cannot host; that is a separate decision.
+
+## Decision log
+
+| # | Date | Decision | Status |
+|---|---|---|---|
+| 1 | 2026-12-07 | Static site on GitHub Pages, offline-first, `sessionStorage` only, no student accounts | accepted (brief) |
+| 2 | 2026-12-07 | Portal framework: Astro + per-game Vite apps | accepted |
+| 3 | 2026-12-07 | Monorepo tooling: pnpm workspaces | accepted |
+| 4 | 2026-12-07 | Test stack: Vitest + Playwright + axe | accepted |
+| 5 | 2026-12-07 | i18n: i18next behind a shared `packages/i18n` wrapper | accepted |
