@@ -153,10 +153,20 @@ import { tonalPalette } from './vendor/hct.js';
   ];
   const TONES = [10, 20, 30, 40, 50, 60, 70, 80, 90, 95];
   const FONTS = [
-    { name: 'Lexend', note: { de: 'Für leichteres Lesen entwickelt · Empfehlung', en: 'Designed for reading ease · recommended' } },
+    // Calm, highly readable
+    { name: 'Lexend', note: { de: 'Für leichteres Lesen entwickelt · Empfehlung (ruhig)', en: 'Designed for reading ease · calm pick' } },
     { name: 'Figtree', note: { de: 'Klar, freundlich, geometrisch', en: 'Clear, friendly, geometric' } },
-    { name: 'Fredoka', note: { de: 'Rund und verspielt, eher für Jüngere', en: 'Rounded and playful, leans younger' } },
     { name: 'Onest', note: { de: 'Ruhig und modern, auch für Ältere', en: 'Calm and modern, suits older students' } },
+    // More character
+    { name: 'Shantell Sans', note: { de: 'Handschrift wie mit Kreide, trotzdem gut lesbar · Empfehlung (Charakter)', en: 'Hand-drawn like chalk, still readable · characterful pick' } },
+    { name: 'Baloo 2', note: { de: 'Weich und rund, fröhlich', en: 'Soft and round, cheerful' } },
+    { name: 'Fredoka', note: { de: 'Rund und verspielt, eher für Jüngere', en: 'Rounded and playful, leans younger' } },
+    { name: 'Space Grotesk', note: { de: 'Technisch-schrullig, gut für Logik & Informatik', en: 'Quirky and technical, good for logic & computing' } },
+    { name: 'Sora', note: { de: 'Breit und selbstbewusst', en: 'Wide and confident' } },
+    { name: 'Unbounded', note: { de: 'Sehr breit, plakativ, nur für große Titel', en: 'Very wide, poster-like, big titles only' } },
+    // Handwriting (single weight, best for short titles)
+    { name: 'Patrick Hand', note: { de: 'Ordentliche Handschrift, nur ein Schnitt', en: 'Neat handwriting, single weight' } },
+    { name: 'Gochi Hand', note: { de: 'Lockere Tafel-Handschrift, nur ein Schnitt', en: 'Loose chalkboard handwriting, single weight' } },
     { name: 'Bricolage Grotesque', note: { de: 'Bisherige Wahl, zum Vergleich', en: 'Previous choice, for comparison' } },
   ];
   const PALETTES = [
@@ -379,7 +389,7 @@ import { tonalPalette } from './vendor/hct.js';
 
   /* ------------------------------------------------------------------ palettes + tuner */
   const seeds = { ...DEFAULT_SEEDS };
-  let radius = 8, ear = 22, font = FONTS[0].name;
+  let radius = 8, ear = 36, font = FONTS[0].name;
   const pal = {};
   function computePalettes() {
     for (const [k, v] of Object.entries(SEEDS)) pal[k] = tonalPalette(seeds[k], v.min);
@@ -406,7 +416,7 @@ import { tonalPalette } from './vendor/hct.js';
       <label for="seed-${k}"><b>${esc(t(v.label))}</b><span id="seed-${k}-hex">${seeds[k].toUpperCase()}</span></label>
       <button type="button" class="btn btn--text" data-reset="${k}">${esc(t('tune.reset'))}</button></div>`).join('') + `
       <div class="range"><label for="radius">${esc(t('tune.radius'))}<span>${radius}px</span></label><input type="range" id="radius" min="4" max="14" step="1" value="${radius}"></div>
-      <div class="range"><label for="ear">${esc(t('tune.ear'))}<span>${ear}px</span></label><input type="range" id="ear" min="14" max="34" step="2" value="${ear}"></div>`;
+      <div class="range"><label for="ear">${esc(t('tune.ear'))}<span>${ear}px</span></label><input type="range" id="ear" min="24" max="48" step="2" value="${ear}"></div>`;
   }
   function applyTuning() { computePalettes(); renderPalettes(); renderRoles(); renderTokens(); }
   $('#tuner').addEventListener('input', (e) => {

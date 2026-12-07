@@ -15,6 +15,7 @@ body {
   color: var(--kr-on-surface);
   font: var(--kr-body-md);
   overflow-x: clip;
+  font-synthesis-weight: none; /* single-weight hand fonts stay crisp instead of fake bold */
 }
 p { hyphens: auto; }
 h1, h2, h3, p { margin: 0; }
@@ -33,11 +34,10 @@ h1, h2 { text-wrap: balance; }
 
 /* ---------- Heftecke: small radius + dog-ear fold that shares the same radius ---------- */
 .heft { position: relative; overflow: hidden; border-radius: var(--kr-shape-heft); border: 1px solid var(--kr-outline-variant); }
-.heft::before {
+.heft::before { /* fold, as in v0.1: page-colored corner over a subject-colored flap */
   content: ""; position: absolute; top: -1px; right: -1px; z-index: 1; width: var(--kr-ear); height: var(--kr-ear);
-  background: linear-gradient(225deg, var(--heft-bg) 50%, transparent 50%), var(--subj-strong, var(--kr-primary));
+  background: linear-gradient(225deg, var(--heft-bg) 50%, var(--subj-strong, var(--kr-primary)) 50%);
   border-bottom-left-radius: var(--kr-radius-card);
-  box-shadow: -1px 1px 2px rgb(0 30 45 / 0.18);
   pointer-events: none;
 }
 .section-head { display: grid; gap: var(--kr-space-3); max-width: 70ch; margin-bottom: var(--kr-space-8); }
@@ -290,7 +290,7 @@ h1, h2 { text-wrap: balance; }
 .card__open::after { content: ""; position: absolute; inset: 0; } /* whole card opens the details */
 .card__meta { display: flex; flex-wrap: wrap; gap: var(--kr-space-2); align-items: center; font: var(--kr-label-md); font-weight: 400; color: var(--kr-on-surface-variant); }
 .card__meta .ico { width: 16px; height: 16px; }
-.card__play { position: relative; z-index: 2; }
+.card__play { position: relative; z-index: 2; margin-right: calc(var(--kr-ear) - var(--kr-space-3)); } /* sits left of the dog-ear, never under it */
 .icon-btn--accent { background: var(--kr-accent); color: var(--kr-on-accent); }
 .icon-btn--accent:hover { box-shadow: var(--kr-elevation-2); background: var(--kr-accent); }
 

@@ -156,7 +156,7 @@ Extended for ä ö ü ß and other languages). No Google Fonts CDN.
 
 | Use | Family | Why |
 |---|---|---|
-| Display, headlines | **Under review** – default **Lexend**; candidates Figtree, Fredoka, Onest (Bricolage Grotesque dropped: its "f" did not fit) | Lexend was designed to make reading easier, which suits a learning product. Compare all candidates live in `apps/kreide-demo`. |
+| Display, headlines | **Under review** – default **Lexend**. Calm: Lexend, Figtree, Onest. Characterful: Shantell Sans, Baloo 2, Fredoka, Space Grotesk, Sora, Unbounded. Handwriting: Patrick Hand, Gochi Hand. (Bricolage Grotesque dropped: its "f" did not fit) | Lexend was designed to make reading easier, which suits a learning product. Compare all candidates live in `apps/kreide-demo`. |
 | Body, labels, UI | **Atkinson Hyperlegible Next** | Designed by the Braille Institute for legibility; clearly distinct letterforms (I l 1, O 0) help young and dyslexic readers. |
 | Numbers in tasks, code | **Atkinson Hyperlegible Mono** | Same legibility, equal-width digits so sums line up. |
 
@@ -229,7 +229,7 @@ typographic quotes („…" in German, "…" in English) and `hyphens: auto` wit
 | `shape-lg` | 16 px | Sheets, dialogs |
 | `shape-xl` | 28 px | Hero panels |
 | `shape-full` | 9999 px | Pills, round icon buttons |
-| `shape-heft` | `radius-card` (8 px) on three corners, top-right folded | **Signature**: cards with a dog-ear of size `ear` (22 px) whose fold is rounded with the same `radius-card`, so ear and corners always match |
+| `shape-heft` | `radius-card` (8 px) on three corners; top-right rounded to 0.78 × `ear` | **Signature**: cards with a folded dog-ear of size `ear` (36 px). The top-right rounding is derived from the ear, so they always match |
 
 ### Elevation
 
@@ -252,8 +252,8 @@ Shadows are tinted with Donau 10, never pure black.
 These make the product recognisable and keep it from looking generic.
 
 - **Heftecke (dog-ear).** Cards use `shape-heft`: small corners (`radius-card`) and a folded top-right
-  corner of size `ear`, in the subject color. The fold's inner corner uses the same `radius-card`, so the
-  ear always matches the card. Backgrounds stay plain (no paper textures): the content is the picture.
+  corner of size `ear` in the subject color; the card's top-right rounding is derived from `ear`, so the
+  two always match. Keep actions (play buttons, icons) clear of the ear. Backgrounds stay plain (no paper textures): the content is the picture.
 - **Kreidestrich (chalk stroke).** Underlines for active navigation and highlighted words are a
   slightly irregular hand-drawn stroke (SVG), in `accent`.
 - **Stamps, not confetti.** Success is shown with a stamp-like badge ("Super!", "Geschafft!") that
@@ -366,6 +366,6 @@ one accent moment per screen, and real game previews on the catalog.
 
 - Is Donau + Marille the right core pair, or should the accent be cooler (e.g. a magenta) for older
   students?
-- Which heading font: Lexend, Figtree, Fredoka or Onest?
+- Which heading font? Compare all candidates in the demo's font picker.
 - Should Sekundarstufe II games use a calmer variant (fewer springs, less accent)?
 - Do we want a high-contrast theme in addition to light and dark from the start?
