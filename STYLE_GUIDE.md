@@ -252,8 +252,10 @@ Shadows are tinted with Donau 10, never pure black.
 These make the product recognisable and keep it from looking generic.
 
 - **Heftecke (dog-ear).** Cards use `shape-heft`: small corners (`radius-card`) and a folded top-right
-  corner of size `ear` in the subject color. The fold cuts the corner in a straight line and the flap's
-  corner uses the same `radius-card` as the card, so nothing looks out of place. Keep actions (play
+  corner of size `ear` in the subject color. The card is cut along the fold (`clip-path`), so no border or
+  background remains behind the flap, and the flap's corner uses the same `radius-card` as the card.
+  Because the cut also clips shadows and outlines, cards show hover and focus with border color and an
+  inset ring instead. Keep actions (play
   buttons, icons) clear of the ear. Backgrounds stay plain (no paper textures): the content is the picture.
 - **Kreidestrich (chalk stroke).** Underlines for active navigation and highlighted words are a
   slightly irregular hand-drawn stroke (SVG), in `accent`.

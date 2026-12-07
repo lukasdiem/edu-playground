@@ -28,14 +28,18 @@ h1, h2 { text-wrap: balance; }
 
 /* ---------- Bands ---------- */
 .band { padding: clamp(40px, 6vw, 88px) max(var(--kr-margin), calc((100% - 1240px) / 2)); }
-.band { --heft-bg: var(--kr-surface); }
-.band--tint { background: var(--kr-surface-container-low); --heft-bg: var(--kr-surface-container-low); }
+.band--tint { background: var(--kr-surface-container-low); }
 
 /* ---------- Heftecke: small radius + dog-ear fold that shares the same radius ---------- */
-.heft { position: relative; overflow: hidden; border-radius: var(--kr-shape-heft); border: 1px solid var(--kr-outline-variant); }
-.heft::before { /* fold: page-colored corner cut straight over a subject-colored flap with the card radius */
+.heft {
+  position: relative; border-radius: var(--kr-shape-heft); border: 1px solid var(--kr-outline-variant);
+  /* the folded corner is really gone: cut along the fold so no border or background shows behind it */
+  clip-path: polygon(0 0, calc(100% - var(--kr-ear)) 0, 100% var(--kr-ear), 100% 100%, 0 100%);
+}
+.heft::before { /* the flap: subject-colored, its corner rounded like the card's other corners */
   content: ""; position: absolute; top: -1px; right: -1px; z-index: 1; width: var(--kr-ear); height: var(--kr-ear);
-  background: linear-gradient(225deg, var(--heft-bg) 50%, var(--subj-strong, var(--kr-primary)) 50%);
+  background: var(--subj-strong, var(--kr-primary));
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
   border-bottom-left-radius: var(--kr-radius-card);
   pointer-events: none;
 }
@@ -202,7 +206,7 @@ h1, h2 { text-wrap: balance; }
 @media (max-width: 839px) { .hero { grid-template-columns: minmax(0, 1fr); } }
 
 .game {
-  background: var(--kr-surface-container-lowest); box-shadow: var(--kr-elevation-1);
+  background: var(--kr-surface-container-lowest);
   padding: var(--kr-space-3) var(--kr-space-4) var(--kr-space-6);
 }
 .game__bar { display: flex; align-items: center; gap: var(--kr-space-2); padding-right: 36px; }
@@ -298,11 +302,12 @@ h1, h2 { text-wrap: balance; }
 .card {
   background: var(--kr-surface-container-lowest); display: grid; grid-template-columns: 56px minmax(0, 1fr) auto;
   align-items: center; gap: var(--kr-space-3); padding: var(--kr-space-2) var(--kr-space-3) var(--kr-space-2) var(--kr-space-2);
-  transition: box-shadow var(--kr-duration-short-4) var(--kr-ease-standard);
+  transition: background var(--kr-duration-short-4) var(--kr-ease-standard), border-color var(--kr-duration-short-4) var(--kr-ease-standard);
   animation: enter var(--kr-duration-medium-2) var(--kr-ease-decelerate) both;
 }
-.card:hover { box-shadow: var(--kr-elevation-2); }
-.card:has(.card__open:focus-visible) { outline: 3px solid var(--kr-focus-ring); outline-offset: 2px; }
+.card:hover { border-color: var(--kr-outline); background: var(--kr-surface-container-low); }
+.card:has(.card__open:focus-visible) { border-color: var(--kr-focus-ring); box-shadow: inset 0 0 0 2px var(--kr-focus-ring); } /* inset: clip-path would cut an outline */
+.card__open:focus-visible { outline: none; }
 .card__thumb { width: 56px; height: 56px; border-radius: var(--kr-radius-card); background: var(--subj); color: var(--subj-strong); display: grid; place-items: center; }
 .card__thumb .ico { width: 30px; height: 30px; }
 .card__body { display: grid; gap: 2px; padding-right: var(--kr-space-2); }
