@@ -67,6 +67,25 @@ test.describe('Kreide demo page', () => {
     await expect(page.locator('#cards .empty')).toBeVisible();
   });
 
+  test('compact game card opens its details in a dialog', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Details zu Silbenzug' }).click();
+    const sheet = page.getByRole('dialog', { name: 'Silbenzug' });
+    await expect(sheet).toBeVisible();
+    await expect(sheet).toContainText('Koppel die Waggons');
+    await expect(sheet).toContainText('Volksschule');
+    await page.keyboard.press('Escape');
+    await expect(sheet).toBeHidden();
+  });
+
+  test('heading font picker switches the display font', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('radio', { name: /Figtree/ }).click();
+    await expect(page.getByRole('radio', { name: /Figtree/ })).toHaveAttribute('aria-checked', 'true');
+    const family = await page.locator('h1').evaluate((el) => getComputedStyle(el).fontFamily);
+    expect(family).toContain('Figtree');
+  });
+
   test('tuner recomputes palettes from a new seed', async ({ page }) => {
     await page.goto('/');
     const before = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--kr-donau-40').trim());

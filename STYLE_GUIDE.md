@@ -6,7 +6,7 @@ Version 0.1 · draft for refinement
 **Material Design 3** (color roles, tonal palettes, type roles, window size classes, motion tokens) and
 learns from other public systems such as **GOV.UK** (plain language, accessibility as a baseline) and
 **Atlassian** and **IBM Carbon** (token naming, spacing discipline). Its character comes from the
-Austrian classroom: squared exercise-book paper, the dog-eared corner of a Heft, chalk on a green board,
+Austrian classroom: the dog-eared corner of a Heft, chalk on a green board,
 and the warm orange of a Marille.
 
 All values below are design tokens. Components use tokens, never raw values. They live in
@@ -118,7 +118,7 @@ follows `prefers-color-scheme` and can be toggled (preference kept in `sessionSt
 | `--kr-on-surface` | Neutral 10 `#181C1F` | Neutral 90 `#E0E3E6` | Body text |
 | `--kr-on-surface-variant` | N.variant 30 `#3E484F` | N.variant 80 `#BEC8D0` | Secondary text, icons |
 | `--kr-outline` | N.variant 50 `#6F7880` | N.variant 60 `#88929A` | Input borders, focus-adjacent lines |
-| `--kr-outline-variant` | N.variant 80 `#BEC8D0` | N.variant 30 `#3E484F` | Dividers, the paper grid |
+| `--kr-outline-variant` | N.variant 80 `#BEC8D0` | N.variant 30 `#3E484F` | Dividers, card borders |
 | `--kr-focus-ring` | Marille 40 | Marille 80 | 3 px focus outline, 2 px offset |
 
 **Rules**
@@ -156,7 +156,7 @@ Extended for ä ö ü ß and other languages). No Google Fonts CDN.
 
 | Use | Family | Why |
 |---|---|---|
-| Display, headlines | **Bricolage Grotesque** | Characterful, slightly quirky grotesque with optical sizes; friendly without being childish. |
+| Display, headlines | **Under review** – default **Lexend**; candidates Figtree, Fredoka, Onest (Bricolage Grotesque dropped: its "f" did not fit) | Lexend was designed to make reading easier, which suits a learning product. Compare all candidates live in `apps/kreide-demo`. |
 | Body, labels, UI | **Atkinson Hyperlegible Next** | Designed by the Braille Institute for legibility; clearly distinct letterforms (I l 1, O 0) help young and dyslexic readers. |
 | Numbers in tasks, code | **Atkinson Hyperlegible Mono** | Same legibility, equal-width digits so sums line up. |
 
@@ -169,11 +169,11 @@ Display sizes are fluid between the compact and expanded window classes.
 
 | Token | Family | Size / line height | Weight | Tracking | Use |
 |---|---|---|---|---|---|
-| `display-lg` | Bricolage | `clamp(2.75rem, 6vw, 4rem)` / 1.05 | 700 | -0.02em | Portal hero, level complete |
-| `display-md` | Bricolage | `clamp(2.25rem, 4.5vw, 3rem)` / 1.1 | 700 | -0.015em | Game title screens |
-| `headline-lg` | Bricolage | 2rem / 1.2 | 650 | -0.01em | Page titles |
-| `headline-md` | Bricolage | 1.75rem / 1.25 | 650 | 0 | Section titles |
-| `headline-sm` | Bricolage | 1.5rem / 1.3 | 600 | 0 | Card group titles |
+| `display-lg` | Display | `clamp(2.75rem, 6vw, 4rem)` / 1.05 | 700 | -0.02em | Portal hero, level complete |
+| `display-md` | Display | `clamp(2.25rem, 4.5vw, 3rem)` / 1.1 | 700 | -0.015em | Game title screens |
+| `headline-lg` | Display | 2rem / 1.2 | 650 | -0.01em | Page titles |
+| `headline-md` | Display | 1.75rem / 1.25 | 650 | 0 | Section titles |
+| `headline-sm` | Display | 1.5rem / 1.3 | 600 | 0 | Card group titles |
 | `title-lg` | Atkinson Next | 1.375rem / 1.35 | 700 | 0 | Card titles, dialog titles |
 | `title-md` | Atkinson Next | 1.125rem / 1.4 | 700 | 0.005em | List headers |
 | `body-lg` | Atkinson Next | 1.125rem / 1.55 | 400 | 0 | Default body, task instructions |
@@ -229,7 +229,7 @@ typographic quotes („…" in German, "…" in English) and `hyphens: auto` wit
 | `shape-lg` | 16 px | Sheets, dialogs |
 | `shape-xl` | 28 px | Hero panels |
 | `shape-full` | 9999 px | Pills, round icon buttons |
-| `shape-heft` | 12 px 28 px 12 px 12 px | **Signature**: catalog and game cards, dog-eared top-right corner |
+| `shape-heft` | `radius-card` (8 px) on three corners, top-right folded | **Signature**: cards with a dog-ear of size `ear` (22 px) whose fold is rounded with the same `radius-card`, so ear and corners always match |
 
 ### Elevation
 
@@ -251,11 +251,9 @@ Shadows are tinted with Donau 10, never pure black.
 
 These make the product recognisable and keep it from looking generic.
 
-- **Kästchenpapier (squared paper).** The portal background and empty game boards carry a subtle 5 mm
-  (20 px) grid in `outline-variant` at 40 % opacity, like an Austrian maths Heft. It can be turned off
-  in high-contrast mode.
-- **Heftecke (dog-ear).** Cards use `shape-heft`: one larger top-right corner. Subject color shows as a
-  small fold triangle in that corner.
+- **Heftecke (dog-ear).** Cards use `shape-heft`: small corners (`radius-card`) and a folded top-right
+  corner of size `ear`, in the subject color. The fold's inner corner uses the same `radius-card`, so the
+  ear always matches the card. Backgrounds stay plain (no paper textures): the content is the picture.
 - **Kreidestrich (chalk stroke).** Underlines for active navigation and highlighted words are a
   slightly irregular hand-drawn stroke (SVG), in `accent`.
 - **Stamps, not confetti.** Success is shown with a stamp-like badge ("Super!", "Geschafft!") that
@@ -319,7 +317,7 @@ Built once in `packages/ui` as Web Components, styled only with tokens.
 | Icon button | 48 × 48 min, always with an accessible label |
 | Play button | Large pill in `accent` with `on-accent`; the single most important action on a game card or title screen |
 | Chip (filter, assist) | `secondary-container` when selected, with a check icon |
-| Game card | `shape-heft`, subject fold, title, age badge, purpose icons, "offline ready" icon |
+| Game card | Compact: `shape-heft`, subject icon tile, subject, title, age, minutes, play button. Summary, school level, purpose and offline status live in a detail sheet opened by tapping the card. |
 | Top app bar | Back, title, language switch, fullscreen toggle |
 | Progress | Segmented bar (one segment per task) rather than a percentage |
 | Feedback banner | Success / hint / info variants, icon + text, `aria-live="polite"` |
@@ -359,7 +357,7 @@ Built once in `packages/ui` as Web Components, styled only with tokens.
 - Over-rounded everything (24 px radius on every element) and pastel without contrast.
 - Confetti for every click. Celebration is earned.
 
-Instead: content-led layouts, the squared-paper texture, the Heftecke card, a confident type pairing,
+Instead: content-led layouts on plain surfaces, the Heftecke card, a confident type pairing,
 one accent moment per screen, and real game previews on the catalog.
 
 ---
@@ -368,5 +366,6 @@ one accent moment per screen, and real game previews on the catalog.
 
 - Is Donau + Marille the right core pair, or should the accent be cooler (e.g. a magenta) for older
   students?
-- Should Sekundarstufe II games use a calmer variant (no squared paper, fewer springs)?
+- Which heading font: Lexend, Figtree, Fredoka or Onest?
+- Should Sekundarstufe II games use a calmer variant (fewer springs, less accent)?
 - Do we want a high-contrast theme in addition to light and dark from the start?

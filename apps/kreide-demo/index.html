@@ -50,7 +50,7 @@
         </div>
       </div>
 
-      <article class="game" aria-labelledby="game-title" style="--subj: var(--kr-math); --on-subj: var(--kr-on-math); --subj-strong: var(--kr-math-strong)">
+      <article class="game heft" aria-labelledby="game-title" style="--subj: var(--kr-math); --on-subj: var(--kr-on-math); --subj-strong: var(--kr-math-strong)">
         <header class="game__bar">
           <button type="button" class="icon-btn icon-btn--quiet" data-icon="arrow_back" aria-label="Zurück" data-i18n-label="back"></button>
           <h2 id="game-title" class="game__title" data-i18n="game.title">Bruch-Pizza</h2>
@@ -81,11 +81,13 @@
     </section>
 
     <!-- ============ TYPE ============ -->
-    <section class="band band--paper" id="type" aria-labelledby="type-h">
+    <section class="band" id="type" aria-labelledby="type-h">
       <div class="section-head">
         <h2 id="type-h" data-i18n="type.h">Schrift: Bricolage trifft Atkinson</h2>
         <p data-i18n="type.p">Bricolage Grotesque gibt Charakter, Atkinson Hyperlegible Next sorgt für Lesbarkeit. Ziffern in Aufgaben stehen in Atkinson Mono, damit Rechnungen sauber untereinander stehen.</p>
       </div>
+      <p class="sub" id="fontpick-h" data-i18n="type.pick">Überschrift-Schrift zum Vergleichen wählen</p>
+      <div class="fontpick" id="fontpick" role="radiogroup" aria-labelledby="fontpick-h"></div>
       <div class="specimen" id="specimen"></div>
     </section>
 
@@ -163,7 +165,7 @@
     </section>
 
     <!-- ============ CATALOG ============ -->
-    <section class="band band--paper" id="catalog" aria-labelledby="cat-h">
+    <section class="band" id="catalog" aria-labelledby="cat-h">
       <div class="section-head">
         <h2 id="cat-h" data-i18n="cat.h">Spielekatalog</h2>
         <p data-i18n="cat.p">So könnte die Startseite Spiele nach Fach, Zweck und Alter ordnen. Die Filter funktionieren.</p>
@@ -240,6 +242,8 @@
       </div>
     </section>
   </main>
+
+  <dialog class="sheet" id="sheet" aria-labelledby="sheet-title"></dialog>
 
   <footer class="band footer">
     <p data-i18n="footer">Kreide 0.1 · Teil von Edu Playground · Schriften und Icons lokal eingebunden, keine externen Anfragen, nichts gespeichert.</p>

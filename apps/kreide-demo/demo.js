@@ -16,7 +16,7 @@ import { tonalPalette } from './vendor/hct.js';
       'nav.colors': 'Farben', 'nav.type': 'Schrift', 'nav.space': 'Abstände & Formen', 'nav.components': 'Komponenten',
       'nav.catalog': 'Spielekatalog', 'nav.motion': 'Bewegung', 'nav.layout': 'Layout', 'nav.tune': 'Anpassen',
       'hero.kicker': 'Designsprache für Edu Playground · Entwurf 0.1', 'hero.title': 'Kreide',
-      'hero.lead': 'Ruhige Flächen, lebendige Momente. Kästchenpapier, die Heftecke und das Orange der Marille machen jedes Spiel wiedererkennbar. Probier die Aufgabe aus: so fühlen sich richtig und falsch an.',
+      'hero.lead': 'Ruhige Flächen, lebendige Momente. Kreidestriche, die Heftecke und das Orange der Marille machen jedes Spiel wiedererkennbar. Probier die Aufgabe aus: so fühlen sich richtig und falsch an.',
       'hero.tune': 'Farben anpassen', 'hero.catalog': 'Katalog ansehen',
       'game.title': 'Bruch-Pizza', 'game.ask': 'Wie viel von der Pizza ist schon belegt?', 'game.stamp': 'Super!',
       'game.right': 'Richtig! {f}, gut überlegt.', 'game.wrong': 'Fast! Zähl zuerst alle Stücke, dann die belegten.',
@@ -31,12 +31,12 @@ import { tonalPalette } from './vendor/hct.js';
       'role.success': 'Richtig, erledigt', 'role.warning': 'Tipp, fast richtig', 'role.error': 'Nur Systemfehler', 'role.info': 'Hinweise',
       'role.surface': 'Seitenhintergrund', 'role.surfaceC': 'Navigation, Panels',
       'subj.math': 'Mathematik', 'subj.language': 'Sprachen', 'subj.science': 'Naturwissenschaften', 'subj.society': 'Gesellschaft', 'subj.arts': 'Kreatives', 'subj.logic': 'Logik & Informatik',
-      'type.h': 'Schrift: Bricolage trifft Atkinson',
-      'type.p': 'Bricolage Grotesque gibt Charakter, Atkinson Hyperlegible Next sorgt für Lesbarkeit. Ziffern in Aufgaben stehen in Atkinson Mono, damit Rechnungen sauber untereinander stehen.',
+      'type.h': 'Schrift: Überschrift trifft Atkinson', 'type.pick': 'Überschrift-Schrift zum Vergleichen wählen',
+      'type.p': 'Die Überschrift-Schrift gibt Charakter, Atkinson Hyperlegible Next sorgt für Lesbarkeit. Ziffern in Aufgaben stehen in Atkinson Mono, damit Rechnungen sauber untereinander stehen. Wähl unten eine Überschrift-Schrift: die ganze Seite wechselt mit.',
       'spec.display': 'Geschafft, Level 3!', 'spec.headline': 'Brüche entdecken mit Pizza', 'spec.title': 'Teile gerecht auf',
       'spec.body': 'Im Jänner backt die 3b Pizza. Jede Pizza wird in gleich große Stücke geteilt. Wie viele Stücke bekommt jedes Kind, wenn vier Kinder an einem Tisch sitzen?',
       'spec.label': 'Weiter zur nächsten Aufgabe',
-      'space.h': 'Abstände, Formen, Tiefe', 'space.p': 'Ein 4-px-Raster, Ecken nach Material 3 und als Erkennungszeichen die Heftecke: eine größere Ecke oben rechts.',
+      'space.h': 'Abstände, Formen, Tiefe', 'space.p': 'Ein 4-px-Raster, Ecken nach Material 3 und als Erkennungszeichen die Heftecke: ein Eselsohr oben rechts, dessen Rundung zu den kleinen Ecken passt.',
       'space.scale': 'Abstandsskala', 'space.shapes': 'Formen', 'space.elev': 'Tiefe',
       'comp.h': 'Komponenten', 'comp.p': 'Die erste Gruppe für packages/ui. Mindestgröße 48 px, in Spielen für 6- bis 10-Jährige 56 px. Fokus mit der Tabulatortaste ausprobieren.',
       'comp.buttons': 'Buttons', 'comp.check': 'Prüfen', 'comp.hint': 'Tipp', 'comp.skip': 'Überspringen', 'comp.cancel': 'Abbrechen',
@@ -45,10 +45,12 @@ import { tonalPalette } from './vendor/hct.js';
       'fb.success': 'Richtig! Drei Viertel, gut überlegt.', 'fb.warning': 'Fast! Zähl zuerst, in wie viele Stücke die Pizza geteilt ist.',
       'fb.info': 'Tipp: Du kannst auch mit der Tastatur spielen.', 'fb.error': 'Das Spiel konnte nicht geladen werden. Lade die Seite neu.',
       'fb.note': 'Falsche Antworten sind kein Fehler: sie bekommen Honig mit Tipp. Ziegelrot gibt es nur, wenn etwas kaputt ist.',
-      'cat.h': 'Spielekatalog', 'cat.p': 'So könnte die Startseite Spiele nach Fach, Zweck und Alter ordnen. Die Filter funktionieren.',
+      'cat.h': 'Spielekatalog', 'cat.p': 'So könnte die Startseite Spiele nach Fach, Zweck und Alter ordnen. Karten zeigen nur das Nötigste, ein Tipp auf die Karte öffnet die Details. Die Filter funktionieren.',
       'cat.subject': 'Fach', 'cat.age': 'Alter', 'cat.all': 'Alle Fächer', 'cat.anyAge': 'Jedes Alter',
       'cat.vs': 'Volksschule · 6–10', 'cat.s1': 'Sek I · 10–14', 'cat.s2': 'Sek II · 14–19', 'cat.years': 'Jahre', 'cat.min': 'Min.',
-      'cat.empty': 'Noch kein Spiel für diese Auswahl. Vielleicht das nächste?', 'cat.sample': 'Beispielspiele zur Illustration, noch nicht gebaut.',
+      'cat.empty': 'Noch kein Spiel für diese Auswahl. Vielleicht das nächste?', 'cat.details': 'Details zu {g}', 'cat.close': 'Schließen',
+      'cat.ageLabel': 'Alter', 'cat.level': 'Schulstufe', 'cat.duration': 'Dauer', 'cat.purpose': 'Zweck', 'cat.offlineLabel': 'Offline',
+      'level.vs': 'Volksschule', 'level.s1': 'Sek\u00a0I', 'level.s2': 'Sek\u00a0II', 'cat.offlineYes': 'Ja, nach dem ersten Laden', 'cat.sample': 'Beispielspiele zur Illustration, noch nicht gebaut.',
       'purpose.practice': 'Üben', 'purpose.discover': 'Entdecken', 'purpose.challenge': 'Knobeln', 'purpose.create': 'Gestalten',
       'motion.h': 'Bewegung erklärt, was passiert ist',
       'motion.p': 'Kurven und Dauern nach Material 3, Federn für Spielmomente. Mit „Bewegung reduzieren“ im System werden alle Animationen zu kurzen Überblendungen.',
@@ -61,7 +63,7 @@ import { tonalPalette } from './vendor/hct.js';
       'tune.h': 'Anpassen', 'tune.p': 'Ändere die Ausgangsfarben: die ganze Seite rechnet ihre Tonpaletten mit Materials HCT-Farbmodell neu. Wenn es passt, kopiere die Werte und schick sie mir.',
       'tune.out': 'Tokens', 'tune.copy': 'Kopieren', 'tune.copied': 'Kopiert', 'tune.reset': 'Zurücksetzen',
       'tune.primary': 'Primär (Donau)', 'tune.secondary': 'Sekundär (Tafel)', 'tune.accent': 'Akzent (Marille)',
-      'tune.heft': 'Heftecke-Radius', 'tune.grid': 'Kästchenpapier zeigen',
+      'tune.radius': 'Eckenradius', 'tune.ear': 'Eselsohr-Größe',
       footer: 'Kreide 0.1 · Teil von Edu Playground · Schriften und Icons lokal eingebunden, keine externen Anfragen, nichts gespeichert.',
       theme: 'Farbschema: {m}', 'theme.auto': 'System', 'theme.light': 'Hell', 'theme.dark': 'Dunkel',
     },
@@ -70,7 +72,7 @@ import { tonalPalette } from './vendor/hct.js';
       'nav.colors': 'Color', 'nav.type': 'Type', 'nav.space': 'Space & shape', 'nav.components': 'Components',
       'nav.catalog': 'Game catalog', 'nav.motion': 'Motion', 'nav.layout': 'Layout', 'nav.tune': 'Tune',
       'hero.kicker': 'Design language for Edu Playground · draft 0.1', 'hero.title': 'Kreide',
-      'hero.lead': 'Calm surfaces, lively moments. Squared paper, the dog-eared corner and the orange of an apricot make every game recognisable. Try the task: this is how right and wrong feel.',
+      'hero.lead': 'Calm surfaces, lively moments. Chalk strokes, the dog-eared corner and the orange of an apricot make every game recognisable. Try the task: this is how right and wrong feel.',
       'hero.tune': 'Tune the colors', 'hero.catalog': 'See the catalog',
       'game.title': 'Fraction Pizza', 'game.ask': 'How much of the pizza has toppings?', 'game.stamp': 'Great!',
       'game.right': 'Right! {f}, well thought through.', 'game.wrong': 'Almost! Count all the slices first, then the ones with toppings.',
@@ -85,12 +87,12 @@ import { tonalPalette } from './vendor/hct.js';
       'role.success': 'Correct, done', 'role.warning': 'Hint, almost', 'role.error': 'System errors only', 'role.info': 'Tips',
       'role.surface': 'Page background', 'role.surfaceC': 'Navigation, panels',
       'subj.math': 'Math', 'subj.language': 'Languages', 'subj.science': 'Science', 'subj.society': 'Society', 'subj.arts': 'Arts & music', 'subj.logic': 'Logic & computing',
-      'type.h': 'Type: Bricolage meets Atkinson',
-      'type.p': 'Bricolage Grotesque brings character, Atkinson Hyperlegible Next keeps everything readable. Numbers in tasks use Atkinson Mono so sums line up.',
+      'type.h': 'Type: a heading face meets Atkinson', 'type.pick': 'Pick a heading font to compare',
+      'type.p': 'The heading face brings character, Atkinson Hyperlegible Next keeps everything readable. Numbers in tasks use Atkinson Mono so sums line up. Pick a heading font below: the whole page switches with it.',
       'spec.display': 'Done, level 3!', 'spec.headline': 'Discover fractions with pizza', 'spec.title': 'Share it fairly',
       'spec.body': 'In January, class 3b bakes pizza. Each pizza is cut into equal slices. How many slices does each child get when four children share a table?',
       'spec.label': 'On to the next task',
-      'space.h': 'Space, shape, depth', 'space.p': 'A 4 px grid, Material 3 corners and, as a signature, the Heftecke: one larger top-right corner like a dog-eared exercise book.',
+      'space.h': 'Space, shape, depth', 'space.p': 'A 4 px grid, Material 3 corners and, as a signature, the Heftecke: a dog-ear in the top-right corner whose rounding matches the small corners.',
       'space.scale': 'Spacing scale', 'space.shapes': 'Shapes', 'space.elev': 'Depth',
       'comp.h': 'Components', 'comp.p': 'The first set for packages/ui. Minimum size 48 px, 56 px in games for ages 6–10. Try the focus with the Tab key.',
       'comp.buttons': 'Buttons', 'comp.check': 'Check', 'comp.hint': 'Hint', 'comp.skip': 'Skip', 'comp.cancel': 'Cancel',
@@ -99,10 +101,12 @@ import { tonalPalette } from './vendor/hct.js';
       'fb.success': 'Right! Three quarters, well thought through.', 'fb.warning': 'Almost! First count how many slices the pizza has.',
       'fb.info': 'Tip: you can also play with the keyboard.', 'fb.error': 'The game could not be loaded. Reload the page.',
       'fb.note': 'A wrong answer is not an error: it gets honey and a hint. Brick red is only for things that are broken.',
-      'cat.h': 'Game catalog', 'cat.p': 'How the landing page could sort games by subject, purpose and age. The filters work.',
+      'cat.h': 'Game catalog', 'cat.p': 'How the landing page could sort games by subject, purpose and age. Cards show only the essentials; tap a card for the details. The filters work.',
       'cat.subject': 'Subject', 'cat.age': 'Age', 'cat.all': 'All subjects', 'cat.anyAge': 'Any age',
       'cat.vs': 'Primary · 6–10', 'cat.s1': 'Lower secondary · 10–14', 'cat.s2': 'Upper secondary · 14–19', 'cat.years': 'years', 'cat.min': 'min',
-      'cat.empty': 'No game for this choice yet. Maybe the next one?', 'cat.sample': 'Sample games for illustration, not built yet.',
+      'cat.empty': 'No game for this choice yet. Maybe the next one?', 'cat.details': 'Details for {g}', 'cat.close': 'Close',
+      'cat.ageLabel': 'Age', 'cat.level': 'School level', 'cat.duration': 'Duration', 'cat.purpose': 'Purpose', 'cat.offlineLabel': 'Offline',
+      'level.vs': 'Primary', 'level.s1': 'Lower\u00a0secondary', 'level.s2': 'Upper\u00a0secondary', 'cat.offlineYes': 'Yes, after the first load', 'cat.sample': 'Sample games for illustration, not built yet.',
       'purpose.practice': 'Practice', 'purpose.discover': 'Discover', 'purpose.challenge': 'Puzzle', 'purpose.create': 'Create',
       'motion.h': 'Motion explains what happened',
       'motion.p': 'Curves and durations from Material 3, springs for game moments. With "reduce motion" turned on in the system, every animation becomes a short fade.',
@@ -115,7 +119,7 @@ import { tonalPalette } from './vendor/hct.js';
       'tune.h': 'Tune', 'tune.p': 'Change the seed colors: the whole page recomputes its tonal palettes with Material\'s HCT color model. When it feels right, copy the values and send them to me.',
       'tune.out': 'Tokens', 'tune.copy': 'Copy', 'tune.copied': 'Copied', 'tune.reset': 'Reset',
       'tune.primary': 'Primary (Donau)', 'tune.secondary': 'Secondary (Tafel)', 'tune.accent': 'Accent (Marille)',
-      'tune.heft': 'Heftecke radius', 'tune.grid': 'Show squared paper',
+      'tune.radius': 'Corner radius', 'tune.ear': 'Dog-ear size',
       footer: 'Kreide 0.1 · part of Edu Playground · fonts and icons self-hosted, no external requests, nothing stored.',
       theme: 'Color scheme: {m}', 'theme.auto': 'System', 'theme.light': 'Light', 'theme.dark': 'Dark',
     },
@@ -148,6 +152,13 @@ import { tonalPalette } from './vendor/hct.js';
     { n: 'Surface container', tok: 'surface-container', d: 'role.surfaceC', l: ['#ECEEF1', '#181C1F'], k: ['#1C2023', '#E0E3E6'] },
   ];
   const TONES = [10, 20, 30, 40, 50, 60, 70, 80, 90, 95];
+  const FONTS = [
+    { name: 'Lexend', note: { de: 'Für leichteres Lesen entwickelt · Empfehlung', en: 'Designed for reading ease · recommended' } },
+    { name: 'Figtree', note: { de: 'Klar, freundlich, geometrisch', en: 'Clear, friendly, geometric' } },
+    { name: 'Fredoka', note: { de: 'Rund und verspielt, eher für Jüngere', en: 'Rounded and playful, leans younger' } },
+    { name: 'Onest', note: { de: 'Ruhig und modern, auch für Ältere', en: 'Calm and modern, suits older students' } },
+    { name: 'Bricolage Grotesque', note: { de: 'Bisherige Wahl, zum Vergleich', en: 'Previous choice, for comparison' } },
+  ];
   const PALETTES = [
     { name: 'Donau', v: 'donau' }, { name: 'Tafel', v: 'tafel' }, { name: 'Marille', v: 'marille' },
   ];
@@ -203,21 +214,23 @@ import { tonalPalette } from './vendor/hct.js';
     renderRoles();
 
     $('#subjects').innerHTML = SUBJECTS.map((s) => `
-      <div class="subj" style="${subjStyle(s.key)}">${icon(s.icon)}<div><b>${esc(t('subj.' + s.key))}</b><br><code>--kr-${s.key}</code></div></div>`).join('');
+      <div class="subj heft" style="${subjStyle(s.key)}">${icon(s.icon)}<div><b>${esc(t('subj.' + s.key))}</b><br><code>--kr-${s.key}</code></div></div>`).join('');
 
     const specs = [
-      ['display-lg', 'Bricolage 700', 'spec.display'], ['headline-lg', 'Bricolage 650', 'spec.headline'], ['headline-sm', 'Bricolage 600', 'spec.headline'],
+      ['display-lg', `${font} 700`, 'spec.display'], ['headline-lg', `${font} 650`, 'spec.headline'], ['headline-sm', `${font} 600`, 'spec.headline'],
       ['title-lg', 'Atkinson Next 700', 'spec.title'], ['body-lg', 'Atkinson Next 400', 'spec.body'], ['body-md', 'Atkinson Next 400', 'spec.body'],
       ['label-lg', 'Atkinson Next 700', 'spec.label'], ['task-xl', 'Atkinson Mono 600', null],
     ];
+    renderFontPick();
     $('#specimen').innerHTML = specs.map(([tok, fam, k]) => `
       <div class="spec"><div class="spec__meta"><b>${tok}</b>${fam}</div>
       <div class="spec__sample" style="font:var(--kr-${tok})">${k ? esc(t(k)) : '3/4 + 1/8 = 7/8 · 0 O 1 l I'}</div></div>`).join('');
 
     const space = [1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 24];
     $('#spacing').innerHTML = space.map((n) => `<li><span>space-${n}</span><span>${n * 4}px</span><i style="width:var(--kr-space-${n})"></i></li>`).join('');
-    $('#shapes').innerHTML = ['xs', 'sm', 'md', 'lg', 'xl', 'full', 'heft'].map((s) =>
-      `<div class="shape${s === 'heft' ? ' shape--heft' : ''}" style="border-radius:var(--kr-shape-${s})">shape-${s}</div>`).join('');
+    $('#shapes').innerHTML = ['xs', 'sm', 'md', 'lg', 'xl', 'full'].map((s) =>
+      `<div class="shape" style="border-radius:var(--kr-shape-${s})">shape-${s}</div>`).join('') +
+      `<div class="shape shape--heft heft" style="--subj-strong:var(--kr-accent-strong)">shape-heft</div>`;
     $('#elevations').innerHTML = [0, 1, 2, 3].map((e) =>
       `<div class="elev" style="box-shadow:${e ? `var(--kr-elevation-${e})` : '0 0 0 1px var(--kr-outline-variant)'}">elevation-${e}</div>`).join('');
 
@@ -243,24 +256,49 @@ import { tonalPalette } from './vendor/hct.js';
     const r = AGES[filter.age].r;
     const list = GAMES.filter((g) => (!filter.subj || g.subj === filter.subj) && (!r || (g.age[0] < r[1] && g.age[1] >= r[0])));
     $('#cards').innerHTML = list.length ? list.map((g, i) => `
-      <article class="card" style="${subjStyle(g.subj)}; animation-delay:${i * 40}ms">
-        <div class="card__art"><svg viewBox="0 0 280 132" aria-hidden="true">${ART[g.art]}</svg></div>
+      <article class="card heft" style="${subjStyle(g.subj)}; animation-delay:${i * 40}ms">
+        <div class="card__thumb" aria-hidden="true">${icon(SUBJECTS.find((x) => x.key === g.subj).icon)}</div>
         <div class="card__body">
-          <span class="card__subj">${esc(t('subj.' + g.subj))}</span>
-          <h3>${esc(g.t[lang])}</h3>
-          <p>${esc(g.s[lang])}</p>
+          <span class="card__subj">${esc(t('subj.' + g.subj))}${g.isNew ? `<span class="badge badge--accent">${esc(t('comp.new'))}</span>` : ''}</span>
+          <h3><button type="button" class="card__open" data-game="${g.id}" aria-haspopup="dialog" aria-label="${esc(t('cat.details', { g: g.t[lang] }))}">${esc(g.t[lang])}</button></h3>
           <div class="card__meta">
-            <span class="badge">${g.age[0]}–${g.age[1]} ${esc(t('cat.years'))}</span>
-            ${g.isNew ? `<span class="badge badge--accent">${esc(t('comp.new'))}</span>` : ''}
-            <span class="badge badge--offline">${icon('schedule')}${g.min} ${esc(t('cat.min'))}</span>
+            <span class="badge">${g.age[0]}–${g.age[1]}</span>
+            <span>${icon('schedule')} ${g.min} ${esc(t('cat.min'))}</span>
           </div>
         </div>
-        <div class="card__foot">
-          <span class="card__purpose">${g.purposes.map((p) => esc(t('purpose.' + p))).join(' · ')}</span>
-          <button type="button" class="btn btn--play" aria-label="${esc(t('comp.play'))}: ${esc(g.t[lang])}">${icon('play_arrow')}${esc(t('comp.play'))}</button>
-        </div>
+        <button type="button" class="icon-btn icon-btn--accent card__play" aria-label="${esc(t('comp.play'))}: ${esc(g.t[lang])}">${icon('play_arrow')}</button>
       </article>`).join('') : `<p class="empty">${esc(t('cat.empty'))}</p>`;
   }
+
+  const levelOf = (age) => [['level.vs', 6, 10], ['level.s1', 10, 14], ['level.s2', 14, 19]]
+    .filter(([, lo, hi]) => age[0] < hi && age[1] > lo).map(([k]) => t(k)).join(' · ');
+  function openSheet(id) {
+    const g = GAMES.find((x) => x.id === id);
+    const sheet = $('#sheet');
+    sheet.setAttribute('style', subjStyle(g.subj));
+    sheet.innerHTML = `
+      <div class="sheet__art" aria-hidden="true"><svg viewBox="0 0 280 132" preserveAspectRatio="xMidYMid meet">${ART[g.art]}</svg></div>
+      <div class="sheet__body">
+        <div class="sheet__head">
+          <div><span class="card__subj">${esc(t('subj.' + g.subj))}</span><h2 id="sheet-title">${esc(g.t[lang])}</h2></div>
+          <button type="button" class="icon-btn" data-close aria-label="${esc(t('cat.close'))}">${icon('close')}</button>
+        </div>
+        <p>${esc(g.s[lang])}</p>
+        <dl class="facts">
+          <div><dt>${esc(t('cat.ageLabel'))}</dt><dd>${g.age[0]}–${g.age[1]} ${esc(t('cat.years'))}</dd></div>
+          <div><dt>${esc(t('cat.level'))}</dt><dd>${esc(levelOf(g.age))}</dd></div>
+          <div><dt>${esc(t('cat.duration'))}</dt><dd>${g.min} ${esc(t('cat.min'))}</dd></div>
+          <div><dt>${esc(t('cat.purpose'))}</dt><dd>${g.purposes.map((p) => esc(t('purpose.' + p))).join(' · ')}</dd></div>
+          <div><dt>${esc(t('cat.offlineLabel'))}</dt><dd>${esc(t('cat.offlineYes'))}</dd></div>
+        </dl>
+        <button type="button" class="btn btn--play">${icon('play_arrow')}${esc(t('comp.play'))}</button>
+      </div>`;
+    sheet.showModal();
+  }
+  $('#cards').addEventListener('click', (e) => { const b = e.target.closest('.card__open'); if (b) openSheet(b.dataset.game); });
+  $('#sheet').addEventListener('click', (e) => {
+    if (e.target.closest('[data-close]') || e.target === e.currentTarget) e.currentTarget.close();
+  });
   $('#f-subject').addEventListener('click', (e) => { const b = e.target.closest('[data-subj]'); if (!b) return; filter.subj = b.dataset.subj || null; renderCatalog(); $(`#f-subject [data-subj="${filter.subj ?? ''}"]`).focus(); });
   $('#f-age').addEventListener('click', (e) => { const b = e.target.closest('[data-age]'); if (!b) return; filter.age = +b.dataset.age; renderCatalog(); $(`#f-age [data-age="${filter.age}"]`).focus(); });
   $('#demo-chips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.querySelector('.ico')?.remove(); if (on) b.insertAdjacentHTML('afterbegin', icon('check')); });
@@ -341,14 +379,15 @@ import { tonalPalette } from './vendor/hct.js';
 
   /* ------------------------------------------------------------------ palettes + tuner */
   const seeds = { ...DEFAULT_SEEDS };
-  let heft = 28, grid = true;
+  let radius = 8, ear = 22, font = FONTS[0].name;
   const pal = {};
   function computePalettes() {
     for (const [k, v] of Object.entries(SEEDS)) pal[k] = tonalPalette(seeds[k], v.min);
     const root = document.documentElement.style;
     for (const k of Object.keys(pal)) for (const tone of TONES) root.setProperty(`--kr-${k}-${tone}`, pal[k][tone]);
-    root.setProperty('--kr-shape-heft', `12px ${heft}px 12px 12px`);
-    document.body.classList.toggle('no-grid', !grid);
+    root.setProperty('--kr-radius-card', `${radius}px`);
+    root.setProperty('--kr-ear', `${ear}px`);
+    root.setProperty('--kr-font-display', `'${font}', system-ui, sans-serif`);
   }
   function renderPalettes() {
     $('#palettes').innerHTML = PALETTES.map((p) => `
@@ -358,7 +397,7 @@ import { tonalPalette } from './vendor/hct.js';
   function renderTokens() {
     const lines = ['/* Kreide seeds */', ...Object.entries(seeds).map(([k, v]) => `/* ${k}: ${v.toUpperCase()} */`), ':root {'];
     for (const k of Object.keys(pal)) for (const half of [TONES.slice(0, 5), TONES.slice(5)]) lines.push('  ' + half.map((tn) => `--kr-${k}-${tn}: ${pal[k][tn]};`).join(' '));
-    lines.push(`  --kr-shape-heft: 12px ${heft}px 12px 12px;`, '}');
+    lines.push(`  --kr-radius-card: ${radius}px; --kr-ear: ${ear}px;`, `  --kr-font-display: '${font}', system-ui, sans-serif;`, '}');
     $('#tokens-out').textContent = lines.join('\n');
   }
   function renderTuner() {
@@ -366,15 +405,15 @@ import { tonalPalette } from './vendor/hct.js';
       <div class="seed"><input type="color" id="seed-${k}" value="${seeds[k]}" aria-describedby="seed-${k}-hex">
       <label for="seed-${k}"><b>${esc(t(v.label))}</b><span id="seed-${k}-hex">${seeds[k].toUpperCase()}</span></label>
       <button type="button" class="btn btn--text" data-reset="${k}">${esc(t('tune.reset'))}</button></div>`).join('') + `
-      <div class="range"><label for="heft">${esc(t('tune.heft'))}<span>${heft}px</span></label><input type="range" id="heft" min="12" max="40" step="2" value="${heft}"></div>
-      <label class="check"><input type="checkbox" id="grid" ${grid ? 'checked' : ''}>${esc(t('tune.grid'))}</label>`;
+      <div class="range"><label for="radius">${esc(t('tune.radius'))}<span>${radius}px</span></label><input type="range" id="radius" min="4" max="14" step="1" value="${radius}"></div>
+      <div class="range"><label for="ear">${esc(t('tune.ear'))}<span>${ear}px</span></label><input type="range" id="ear" min="14" max="34" step="2" value="${ear}"></div>`;
   }
   function applyTuning() { computePalettes(); renderPalettes(); renderRoles(); renderTokens(); }
   $('#tuner').addEventListener('input', (e) => {
     const el = e.target;
     if (el.id.startsWith('seed-')) { const k = el.id.slice(5); seeds[k] = el.value; $(`#seed-${k}-hex`).textContent = el.value.toUpperCase(); }
-    if (el.id === 'heft') { heft = +el.value; el.previousElementSibling.lastElementChild.textContent = `${heft}px`; }
-    if (el.id === 'grid') grid = el.checked;
+    if (el.id === 'radius') { radius = +el.value; el.previousElementSibling.lastElementChild.textContent = `${radius}px`; }
+    if (el.id === 'ear') { ear = +el.value; el.previousElementSibling.lastElementChild.textContent = `${ear}px`; }
     applyTuning();
   });
   $('#tuner').addEventListener('click', (e) => {
@@ -385,6 +424,25 @@ import { tonalPalette } from './vendor/hct.js';
     const label = $('#copy span');
     try { await navigator.clipboard.writeText($('#tokens-out').textContent); label.textContent = t('tune.copied'); setTimeout(() => (label.textContent = t('tune.copy')), 1600); }
     catch { const sel = getSelection(); const r = document.createRange(); r.selectNodeContents($('#tokens-out')); sel.removeAllRanges(); sel.addRange(r); }
+  });
+
+  /* ------------------------------------------------------------------ heading font picker */
+  function renderFontPick() {
+    $('#fontpick').innerHTML = FONTS.map((f) => `
+      <button type="button" role="radio" aria-checked="${f.name === font}" data-font="${esc(f.name)}" tabindex="${f.name === font ? 0 : -1}">
+        <b style="font-family:'${f.name}'">Aufgabe fff</b><span>${esc(f.name)} · ${esc(f.note[lang])}</span>
+      </button>`).join('');
+  }
+  function pickFont(name) {
+    font = name; applyTuning(); renderStatic();
+    $(`#fontpick [data-font="${name}"]`).focus();
+  }
+  $('#fontpick').addEventListener('click', (e) => { const b = e.target.closest('[data-font]'); if (b) pickFont(b.dataset.font); });
+  $('#fontpick').addEventListener('keydown', (e) => {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!step) return;
+    e.preventDefault();
+    const i = FONTS.findIndex((f) => f.name === font);
+    pickFont(FONTS[(i + step + FONTS.length) % FONTS.length].name);
   });
 
   /* ------------------------------------------------------------------ theme + language */
