@@ -23,7 +23,8 @@ onto a game. Fun, fairness and a sense of progress come first; there are no dark
 ### Languages
 - Every user-facing string exists in **German (`de`, default)** and **English (`en`)** unless a game's
   manifest explicitly states otherwise (e.g. a game that teaches one specific language).
-- No hard-coded user-facing strings in components. All text goes through the shared i18n package.
+- No hard-coded user-facing strings in components. All text goes through i18next via the shared
+  `packages/i18n` wrapper; resources are bundled, never fetched.
 - German is Austrian German where it matters (e.g. "Jänner", "Matura", "Volksschule").
 - A missing translation key is a build/test failure, not a runtime fallback.
 

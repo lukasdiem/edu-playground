@@ -1,7 +1,7 @@
 # Architecture
 
-Status: **proposal**. Items marked _(pending)_ wait on a decision; the recommended option is written in
-so the rest of the plan stays concrete. When a decision is made, update the decision log at the end.
+Status: **accepted** for the core stack (see decision log). Items marked _proposed_ are reasonable
+defaults that can still change without a formal decision. Record every new decision in the log at the end.
 
 ## Goals that shape the architecture
 
@@ -34,7 +34,7 @@ edu-playground/
 │       ├── src/
 │       │   ├── logic/           # Pure TypeScript: rules, scoring, task generation. No DOM.
 │       │   ├── ui/              # Rendering: DOM, canvas, framework components
-│       │   ├── i18n/            # de.ts, en.ts – typed message dictionaries
+│       │   ├── i18n/            # de.json, en.json – i18next resources
 │       │   ├── assets/          # Self-hosted images, sounds, data
 │       │   └── main.ts          # Boot: i18n, storage, tokens, service worker, mount
 │       └── tests/
@@ -43,7 +43,7 @@ edu-playground/
 ├── packages/                    # Shared, framework-agnostic building blocks
 │   ├── design-tokens/           # CSS custom properties + TS export, generated from STYLE_GUIDE values
 │   ├── ui/                      # Accessible primitives (buttons, dialogs, game chrome) as Web Components
-│   ├── i18n/                    # Typed DE/EN message handling, locale detection, formatting
+│   ├── i18n/                    # Thin wrapper around i18next: shared config, typed resources, locale detection
 │   ├── storage/                 # Versioned, namespaced sessionStorage adapter (swappable backend)
 │   ├── game-sdk/                # Manifest types, game lifecycle, progress events, fullscreen helpers
 │   ├── pwa/                     # Service worker / precache configuration helpers
@@ -80,7 +80,7 @@ Rules for the structure:
 | Default game stack | Plain TS + Web Components from `packages/ui`; canvas games may use an engine such as Phaser or PixiJS | proposed | Smallest footprint; framework only when a game needs it |
 | Shared UI primitives | Web Components (Lit or hand-written) | proposed | Usable from Astro, plain TS, React, Svelte |
 | Styling | CSS custom properties from `design-tokens`, modern CSS (container queries, `:has`, `clamp`) | proposed | No runtime CSS-in-JS, works everywhere |
-| i18n | **Small typed in-house package** (`packages/i18n`) | _(pending)_ | Two languages, type-checked keys, no framework lock-in |
+| i18n | **i18next**, wrapped by `packages/i18n` | decided | Mature (plurals, interpolation, `Intl` formatting), framework bindings exist for React, Svelte, Vue and Astro; the wrapper keeps setup and typing in one place |
 | Storage | `packages/storage` over `sessionStorage`, versioned and namespaced per game | decided by brief | DSGVO-friendly default, swappable later |
 | Offline | Service worker via `vite-plugin-pwa` (Workbox), precache per game | proposed | Proven, works with static hosting |
 | Unit tests | **Vitest** | decided | Native to Vite, fast |
@@ -127,9 +127,12 @@ range all fail the build).
 - **Storage** – `createStore(gameId, { version, migrate })` returns a typed, namespaced store backed by
   `sessionStorage`. Keys are prefixed `edu:<gameId>:v<version>:`. A future backend (e.g. an opt-in
   class link) implements the same interface, so games do not change.
-- **i18n** – `createI18n({ de, en })` with dictionaries typed from the German source; `t('key', vars)`,
-  plus `Intl`-based number, date and plural formatting. Locale comes from the URL (`/de/`, `/en/`),
-  then from the browser, defaulting to German.
+- **i18n** – `createI18n({ de, en })` returns a configured **i18next** instance: `lng` from the URL
+  (`/de/`, `/en/`), then the browser, `fallbackLng: 'de'`, resources bundled (no HTTP backend, so it
+  works offline and makes no requests). Keys are typed from the German resources through i18next's
+  `CustomTypeOptions`, so a wrong key is a type error. In tests, `saveMissing` with a throwing handler
+  turns a missing key into a failure. Games using React, Svelte or Vue may add the matching i18next
+  binding on top of the same instance.
 - **Game lifecycle** – games emit typed events (`game:start`, `task:solved`, `level:complete`) through
   `game-sdk`. Today these only drive local UI (progress, celebrations). Later, a teacher-dashboard
   adapter could listen to the same events without touching game code.
@@ -159,4 +162,4 @@ Kept in mind so today's design does not block it:
 | 2 | 2026-12-07 | Portal framework: Astro + per-game Vite apps | accepted |
 | 3 | 2026-12-07 | Monorepo tooling: pnpm workspaces | accepted |
 | 4 | 2026-12-07 | Test stack: Vitest + Playwright + axe | accepted |
-| 5 | 2026-12-07 | i18n: small typed in-house package | pending |
+| 5 | 2026-12-07 | i18n: i18next behind a shared `packages/i18n` wrapper | accepted |

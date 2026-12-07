@@ -7,7 +7,8 @@
 3. Put rules and task generation in `src/logic/` as pure TypeScript. Write the unit tests first.
 4. Build the UI in `src/ui/` with the shared design tokens and `packages/ui` primitives. Pick another
    framework or engine only if the game needs it, and note why in the game's `README.md`.
-5. All text in `src/i18n/de.ts` (source) and `src/i18n/en.ts`.
+5. All text in the i18next resources `src/i18n/de.json` (source of truth for keys) and
+   `src/i18n/en.json`, loaded through `packages/i18n`.
 6. Use `packages/storage` for anything that should survive a reload. Nothing else touches storage.
 7. Add the e2e tests from the template: smoke (phone and desktop), offline, privacy, a11y, language.
 8. `pnpm verify` must pass locally. Open a pull request and fill in the template.
