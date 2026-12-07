@@ -1,0 +1,155 @@
+/*
+ * Kreide design tokens – single source of truth for colors, type, spacing, shape, elevation, motion.
+ * Values mirror STYLE_GUIDE.md. Components use the role tokens (--kr-primary, --kr-surface, …),
+ * never palette tones or raw hex values.
+ *
+ * Theme: follows prefers-color-scheme. Force with data-theme="light" | "dark" on <html>.
+ * Uses CSS light-dark(), supported by all evergreen browsers since 2024.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ---------- Tonal palettes (HCT, generated with @material/material-color-utilities) ---------- */
+  --kr-donau-10: #001e2d; --kr-donau-20: #00344a; --kr-donau-30: #004c69; --kr-donau-40: #00658b;
+  --kr-donau-50: #0080ae; --kr-donau-60: #279acd; --kr-donau-70: #4db5ea; --kr-donau-80: #7dd0ff;
+  --kr-donau-90: #c4e7ff; --kr-donau-95: #e3f3ff;
+
+  --kr-tafel-10: #002114; --kr-tafel-20: #0f3727; --kr-tafel-30: #284e3c; --kr-tafel-40: #406653;
+  --kr-tafel-50: #587f6b; --kr-tafel-60: #719984; --kr-tafel-70: #8bb49e; --kr-tafel-80: #a6d0b9;
+  --kr-tafel-90: #c1ecd4; --kr-tafel-95: #cffbe2;
+
+  --kr-marille-10: #2f1500; --kr-marille-20: #4d2600; --kr-marille-30: #6e3900; --kr-marille-40: #914d00;
+  --kr-marille-50: #b56100; --kr-marille-60: #d8780f; --kr-marille-70: #f9922e; --kr-marille-80: #ffb77d;
+  --kr-marille-90: #ffdcc3; --kr-marille-95: #ffede3;
+
+  --kr-klee-10: #00210f; --kr-klee-20: #00391d; --kr-klee-30: #00522d; --kr-klee-40: #006d3d;
+  --kr-klee-80: #7bda9c; --kr-klee-90: #97f7b7;
+  --kr-honig-10: #271900; --kr-honig-20: #422d00; --kr-honig-30: #5e4200; --kr-honig-40: #7c5800;
+  --kr-honig-80: #febb2a; --kr-honig-90: #ffdea8;
+  --kr-ziegel-10: #410000; --kr-ziegel-20: #690001; --kr-ziegel-30: #930002; --kr-ziegel-40: #b72116;
+  --kr-ziegel-80: #ffb4a8; --kr-ziegel-90: #ffdad5;
+  --kr-himmel-10: #001945; --kr-himmel-20: #002d6f; --kr-himmel-30: #00429c; --kr-himmel-40: #1e59c0;
+  --kr-himmel-80: #b0c6ff; --kr-himmel-90: #d9e2ff;
+
+  --kr-n-4: #0b0f11; --kr-n-6: #101416; --kr-n-10: #181c1f; --kr-n-12: #1c2023; --kr-n-17: #272a2d;
+  --kr-n-22: #323538; --kr-n-90: #e0e3e6; --kr-n-92: #e6e8ec; --kr-n-94: #eceef1; --kr-n-96: #f2f4f7;
+  --kr-n-98: #f7f9fd; --kr-n-100: #ffffff;
+  --kr-nv-30: #3e484f; --kr-nv-50: #6f7880; --kr-nv-60: #88929a; --kr-nv-80: #bec8d0;
+
+  /* ---------- Color roles ---------- */
+  --kr-primary: light-dark(var(--kr-donau-40), var(--kr-donau-80));
+  --kr-on-primary: light-dark(#ffffff, var(--kr-donau-20));
+  --kr-primary-container: light-dark(var(--kr-donau-90), var(--kr-donau-30));
+  --kr-on-primary-container: light-dark(var(--kr-donau-10), var(--kr-donau-90));
+
+  --kr-secondary: light-dark(var(--kr-tafel-40), var(--kr-tafel-80));
+  --kr-on-secondary: light-dark(#ffffff, var(--kr-tafel-20));
+  --kr-secondary-container: light-dark(var(--kr-tafel-90), var(--kr-tafel-30));
+  --kr-on-secondary-container: light-dark(var(--kr-tafel-10), var(--kr-tafel-90));
+
+  --kr-accent: light-dark(var(--kr-marille-70), var(--kr-marille-80));
+  --kr-on-accent: light-dark(var(--kr-marille-10), var(--kr-marille-20));
+  --kr-accent-strong: light-dark(var(--kr-marille-40), var(--kr-marille-80));
+  --kr-accent-container: light-dark(var(--kr-marille-90), var(--kr-marille-30));
+  --kr-on-accent-container: light-dark(var(--kr-marille-10), var(--kr-marille-90));
+
+  --kr-success: light-dark(var(--kr-klee-40), var(--kr-klee-80));
+  --kr-success-container: light-dark(var(--kr-klee-90), var(--kr-klee-30));
+  --kr-on-success-container: light-dark(var(--kr-klee-10), var(--kr-klee-90));
+  --kr-warning: light-dark(var(--kr-honig-40), var(--kr-honig-80));
+  --kr-warning-container: light-dark(var(--kr-honig-90), var(--kr-honig-30));
+  --kr-on-warning-container: light-dark(var(--kr-honig-10), var(--kr-honig-90));
+  --kr-error: light-dark(var(--kr-ziegel-40), var(--kr-ziegel-80));
+  --kr-error-container: light-dark(var(--kr-ziegel-90), var(--kr-ziegel-30));
+  --kr-on-error-container: light-dark(var(--kr-ziegel-10), var(--kr-ziegel-90));
+  --kr-info: light-dark(var(--kr-himmel-40), var(--kr-himmel-80));
+  --kr-info-container: light-dark(var(--kr-himmel-90), var(--kr-himmel-30));
+  --kr-on-info-container: light-dark(var(--kr-himmel-10), var(--kr-himmel-90));
+
+  --kr-surface: light-dark(var(--kr-n-98), var(--kr-n-6));
+  --kr-surface-container-lowest: light-dark(var(--kr-n-100), var(--kr-n-4));
+  --kr-surface-container-low: light-dark(var(--kr-n-96), var(--kr-n-10));
+  --kr-surface-container: light-dark(var(--kr-n-94), var(--kr-n-12));
+  --kr-surface-container-high: light-dark(var(--kr-n-92), var(--kr-n-17));
+  --kr-surface-container-highest: light-dark(var(--kr-n-90), var(--kr-n-22));
+  --kr-on-surface: light-dark(var(--kr-n-10), var(--kr-n-90));
+  --kr-on-surface-variant: light-dark(var(--kr-nv-30), var(--kr-nv-80));
+  --kr-outline: light-dark(var(--kr-nv-50), var(--kr-nv-60));
+  --kr-outline-variant: light-dark(var(--kr-nv-80), var(--kr-nv-30));
+  --kr-focus-ring: light-dark(var(--kr-marille-40), var(--kr-marille-80));
+
+  /* ---------- Subject colors: fill (container), ink (on container), strong (40 / 80) ---------- */
+  --kr-math: light-dark(#e1dfff, #404178);       --kr-on-math: light-dark(#13144a, #e1dfff);       --kr-math-strong: light-dark(#585992, #c1c1ff);
+  --kr-language: light-dark(#ffdada, #723338);   --kr-on-language: light-dark(#3b0810, #ffdada);   --kr-language-strong: light-dark(#8f4a4f, #ffb3b6);
+  --kr-science: light-dark(#c3efad, #2b4f1e);    --kr-on-science: light-dark(#042100, #c3efad);    --kr-science-strong: light-dark(#426834, #a8d293);
+  --kr-society: light-dark(#ffddb2, #624000);    --kr-on-society: light-dark(#291800, #ffddb2);    --kr-society-strong: light-dark(#7f5610, #f4bd6e);
+  --kr-arts: light-dark(#ffd6fb, #633664);       --kr-on-arts: light-dark(#320936, #ffd6fb);       --kr-arts-strong: light-dark(#7d4e7d, #edb4eb);
+  --kr-logic: light-dark(#9cf1ef, #00504f);      --kr-on-logic: light-dark(#00201f, #9cf1ef);      --kr-logic-strong: light-dark(#006a68, #80d5d2);
+
+  /* ---------- Typography ---------- */
+  --kr-font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --kr-font-body: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --kr-font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+
+  --kr-display-lg: 700 clamp(2.75rem, 6vw, 4rem) / 1.05 var(--kr-font-display);
+  --kr-display-md: 700 clamp(2.25rem, 4.5vw, 3rem) / 1.1 var(--kr-font-display);
+  --kr-headline-lg: 650 2rem / 1.2 var(--kr-font-display);
+  --kr-headline-md: 650 1.75rem / 1.25 var(--kr-font-display);
+  --kr-headline-sm: 600 1.5rem / 1.3 var(--kr-font-display);
+  --kr-title-lg: 700 1.375rem / 1.35 var(--kr-font-body);
+  --kr-title-md: 700 1.125rem / 1.4 var(--kr-font-body);
+  --kr-body-lg: 400 1.125rem / 1.55 var(--kr-font-body);
+  --kr-body-md: 400 1rem / 1.5 var(--kr-font-body);
+  --kr-label-lg: 700 1rem / 1.25 var(--kr-font-body);
+  --kr-label-md: 700 0.875rem / 1.25 var(--kr-font-body);
+  --kr-task-xl: 600 clamp(2rem, 5vw, 3.5rem) / 1.1 var(--kr-font-mono);
+
+  /* ---------- Spacing (4 px base) ---------- */
+  --kr-space-0: 0; --kr-space-1: 4px; --kr-space-2: 8px; --kr-space-3: 12px; --kr-space-4: 16px;
+  --kr-space-5: 20px; --kr-space-6: 24px; --kr-space-8: 32px; --kr-space-10: 40px; --kr-space-12: 48px;
+  --kr-space-16: 64px; --kr-space-24: 96px;
+  --kr-margin: 16px;           /* page margin, grows with window class below */
+  --kr-max-content: 1440px;
+  --kr-target: 48px;           /* minimum touch target; 56px in games for ages 6–10 */
+  --kr-target-young: 56px;
+  --kr-grid: 20px;             /* Kästchenpapier cell */
+
+  /* ---------- Shape ---------- */
+  --kr-shape-xs: 4px; --kr-shape-sm: 8px; --kr-shape-md: 12px; --kr-shape-lg: 16px; --kr-shape-xl: 28px;
+  --kr-shape-full: 9999px;
+  --kr-shape-heft: 12px 28px 12px 12px;
+
+  /* ---------- Elevation (tinted with Donau 10) ---------- */
+  --kr-elevation-1: 0 1px 2px rgb(0 30 45 / 0.12), 0 1px 3px 1px rgb(0 30 45 / 0.08);
+  --kr-elevation-2: 0 2px 6px 2px rgb(0 30 45 / 0.10), 0 1px 2px rgb(0 30 45 / 0.14);
+  --kr-elevation-3: 0 6px 12px 4px rgb(0 30 45 / 0.10), 0 2px 4px rgb(0 30 45 / 0.14);
+
+  /* ---------- Motion ---------- */
+  --kr-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --kr-ease-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --kr-ease-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+  /* Springs approximated with linear(); damping ≈ 0.6 (bouncy) and ≈ 0.9 (gentle). */
+  --kr-spring-bouncy: linear(0, 0.33 8%, 0.86 18%, 1.13 28%, 1.18 33%, 1.13 39%, 0.98 52%, 0.96 58%, 0.99 70%, 1.01 80%, 1);
+  --kr-spring-gentle: linear(0, 0.4 10%, 0.82 24%, 1.01 38%, 1.03 46%, 1.01 60%, 1);
+  --kr-duration-short-1: 50ms; --kr-duration-short-2: 100ms; --kr-duration-short-3: 150ms; --kr-duration-short-4: 200ms;
+  --kr-duration-medium-1: 250ms; --kr-duration-medium-2: 300ms; --kr-duration-medium-3: 350ms; --kr-duration-medium-4: 400ms;
+  --kr-duration-long-1: 450ms; --kr-duration-long-2: 500ms;
+  --kr-duration-celebrate: 700ms;
+}
+
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+/* Window size classes: compact < 600, medium 600–839, expanded 840–1199, large 1200–1599, xl ≥ 1600 */
+@media (min-width: 600px) { :root { --kr-margin: 24px; } }
+@media (min-width: 840px) { :root { --kr-margin: 32px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --kr-spring-bouncy: var(--kr-ease-standard);
+    --kr-spring-gentle: var(--kr-ease-standard);
+    --kr-duration-medium-1: 150ms; --kr-duration-medium-2: 150ms; --kr-duration-medium-3: 150ms; --kr-duration-medium-4: 150ms;
+    --kr-duration-long-1: 150ms; --kr-duration-long-2: 150ms; --kr-duration-celebrate: 150ms;
+  }
+}

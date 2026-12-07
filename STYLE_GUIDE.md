@@ -9,8 +9,10 @@ learns from other public systems such as **GOV.UK** (plain language, accessibili
 Austrian classroom: squared exercise-book paper, the dog-eared corner of a Heft, chalk on a green board,
 and the warm orange of a Marille.
 
-All values below are design tokens. Components use tokens, never raw values. The tokens will be
-generated into `packages/design-tokens` as CSS custom properties (`--kr-…`) and a TypeScript export.
+All values below are design tokens. Components use tokens, never raw values. They live in
+[`packages/design-tokens/tokens.css`](packages/design-tokens/tokens.css) as CSS custom properties
+(`--kr-…`); a test checks every role pair against WCAG AA contrast. See them in action in
+[`apps/kreide-demo`](apps/kreide-demo).
 
 ---
 

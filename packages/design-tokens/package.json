@@ -1,0 +1,9 @@
+{
+  "name": "@edu/design-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Kreide design tokens and self-hosted fonts (see STYLE_GUIDE.md).",
+  "exports": { "./tokens.css": "./tokens.css", "./fonts.css": "./fonts.css" },
+  "scripts": { "test": "node --test \"tests/**/*.test.js\"" }
+}

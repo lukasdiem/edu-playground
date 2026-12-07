@@ -1,0 +1,23 @@
+{
+  "name": "kreide-demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Living demo of the Kreide design language.",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node tests/serve.mjs",
+    "test": "echo \"kreide-demo: no unit tests (logic-free page); see test:e2e\"",
+    "test:e2e": "playwright test --trace off",
+    "vendor": "esbuild src/hct.mjs --bundle --format=esm --minify --outfile=vendor/hct.js --banner:js=\"/* Bundled from @material/material-color-utilities (Apache-2.0). Do not edit; see src/hct.mjs. */\""
+  },
+  "dependencies": {
+    "@edu/design-tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@material/material-color-utilities": "0.4.0",
+    "@playwright/test": "1.63.0",
+    "esbuild": "0.28.2"
+  }
+}

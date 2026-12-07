@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kreide design language</title>
+  <link rel="stylesheet" href="design-tokens/fonts.css">
+  <link rel="stylesheet" href="design-tokens/tokens.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Zum Inhalt springen</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#top" aria-label="Kreide">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6h16l8 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" fill="var(--kr-primary)"/><path d="M20 6v6a2 2 0 0 0 2 2h6Z" fill="var(--kr-accent)"/><path d="M9 21c3-1.6 6-1.4 9 .4" stroke="var(--kr-on-primary)" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+        <span>Kreide</span>
+      </a>
+      <nav class="nav scroll" aria-label="Sections">
+        <a href="#colors" data-i18n="nav.colors">Farben</a>
+        <a href="#type" data-i18n="nav.type">Schrift</a>
+        <a href="#space" data-i18n="nav.space">Abstände &amp; Formen</a>
+        <a href="#components" data-i18n="nav.components">Komponenten</a>
+        <a href="#catalog" data-i18n="nav.catalog">Spielekatalog</a>
+        <a href="#motion" data-i18n="nav.motion">Bewegung</a>
+        <a href="#layout" data-i18n="nav.layout">Layout</a>
+        <a href="#tune" data-i18n="nav.tune">Anpassen</a>
+      </nav>
+      <div class="topbar__actions">
+        <div class="seg" role="group" aria-label="Sprache / Language">
+          <button type="button" data-lang="de" aria-pressed="true">DE</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="icon-btn" id="theme-btn" data-icon="dark_mode" aria-label="Theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO: a playable sample task is the picture ============ -->
+    <section class="band hero" id="top">
+      <div class="hero__text">
+        <p class="kicker" data-i18n="hero.kicker">Designsprache für Edu Playground · Entwurf 0.1</p>
+        <h1 data-i18n="hero.title">Kreide</h1>
+        <p class="lead" data-i18n="hero.lead">Ruhige Flächen, lebendige Momente. Kästchenpapier, die Heftecke und das Orange der Marille machen jedes Spiel wiedererkennbar. Probier die Aufgabe rechts aus: so fühlt sich richtig und falsch an.</p>
+        <div class="row">
+          <a class="btn btn--filled" href="#tune"><span data-icon="tune"></span><span data-i18n="hero.tune">Farben anpassen</span></a>
+          <a class="btn btn--outlined" href="#catalog"><span data-i18n="hero.catalog">Katalog ansehen</span></a>
+        </div>
+      </div>
+
+      <article class="game" aria-labelledby="game-title" style="--subj: var(--kr-math); --on-subj: var(--kr-on-math); --subj-strong: var(--kr-math-strong)">
+        <header class="game__bar">
+          <button type="button" class="icon-btn icon-btn--quiet" data-icon="arrow_back" aria-label="Zurück" data-i18n-label="back"></button>
+          <h2 id="game-title" class="game__title" data-i18n="game.title">Bruch-Pizza</h2>
+          <button type="button" class="icon-btn icon-btn--quiet" data-icon="fullscreen" aria-label="Vollbild" data-i18n-label="fullscreen" id="fs-btn"></button>
+        </header>
+        <ol class="progress" id="progress" aria-label="Fortschritt" data-i18n-label="progress"></ol>
+        <div class="game__board">
+          <p class="game__ask" data-i18n="game.ask">Wie viel von der Pizza ist schon belegt?</p>
+          <svg class="pizza" id="pizza" viewBox="-110 -110 220 220" role="img" aria-labelledby="pizza-label"><title id="pizza-label"></title></svg>
+          <div class="answers" id="answers"></div>
+          <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+          <div class="stamp" id="stamp" aria-hidden="true"><span data-i18n="game.stamp">Super!</span></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ COLORS ============ -->
+    <section class="band" id="colors" aria-labelledby="colors-h">
+      <div class="section-head">
+        <h2 id="colors-h" data-i18n="colors.h">Farben: Donau, Tafel, Marille</h2>
+        <p data-i18n="colors.p">Jede Rolle zeigt hell und dunkel nebeneinander. Komponenten verwenden nur Rollen, nie Töne direkt. Marille ist der eine Akzent pro Bildschirm.</p>
+      </div>
+      <div class="roles" id="roles"></div>
+      <h3 class="sub" data-i18n="colors.palettes">Tonpaletten</h3>
+      <div class="palettes" id="palettes"></div>
+      <h3 class="sub" data-i18n="colors.subjects">Fächerfarben</h3>
+      <div class="subjects" id="subjects"></div>
+    </section>
+
+    <!-- ============ TYPE ============ -->
+    <section class="band band--paper" id="type" aria-labelledby="type-h">
+      <div class="section-head">
+        <h2 id="type-h" data-i18n="type.h">Schrift: Bricolage trifft Atkinson</h2>
+        <p data-i18n="type.p">Bricolage Grotesque gibt Charakter, Atkinson Hyperlegible Next sorgt für Lesbarkeit. Ziffern in Aufgaben stehen in Atkinson Mono, damit Rechnungen sauber untereinander stehen.</p>
+      </div>
+      <div class="specimen" id="specimen"></div>
+    </section>
+
+    <!-- ============ SPACE & SHAPE ============ -->
+    <section class="band" id="space" aria-labelledby="space-h">
+      <div class="section-head">
+        <h2 id="space-h" data-i18n="space.h">Abstände, Formen, Tiefe</h2>
+        <p data-i18n="space.p">Ein 4-px-Raster, Ecken nach Material 3 und als Erkennungszeichen die Heftecke: eine größere Ecke oben rechts.</p>
+      </div>
+      <div class="split">
+        <div>
+          <h3 class="sub" data-i18n="space.scale">Abstandsskala</h3>
+          <ul class="spacing" id="spacing"></ul>
+        </div>
+        <div>
+          <h3 class="sub" data-i18n="space.shapes">Formen</h3>
+          <div class="shapes" id="shapes"></div>
+          <h3 class="sub" data-i18n="space.elev">Tiefe</h3>
+          <div class="shapes" id="elevations"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPONENTS ============ -->
+    <section class="band band--tint" id="components" aria-labelledby="comp-h">
+      <div class="section-head">
+        <h2 id="comp-h" data-i18n="comp.h">Komponenten</h2>
+        <p data-i18n="comp.p">Die erste Gruppe für packages/ui. Mindestgröße 48 px, in Spielen für 6- bis 10-Jährige 56 px. Fokus mit der Tabulatortaste ausprobieren.</p>
+      </div>
+      <div class="comp-grid">
+        <div class="panel">
+          <h3 class="sub" data-i18n="comp.buttons">Buttons</h3>
+          <div class="row">
+            <button type="button" class="btn btn--filled" data-i18n="comp.check">Prüfen</button>
+            <button type="button" class="btn btn--tonal" data-i18n="comp.hint">Tipp</button>
+            <button type="button" class="btn btn--outlined" data-i18n="comp.skip">Überspringen</button>
+            <button type="button" class="btn btn--text" data-i18n="comp.cancel">Abbrechen</button>
+          </div>
+          <div class="row">
+            <button type="button" class="btn btn--play"><span data-icon="play_arrow"></span><span data-i18n="comp.play">Spielen</span></button>
+            <button type="button" class="btn btn--filled btn--young" data-i18n="comp.young">56 px für Kleine</button>
+            <button type="button" class="btn btn--filled" disabled data-i18n="comp.disabled">Deaktiviert</button>
+          </div>
+          <div class="row">
+            <button type="button" class="icon-btn" data-icon="replay" aria-label="Nochmal" data-i18n-label="again"></button>
+            <button type="button" class="icon-btn icon-btn--tonal" data-icon="lightbulb" aria-label="Tipp" data-i18n-label="hintLabel"></button>
+            <button type="button" class="icon-btn icon-btn--filled" data-icon="check" aria-label="Prüfen" data-i18n-label="checkLabel"></button>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 class="sub" data-i18n="comp.chips">Chips &amp; Auswahl</h3>
+          <div class="row" id="demo-chips"></div>
+          <h3 class="sub" data-i18n="comp.progress">Fortschritt</h3>
+          <ol class="progress progress--static" aria-label="3 / 8">
+            <li class="done"></li><li class="done"></li><li class="done"></li><li class="now"></li><li></li><li></li><li></li><li></li>
+          </ol>
+          <h3 class="sub" data-i18n="comp.badges">Abzeichen</h3>
+          <div class="row">
+            <span class="badge">8–10</span>
+            <span class="badge badge--accent" data-i18n="comp.new">Neu</span>
+            <span class="badge badge--offline"><span data-icon="wifi_off"></span><span data-i18n="comp.offline">Offline bereit</span></span>
+          </div>
+        </div>
+        <div class="panel panel--wide">
+          <h3 class="sub" data-i18n="comp.feedback">Rückmeldungen</h3>
+          <div class="banners">
+            <p class="banner banner--success"><span data-icon="check_circle"></span><span data-i18n="fb.success">Richtig! Drei Viertel, gut überlegt.</span></p>
+            <p class="banner banner--warning"><span data-icon="lightbulb"></span><span data-i18n="fb.warning">Fast! Zähl zuerst, in wie viele Stücke die Pizza geteilt ist.</span></p>
+            <p class="banner banner--info"><span data-icon="info"></span><span data-i18n="fb.info">Tipp: Du kannst auch mit der Tastatur spielen.</span></p>
+            <p class="banner banner--error"><span data-icon="error"></span><span data-i18n="fb.error">Das Spiel konnte nicht geladen werden. Lade die Seite neu.</span></p>
+          </div>
+          <p class="note" data-i18n="fb.note">Falsche Antworten sind kein Fehler: sie bekommen Honig mit Tipp. Ziegelrot gibt es nur, wenn etwas kaputt ist.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CATALOG ============ -->
+    <section class="band band--paper" id="catalog" aria-labelledby="cat-h">
+      <div class="section-head">
+        <h2 id="cat-h" data-i18n="cat.h">Spielekatalog</h2>
+        <p data-i18n="cat.p">So könnte die Startseite Spiele nach Fach, Zweck und Alter ordnen. Die Filter funktionieren.</p>
+      </div>
+      <div class="filters">
+        <div class="row" id="f-subject" role="group" aria-label="Fach" data-i18n-label="cat.subject"></div>
+        <div class="row" id="f-age" role="group" aria-label="Alter" data-i18n-label="cat.age"></div>
+      </div>
+      <div class="cards" id="cards"></div>
+      <p class="sample-note" data-i18n="cat.sample">Beispielspiele zur Illustration, noch nicht gebaut.</p>
+    </section>
+
+    <!-- ============ MOTION ============ -->
+    <section class="band" id="motion" aria-labelledby="motion-h">
+      <div class="section-head">
+        <h2 id="motion-h" data-i18n="motion.h">Bewegung erklärt, was passiert ist</h2>
+        <p data-i18n="motion.p">Kurven und Dauern nach Material 3, Federn für Spielmomente. Mit „Bewegung reduzieren“ im System werden alle Animationen zu kurzen Überblendungen.</p>
+      </div>
+      <div class="lanes" id="lanes"></div>
+      <div class="row">
+        <button type="button" class="btn btn--filled" id="run-lanes"><span data-icon="play_arrow"></span><span data-i18n="motion.run">Abspielen</span></button>
+      </div>
+      <div class="moments">
+        <div class="moment">
+          <div class="tile tile--snap" id="m-correct">3/4</div>
+          <button type="button" class="btn btn--tonal" id="b-correct" data-i18n="motion.correct">Richtig: Einrasten</button>
+        </div>
+        <div class="moment">
+          <div class="tile" id="m-wrong">2/5</div>
+          <button type="button" class="btn btn--tonal" id="b-wrong" data-i18n="motion.wrong">Falsch: sanftes Schubsen</button>
+        </div>
+        <div class="moment">
+          <div class="tile tile--stamp-host" id="m-stamp"><span class="mini-stamp" data-i18n="motion.done">Geschafft!</span></div>
+          <button type="button" class="btn btn--tonal" id="b-stamp" data-i18n="motion.stamp">Stempel statt Konfetti</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LAYOUT ============ -->
+    <section class="band band--tint" id="layout" aria-labelledby="layout-h">
+      <div class="section-head">
+        <h2 id="layout-h" data-i18n="layout.h">Vom Handy bis zum Beamer</h2>
+        <p data-i18n="layout.p">Fünf Fenstergrößen nach Material 3. Zieh das Fenster schmäler oder breiter: die markierte Klasse folgt, der Katalog oben stellt Spalten um.</p>
+      </div>
+      <ol class="classes" id="classes"></ol>
+      <div class="devices" aria-hidden="true">
+        <div class="device device--phone">
+          <div class="mock-bar"></div><div class="mock-prog"></div><div class="mock-board"><i></i></div>
+          <div class="mock-ans"><i></i><i></i><i></i></div>
+        </div>
+        <div class="device device--desk">
+          <div class="mock-bar"></div><div class="mock-prog"></div>
+          <div class="mock-split"><div class="mock-board"><i></i></div><div class="mock-side"><i></i><i></i><i></i></div></div>
+        </div>
+      </div>
+      <p class="note" data-i18n="layout.note">Links: Kompakt, Antworten im Daumenbereich. Rechts: Erweitert, Spielfeld mit Seitenleiste für Fortschritt und Tipps.</p>
+    </section>
+
+    <!-- ============ TUNE ============ -->
+    <section class="band" id="tune" aria-labelledby="tune-h">
+      <div class="section-head">
+        <h2 id="tune-h" data-i18n="tune.h">Anpassen</h2>
+        <p data-i18n="tune.p">Ändere die Ausgangsfarben: die ganze Seite rechnet ihre Tonpaletten mit Materials HCT-Farbmodell neu. Wenn es passt, kopiere die Werte und schick sie mir.</p>
+      </div>
+      <div class="tuner">
+        <div class="tuner__controls" id="tuner"></div>
+        <div class="tuner__out">
+          <div class="row row--between">
+            <h3 class="sub" id="tokens-h" data-i18n="tune.out">Tokens</h3>
+            <button type="button" class="btn btn--text" id="copy"><span data-i18n="tune.copy">Kopieren</span></button>
+          </div>
+          <pre id="tokens-out" tabindex="0" aria-labelledby="tokens-h"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="band footer">
+    <p data-i18n="footer">Kreide 0.1 · Teil von Edu Playground · Schriften und Icons lokal eingebunden, keine externen Anfragen, nichts gespeichert.</p>
+  </footer>
+
+  <script type="module" src="demo.js"></script>
+</body>
+</html>
