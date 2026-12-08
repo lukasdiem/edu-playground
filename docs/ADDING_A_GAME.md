@@ -13,7 +13,9 @@
 7. Add the e2e tests from the template: smoke (phone and desktop), offline, privacy, a11y, language.
 8. `pnpm verify` must pass locally. Open a pull request and fill in the template.
 
-The portal picks the game up automatically from its manifest; you do not edit portal code.
+The portal picks the game up automatically from its manifest; you do not edit portal code. The
+deploy picks it up too: build to `games/<id>/dist/` with relative asset URLs (Vite `base: './'`) and it
+is published at `/edu-playground/games/<id>/`.
 
 ## Game design checklist
 

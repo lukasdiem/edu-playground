@@ -4,6 +4,9 @@ Small educational games and apps for school students, in German and English. Eve
 browser, works offline after the first visit, and stores nothing about the player beyond the current
 browser tab. No sign-ups, no tracking.
 
+**Live site: <https://lukasdiem.github.io/edu-playground/>** – deployed automatically from `main` once
+all tests pass.
+
 > Status: setting up. The first step defines the rules, architecture and design language; the code
 > skeleton follows.
 
@@ -27,7 +30,7 @@ browser tab. No sign-ups, no tracking.
 | [docs/TESTING.md](docs/TESTING.md) | Required tests and the test-change policy |
 | [docs/ADDING_A_GAME.md](docs/ADDING_A_GAME.md) | Step-by-step guide and game design checklist |
 | [STYLE_GUIDE.md](STYLE_GUIDE.md) | "Kreide" design language: color, type, spacing, motion |
-| [apps/kreide-demo](apps/kreide-demo) | Living demo of the design language with a color tuner |
+| [apps/kreide-demo](apps/kreide-demo) | Living demo of the design language with a color tuner ([live](https://lukasdiem.github.io/edu-playground/kreide-demo/)) |
 
 ## Getting started
 
@@ -37,7 +40,15 @@ pnpm install
 pnpm --filter kreide-demo build && pnpm --filter kreide-demo serve   # http://localhost:4322/
 pnpm test                # unit tests (e.g. token contrast)
 pnpm test:e2e            # Playwright, phone + desktop
+pnpm build               # everything, assembled into dist/ exactly as it is deployed
 ```
+
+## Deployment
+
+Every push to `main` runs [`deploy.yml`](.github/workflows/deploy.yml): the full CI (build, unit,
+e2e and accessibility tests) and then, only if all pass, a deploy of `dist/` to GitHub Pages.
+`pnpm build` places the portal at the site root, other apps at `/<app>/` and every game at
+`/games/<id>/`, so a new game is deployed without touching the pipeline.
 
 ## License
 
