@@ -28,6 +28,7 @@ browser tab. No sign-ups, no tracking.
 | [docs/ADDING_A_GAME.md](docs/ADDING_A_GAME.md) | Step-by-step guide and game design checklist |
 | [STYLE_GUIDE.md](STYLE_GUIDE.md) | "Kreide" design language: color, type, spacing, motion |
 | [apps/kreide-demo](apps/kreide-demo) | Living demo of the design language with a color tuner |
+| [games/error-invaders](games/error-invaders) | First game: shoot the wrong word in falling Spanish sentences; teachers can make their own sets |
 
 ## Getting started
 
@@ -35,7 +36,9 @@ browser tab. No sign-ups, no tracking.
 corepack enable          # provides pnpm
 pnpm install
 pnpm --filter kreide-demo build && pnpm --filter kreide-demo serve   # http://localhost:4322/
-pnpm test                # unit tests (e.g. token contrast)
+pnpm --filter error-invaders dev                                    # play the first game locally
+pnpm typecheck           # TypeScript, strict
+pnpm test                # unit tests (e.g. token contrast, game logic)
 pnpm test:e2e            # Playwright, phone + desktop
 ```
 
