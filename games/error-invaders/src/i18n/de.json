@@ -63,7 +63,6 @@
     "sentenceLabel": "Satz: {{text}}",
     "newSentence": "Neuer Satz: {{text}}",
     "chalk": "Kreide",
-    "ready": "Triff das falsche Wort!",
     "readyMixed": "Triff das falsche Wort – oder lass richtige Sätze mit „Passt“ durch."
   },
   "feedback": {

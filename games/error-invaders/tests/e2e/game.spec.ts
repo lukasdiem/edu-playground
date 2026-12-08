@@ -34,11 +34,14 @@ test.describe('playing', () => {
   test('first success: hit the wrong word and see the fix', async ({ page }) => {
     await page.goto('./');
     await playLevel(page, /ser oder estar\? spielen/);
+    await expect(activeCard(page)).toBeVisible();
+    const wrong = await wrongIndex(activeCard(page));
     await solveNext(page);
     const feedback = page.locator('.feedback');
-    await expect(feedback).toContainText('Getroffen!');
-    await expect(feedback.locator('mark')).toBeVisible();
-    await expect(page.locator('.hud__count')).toContainText('1/10');
+    // Each level mixes in correct sentences: those are let through with "Passt" instead.
+    await expect(feedback).toContainText(wrong === null ? 'Richtig erkannt!' : 'Getroffen!');
+    if (wrong !== null) await expect(feedback.locator('mark')).toBeVisible();
+    await expect(page.locator('.hud__count')).toContainText('1/14');
   });
 
   test('a correct word gives a kind hint and the sentence stays', async ({ page }) => {
@@ -49,22 +52,24 @@ test.describe('playing', () => {
     const wrong = await wrongIndex(card);
     const other = wrong === 0 ? 1 : 0;
     await card.locator('.word').nth(other).click();
-    await expect(page.locator('.feedback .banner--warning')).toContainText('passt. Such weiter!');
+    await expect(page.locator('.feedback .banner--warning')).toContainText(
+      wrong === null ? 'vielleicht ist dieser Satz ganz richtig' : 'passt. Such weiter!',
+    );
     await expect(card.locator('.word').nth(other)).toHaveClass(/is-ok/);
     await expect(card).not.toHaveClass(/is-done/);
   });
 
   test('a whole level ends with the results and every correction', async ({ page }) => {
-    test.slow(); // ten sentences with a short reading pause after each
+    test.slow(); // fourteen sentences with a short reading pause after each
     await page.goto('./');
     await playLevel(page, /ser oder estar\? spielen/);
-    for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < 14; i++) {
       await solveNext(page);
-      await expect(page.locator('.hud__count')).toContainText(`${i + 1}/10`);
+      await expect(page.locator('.hud__count')).toContainText(`${i + 1}/14`);
     }
     await expect(page.getByRole('heading', { level: 1, name: 'ser oder estar? geschafft' })).toBeVisible();
     await expect(page.getByRole('img', { name: '3 von 3 Sternen' })).toBeVisible();
-    await expect(page.locator('.review__item')).toHaveCount(10);
+    await expect(page.locator('.review__item')).toHaveCount(14);
     await page.getByRole('button', { name: 'Alle Level' }).click();
     await expect(page.locator('[data-level="ser-estar"]').getByRole('img', { name: /3 von 3 Sternen/ })).toBeVisible();
   });
@@ -94,13 +99,13 @@ test.describe('playing', () => {
     await page.goto('./');
     await playLevel(page, /ser oder estar\? spielen/);
     await solveNext(page);
-    await expect(page.locator('.hud__count')).toContainText('1/10');
+    await expect(page.locator('.hud__count')).toContainText('1/14');
     await page.getByRole('button', { name: 'EN English' }).click();
     await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();
     await expect(page.getByText('Streak')).toBeVisible();
-    await expect(page.locator('.hud__count')).toContainText('1/10');
+    await expect(page.locator('.hud__count')).toContainText('1/14');
     await solveNext(page);
-    await expect(page.locator('.hud__count')).toContainText('2/10');
+    await expect(page.locator('.hud__count')).toContainText('2/14');
   });
 });
 
@@ -115,10 +120,15 @@ test.describe('keyboard', () => {
     await page.keyboard.press('ArrowDown'); // aims at the first word of the lowest sentence
     await expect(card.locator('.word').first()).toBeFocused();
     const wrong = await wrongIndex(card);
-    for (let i = 0; i < (wrong ?? 0); i++) await page.keyboard.press('ArrowRight');
-    await expect(card.locator('.word').nth(wrong ?? 0)).toBeFocused();
+    if (wrong === null) {
+      await page.keyboard.press('ArrowLeft'); // wraps around to "Passt"
+      await expect(card.locator('.pass')).toBeFocused();
+    } else {
+      for (let i = 0; i < wrong; i++) await page.keyboard.press('ArrowRight');
+      await expect(card.locator('.word').nth(wrong)).toBeFocused();
+    }
     await page.keyboard.press('Space');
-    await expect(page.locator('.feedback')).toContainText('Getroffen!');
+    await expect(page.locator('.feedback')).toContainText(wrong === null ? 'Richtig erkannt!' : 'Getroffen!');
     // The next sentence gets the focus by itself.
     await expect(page.locator('.invader:not(.is-done) .word').first()).toBeFocused();
     await page.keyboard.press('p');

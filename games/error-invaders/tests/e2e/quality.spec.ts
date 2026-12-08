@@ -59,7 +59,7 @@ test('offline: after one visit the game reloads and plays without network', asyn
   expect(await page.evaluate(async () => (await document.fonts.ready, document.fonts.check('700 16px "Lexend"')))).toBe(true);
   await playLevel(page, /Akzente spielen/);
   await solveNext(page);
-  await expect(page.locator('.feedback')).toContainText('Getroffen!');
+  await expect(page.locator('.feedback .banner--success')).toBeVisible();
   await context.setOffline(false);
 });
 
