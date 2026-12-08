@@ -21,7 +21,7 @@ import { tonalPalette } from './vendor/hct.js';
       'game.title': 'Bruch-Pizza', 'game.ask': 'Wie viel von der Pizza ist schon belegt?', 'game.stamp': 'Super!',
       'game.right': 'Richtig! {f}, gut überlegt.', 'game.wrong': 'Fast! Zähl zuerst alle Stücke, dann die belegten.',
       'game.pizza': 'Pizza mit {n} Stücken, {k} davon belegt', 'game.next': 'Nächste Pizza',
-      back: 'Zurück', fullscreen: 'Vollbild', progress: 'Fortschritt', again: 'Nochmal', hintLabel: 'Tipp', checkLabel: 'Prüfen',
+      home: 'Alle Spiele', back: 'Zurück', fullscreen: 'Vollbild', progress: 'Fortschritt', again: 'Nochmal', hintLabel: 'Tipp', checkLabel: 'Prüfen',
       'logo.h': 'Logo: das Heft lacht', 'logo.p': 'Ein Heftblatt als Gesicht: zwei Augen, ein Lächeln und ein breites Eselsohr, alles auf dem Drittel-Raster. Einfach genug für 16 px, freundlich genug für die Startseite. Tippe darauf, dann klappt das Ohr.',
       'logo.label': 'Kreide-Logo, das Ohr klappt beim Antippen', 'logo.sizes': '64 · 32 · 16 px', 'logo.dark': 'Auf Dunkel', 'logo.mono': 'Einfarbig', 'logo.lockup': 'Mit Wortmarke', 'logo.tab': 'Als Favicon im Browser-Tab',
       'colors.h': 'Farben: Donau, Tafel, Marille',
@@ -79,7 +79,7 @@ import { tonalPalette } from './vendor/hct.js';
       'game.title': 'Fraction Pizza', 'game.ask': 'How much of the pizza has toppings?', 'game.stamp': 'Great!',
       'game.right': 'Right! {f}, well thought through.', 'game.wrong': 'Almost! Count all the slices first, then the ones with toppings.',
       'game.pizza': 'Pizza with {n} slices, {k} with toppings', 'game.next': 'Next pizza',
-      back: 'Back', fullscreen: 'Fullscreen', progress: 'Progress', again: 'Again', hintLabel: 'Hint', checkLabel: 'Check',
+      home: 'All games', back: 'Back', fullscreen: 'Fullscreen', progress: 'Progress', again: 'Again', hintLabel: 'Hint', checkLabel: 'Check',
       'logo.h': 'Logo: the exercise book smiles', 'logo.p': 'A sheet of an exercise book as a face: two eyes, a smile and a wide dog-ear, all on a rule-of-thirds grid. Simple enough for 16 px, friendly enough for the landing page. Tap it and the ear flips.',
       'logo.label': 'Kreide logo, the ear flips when tapped', 'logo.sizes': '64 · 32 · 16 px', 'logo.dark': 'On dark', 'logo.mono': 'Single color', 'logo.lockup': 'With wordmark', 'logo.tab': 'As favicon in a browser tab',
       'colors.h': 'Color: Donau, Tafel, Marille',
@@ -128,7 +128,8 @@ import { tonalPalette } from './vendor/hct.js';
       theme: 'Color scheme: {m}', 'theme.auto': 'System', 'theme.light': 'Light', 'theme.dark': 'Dark',
     },
   };
-  let lang = 'de';
+  // Opened from the portal with ?lang=de|en; German otherwise.
+  let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'de';
   const t = (k, vars = {}) => (T[lang][k] ?? k).replace(/\{(\w+)\}/g, (_, v) => vars[v]);
 
   /* ------------------------------------------------------------------ data */
@@ -438,6 +439,7 @@ import { tonalPalette } from './vendor/hct.js';
     $$('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
     $$('[data-i18n-label]').forEach((el) => el.setAttribute('aria-label', t(el.dataset.i18nLabel)));
     $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    $('#home-link').href = `../?lang=${lang}`;
     renderStatic(); renderCatalog(); renderTuner(); applyTheme();
     const [n, k] = TASKS[game.i]; drawPizza(n, k);
     $('#feedback').innerHTML = '';

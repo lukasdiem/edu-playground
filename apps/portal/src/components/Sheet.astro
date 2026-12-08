@@ -1,0 +1,45 @@
+---
+import { schoolLevels, type SchoolLevel } from '@edu/game-sdk';
+import type { Locale } from '@edu/i18n';
+import type { Translate } from '../i18n/index.ts';
+import type { CatalogEntry } from '../catalog/types.ts';
+import { entryHref, entryStyle } from '../catalog/view.ts';
+import Icon from './Icon.astro';
+
+interface Props { entry: CatalogEntry; lng: Locale; t: Translate }
+const { entry: e, lng, t } = Astro.props;
+const isGame = e.kind === 'game';
+const title = e.title[lng];
+const levels: SchoolLevel[] = e.age ? schoolLevels(e.age) : [];
+const contentLanguage = e.contentLanguage ? new Intl.DisplayNames([lng], { type: 'language' }).of(e.contentLanguage) : null;
+const kinds = [...new Set(e.stores.map((s) => s.split(':')[0] ?? s))];
+const stored = kinds.length === 0 ? t('sheet.storesNone') : t('sheet.storesTab', { list: kinds.map((k) => t(`privacy.kinds.${k}`)).join(', ') });
+const id = `sheet-${e.id}`;
+---
+<dialog class="sheet" id={id} aria-labelledby={`${id}-title`} style={entryStyle(e)}>
+  <div class="sheet__art" aria-hidden="true">
+    <Icon name={e.icon} class="sheet__icon" />
+  </div>
+  <div class="sheet__body">
+    <div class="sheet__head">
+      <div>
+        <span class="card__subj">{isGame ? e.subjects.map((s) => t(`subject.${s}`)).join(' · ') : t('card.app')}</span>
+        <h2 id={`${id}-title`}>{title}</h2>
+      </div>
+      <button type="button" class="icon-btn" data-close aria-label={t('sheet.close')}><Icon name="close" /></button>
+    </div>
+    <p>{e.summary[lng]}</p>
+    <dl class="facts">
+      {e.age && <div><dt>{t('sheet.age')}</dt><dd>{t('sheet.ageValue', { min: e.age.min, max: e.age.max })}</dd></div>}
+      {levels.length > 0 && <div><dt>{t('sheet.level')}</dt><dd>{levels.map((l) => t(`level.${l}`)).join(' · ')}</dd></div>}
+      {e.estimatedMinutes !== null && <div><dt>{t('sheet.duration')}</dt><dd>{t('sheet.durationValue', { count: e.estimatedMinutes })}</dd></div>}
+      {e.purposes.length > 0 && <div><dt>{t('sheet.purpose')}</dt><dd>{e.purposes.map((p) => t(`purpose.${p}`)).join(' · ')}</dd></div>}
+      {contentLanguage && <div><dt>{t('sheet.content')}</dt><dd>{contentLanguage}</dd></div>}
+      <div><dt>{t('sheet.offline')}</dt><dd>{t(e.offline ? 'sheet.offlineYes' : 'sheet.offlineNo')}</dd></div>
+      <div><dt>{t('sheet.stores')}</dt><dd>{stored}</dd></div>
+    </dl>
+    <a class="btn btn--play" href={entryHref(e, lng)}>
+      <Icon name={isGame ? 'play_arrow' : 'arrow_forward'} />{t(isGame ? 'card.play' : 'card.open')}
+    </a>
+  </div>
+</dialog>

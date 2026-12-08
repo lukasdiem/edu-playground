@@ -1,0 +1,117 @@
+{
+  "meta": {
+    "title": "Edu Playground – Lernspiele für die Schule",
+    "description": "Kleine Lernspiele für Volksschule bis Matura. Ohne Anmeldung, ohne Werbung, offline nutzbar.",
+    "privacyTitle": "Datenschutz – Edu Playground"
+  },
+  "skip": "Zum Inhalt springen",
+  "brand": "Edu Playground",
+  "home": "Edu Playground, Startseite",
+  "nav": {
+    "label": "Bereiche",
+    "games": "Spiele",
+    "apps": "Apps",
+    "privacy": "Datenschutz"
+  },
+  "lang": {
+    "label": "Sprache"
+  },
+  "hero": {
+    "kicker": "Lernspiele für Volksschule bis Matura",
+    "title": "Such dir ein Spiel aus.",
+    "lead": "In jedem Spiel ist die Aufgabe selbst der Spielzug: Du lernst, indem du spielst, nicht nebenbei.",
+    "promises": "Was wir versprechen",
+    "noAccount": "Kein Konto, keine Namen, keine Werbung",
+    "offline": "Läuft nach dem ersten Besuch auch offline",
+    "private": "Dein Spielstand bleibt in diesem Tab"
+  },
+  "catalog": {
+    "title": "Spiele",
+    "count_one": "{{count}} Spiel",
+    "count_other": "{{count}} Spiele",
+    "empty": "Noch kein Spiel für diese Auswahl. Vielleicht das nächste?"
+  },
+  "filter": {
+    "toggle": "Filter",
+    "subject": "Fach",
+    "purpose": "Zweck",
+    "level": "Schulstufe",
+    "any": "Alle",
+    "reset": "Alle Filter zurücksetzen"
+  },
+  "subject": {
+    "math": "Mathematik",
+    "language": "Sprachen",
+    "science": "Naturwissenschaften",
+    "society": "Gesellschaft",
+    "arts": "Kreatives",
+    "logic": "Logik & Informatik"
+  },
+  "purpose": {
+    "practice": "Üben",
+    "discover": "Entdecken",
+    "challenge": "Knobeln",
+    "create": "Gestalten"
+  },
+  "level": {
+    "volksschule": "Volksschule",
+    "sek1": "Sek I",
+    "sek2": "Sek II",
+    "volksschuleRange": "Volksschule · 6–10",
+    "sek1Range": "Sek I · 10–14",
+    "sek2Range": "Sek II · 14–19"
+  },
+  "card": {
+    "details": "Details zu {{title}}",
+    "play": "Spielen",
+    "playGame": "{{title}} spielen",
+    "open": "Öffnen",
+    "openApp": "{{title}} öffnen",
+    "minutes": "{{count}} Min.",
+    "ages": "{{min}}–{{max}}",
+    "app": "App"
+  },
+  "sheet": {
+    "close": "Schließen",
+    "age": "Alter",
+    "ageValue": "{{min}}–{{max}} Jahre",
+    "level": "Schulstufe",
+    "duration": "Dauer",
+    "durationValue": "etwa {{count}} Minuten",
+    "purpose": "Zweck",
+    "content": "Lerninhalt",
+    "offline": "Offline",
+    "offlineYes": "Ja, nach dem ersten Laden",
+    "offlineNo": "Nein, braucht Internet",
+    "stores": "Gespeichert",
+    "storesNone": "Nichts",
+    "storesTab": "Nur in diesem Tab: {{list}}"
+  },
+  "apps": {
+    "title": "Apps",
+    "lead": "Werkzeuge rund um Edu Playground, zum Anschauen und Ausprobieren."
+  },
+  "footer": {
+    "note": "Keine Anmeldung, keine Werbung, keine Anfragen an fremde Server.",
+    "privacy": "Datenschutz"
+  },
+  "privacy": {
+    "title": "Datenschutz",
+    "lead": "Kurz gesagt: Wir wollen nichts über dich wissen. Diese Seite erklärt für Schülerinnen und Schüler, Lehrkräfte und Eltern, was trotzdem im Browser passiert.",
+    "back": "Zurück zu den Spielen",
+    "nothingTitle": "Was wir nicht tun",
+    "nothing": "Es gibt keine Anmeldung und kein Konto. Wir fragen nie nach Namen, E-Mail-Adresse, Alter oder Klasse. Es gibt keine Cookies, keine Statistik- oder Werbedienste und keine Schriften oder Bilder von fremden Servern. Nichts, was du spielst, wird an uns oder an andere geschickt.",
+    "storedTitle": "Was im Browser gespeichert wird",
+    "stored": "Manche Spiele merken sich deinen Fortschritt, damit er ein Neuladen übersteht. Das liegt nur im Sitzungsspeicher dieses Browser-Tabs und ist weg, sobald du den Tab schließt. Die Liste unten entsteht automatisch aus den Angaben der Spiele selbst.",
+    "storedNothing": "speichert nichts",
+    "offlineTitle": "Offline spielen",
+    "offline": "Damit Spiele auch ohne Internet laufen, legt der Browser die Programmdateien (Seiten, Bilder, Schriften) in einem Zwischenspeicher ab. Darin stehen nie Ergebnisse oder Eingaben. Du kannst ihn in den Browser-Einstellungen unter „Websitedaten“ löschen.",
+    "teacherTitle": "Aufgaben von Lehrkräften",
+    "teacher": "Lehrkräfte können in manchen Spielen eigene Aufgaben erstellen und als Datei oder Link weitergeben. Ein solcher Link trägt die Aufgaben nach dem #-Zeichen; dieser Teil wird vom Browser nie an einen Server geschickt.",
+    "kinds": {
+      "progress": "Fortschritt",
+      "settings": "Einstellungen",
+      "teacher-sets": "Aufgaben von Lehrkräften"
+    }
+  }
+}

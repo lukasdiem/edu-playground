@@ -22,3 +22,25 @@ describe('serviceWorkerSource', () => {
     expect(() => new Function(src)).not.toThrow();
   });
 });
+
+describe('serviceWorkerSource with a page list', () => {
+  const src = serviceWorkerSource('edu-portal-abc', 'edu-portal-', ['./en/', './_astro/a.css'], ['./', './en/']);
+
+  it('lists the pages it answers navigations for', () => {
+    expect(src).toContain('const PAGES = ["./","./en/"]');
+  });
+
+  it('leaves other navigations in its scope to the network', () => {
+    expect(src).toContain('!PAGES.includes(page)) return;');
+  });
+
+  it('is valid JavaScript', () => {
+    expect(() => new Function(src)).not.toThrow();
+  });
+});
+
+describe('serviceWorkerSource without a page list', () => {
+  it('keeps answering every navigation with the cached page', () => {
+    expect(serviceWorkerSource('c', 'p', [])).toContain('const PAGES = null');
+  });
+});
