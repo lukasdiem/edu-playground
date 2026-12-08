@@ -3,7 +3,9 @@ import type { Locale } from '@edu/i18n';
 import { ROUTES, translator } from '../i18n/index.ts';
 import { APPS, GAMES } from '../catalog/discover.ts';
 import { sortEntries } from '../catalog/catalog.ts';
+import { AUTHORITY, HOST, HOST_PRIVACY_URL, OWNER } from '../legal.ts';
 import Layout from './Layout.astro';
+import Mail from './Mail.astro';
 import Icon from './Icon.astro';
 
 interface Props { lng: Locale }
@@ -44,5 +46,33 @@ const entries = sortEntries([...GAMES, ...APPS], lng).map((e) => ({
 
     <h2>{t('privacy.offlineTitle')}</h2>
     <p>{t('privacy.offline')}</p>
+
+    <h2>{t('privacy.hostingTitle')}</h2>
+    <p>{t('privacy.hosting')}</p>
+    <address class="owner">
+      <span>{HOST.name}</span>
+      <span>{HOST.address}</span>
+    </address>
+    <p>{t('privacy.hostingLogs')}</p>
+    <p>{t('privacy.hostingBasis')}</p>
+    <p>{t('privacy.hostingMore')} <span class="url">{HOST_PRIVACY_URL}</span></p>
+
+    <h2>{t('privacy.controllerTitle')}</h2>
+    <p>{t('privacy.controller')}</p>
+    <address class="owner" id="controller">
+      <span>{OWNER.name}</span>
+      <span>{OWNER.place}</span>
+      {OWNER.email && <Mail address={OWNER.email} t={t} />}
+    </address>
+
+    <h2>{t('privacy.rightsTitle')}</h2>
+    <p>{t('privacy.rights')}</p>
+    <p>{t('privacy.complaint')}</p>
+    <address class="owner">
+      <span>{AUTHORITY.name}</span>
+      <span>{AUTHORITY.address}</span>
+      <span class="url">{AUTHORITY.web}</span>
+    </address>
+    <p class="note">{t('privacy.updated')}</p>
   </article>
 </Layout>

@@ -1,0 +1,12 @@
+---
+import type { Translate } from '../i18n/index.ts';
+import { encodeMail, spokenMail } from '../mail.ts';
+
+interface Props { address: string; t: Translate }
+const { address, t } = Astro.props;
+---
+<span data-mail={encodeMail(address)}>{spokenMail(address, t('mail.at'), t('mail.dot'))}</span>
+<script>
+  import { revealMail } from '../mail.ts';
+  revealMail(document);
+</script>

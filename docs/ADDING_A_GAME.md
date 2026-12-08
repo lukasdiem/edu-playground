@@ -10,8 +10,10 @@
 5. All text in the i18next resources `src/i18n/de.json` (source of truth for keys) and
    `src/i18n/en.json`, loaded through `packages/i18n`.
 6. Use `packages/storage` for anything that should survive a reload. Nothing else touches storage.
-7. Add the e2e tests from the template: smoke (phone and desktop), offline, privacy, a11y, language.
-8. `pnpm verify` must pass locally. Open a pull request and fill in the template.
+7. Link the site's Impressum and Datenschutz pages from the start screen with `sitePageHref()` from
+   `@edu/game-sdk` (relative, so the Pages base path keeps working), in the current language.
+8. Add the e2e tests from the template: smoke (phone and desktop), offline, privacy, a11y, language.
+9. `pnpm verify` must pass locally. Open a pull request and fill in the template.
 
 The portal picks the game up automatically from its manifest; you do not edit portal code. The
 deploy picks it up too: build to `games/<id>/dist/` with relative asset URLs (Vite `base: './'`) and it

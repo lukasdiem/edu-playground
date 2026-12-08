@@ -7,7 +7,10 @@
     "back": "Alle Spiele",
     "language": "Sprache",
     "fullscreenOn": "Vollbild",
-    "fullscreenOff": "Vollbild beenden"
+    "fullscreenOff": "Vollbild beenden",
+    "legal": "Rechtliches",
+    "imprint": "Impressum",
+    "privacy": "Datenschutz"
   },
   "start": {
     "eyebrow": "Spanisch · Fehler finden",
