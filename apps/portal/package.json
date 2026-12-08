@@ -1,0 +1,31 @@
+{
+  "name": "portal",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Edu Playground portal: the game catalog at the site root.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "serve": "node tests/serve.mjs",
+    "typecheck": "ASTRO_TELEMETRY_DISABLED=1 astro check && tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:e2e": "playwright test --trace off"
+  },
+  "dependencies": {
+    "@edu/design-tokens": "workspace:*",
+    "@edu/game-sdk": "workspace:*",
+    "@edu/i18n": "workspace:*",
+    "@edu/pwa": "workspace:*",
+    "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@edu/test-utils": "workspace:*",
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.20.7",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

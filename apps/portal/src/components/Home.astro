@@ -1,0 +1,100 @@
+---
+import { PURPOSES, SUBJECTS, type SchoolLevel } from '@edu/game-sdk';
+import type { Locale } from '@edu/i18n';
+import { translator } from '../i18n/index.ts';
+import { APPS, GAMES } from '../catalog/discover.ts';
+import { sortEntries } from '../catalog/catalog.ts';
+import { present } from '../catalog/filter.ts';
+import Layout from './Layout.astro';
+import Card from './Card.astro';
+import Sheet from './Sheet.astro';
+import Icon from './Icon.astro';
+
+interface Props { lng: Locale }
+const { lng } = Astro.props;
+const t = await translator(lng);
+const games = sortEntries(GAMES, lng);
+const apps = sortEntries(APPS, lng);
+const LEVELS: SchoolLevel[] = ['volksschule', 'sek1', 'sek2'];
+const groups = [
+  { key: 'subject', label: t('filter.subject'), values: present(SUBJECTS, games, (e) => e.subjects).map((v) => ({ v, label: t(`subject.${v}`), dot: `var(--kr-${v}-strong)` })) },
+  { key: 'purpose', label: t('filter.purpose'), values: present(PURPOSES, games, (e) => e.purposes).map((v) => ({ v, label: t(`purpose.${v}`), dot: null })) },
+  { key: 'level', label: t('filter.level'), values: LEVELS.map((v) => ({ v, label: t(`level.${v}Range`), dot: null })) },
+];
+const countOne = t('catalog.count_one', { count: '{n}' });
+const countOther = t('catalog.count_other', { count: '{n}' });
+---
+<Layout lng={lng} t={t} route="home" title={t('meta.title')} description={t('meta.description')}>
+  <Fragment slot="nav">
+    <a href="#games">{t('nav.games')}</a>
+    {apps.length > 0 && <a href="#apps">{t('nav.apps')}</a>}
+  </Fragment>
+
+  <section class="band hero" aria-labelledby="hero-title">
+    <div class="hero__text">
+      <p class="kicker">{t('hero.kicker')}</p>
+      <h1 id="hero-title">{t('hero.title')}</h1>
+      <p class="lead">{t('hero.lead')}</p>
+    </div>
+    <ul class="promises" aria-label={t('hero.promises')}>
+      <li><Icon name="school" />{t('hero.noAccount')}</li>
+      <li><Icon name="wifi_off" />{t('hero.offline')}</li>
+      <li><Icon name="check" />{t('hero.private')}</li>
+    </ul>
+  </section>
+
+  <section class="band band--catalog" id="games" aria-labelledby="games-title">
+    <div class="catalog__head">
+      <h2 id="games-title">{t('catalog.title')}</h2>
+      <p class="catalog__count" id="catalog-count" role="status" data-one={countOne} data-other={countOther}>
+        {t('catalog.count', { count: games.length })}
+      </p>
+    </div>
+    <details class="filters" id="filters" open>
+      <summary class="btn btn--tonal filters__toggle"><Icon name="tune" />{t('filter.toggle')}</summary>
+      <div class="filters__groups">
+        {groups.map((g) => (
+          <div class="filters__group" role="group" aria-labelledby={`f-${g.key}`}>
+            <span class="filters__label" id={`f-${g.key}`}>{g.label}</span>
+            <div class="chips">
+              <button type="button" class="chip" data-filter={g.key} data-value="" aria-pressed="true"><Icon name="check" class="chip__check" />{t('filter.any')}</button>
+              {g.values.map(({ v, label, dot }) => (
+                <button type="button" class="chip" data-filter={g.key} data-value={v} aria-pressed="false">
+                  <Icon name="check" class="chip__check" />
+                  {dot && <span class="chip__dot" style={`--dot: ${dot}`} />}
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </details>
+    <ul class="cards" id="cards">
+      {games.map((e) => <Card entry={e} lng={lng} t={t} />)}
+    </ul>
+    <div class="empty" id="catalog-empty" hidden>
+      <p>{t('catalog.empty')}</p>
+      <button type="button" class="btn btn--text" id="filter-reset">{t('filter.reset')}</button>
+    </div>
+  </section>
+
+  {apps.length > 0 && (
+    <section class="band band--tint" id="apps" aria-labelledby="apps-title">
+      <div class="catalog__head">
+        <h2 id="apps-title">{t('apps.title')}</h2>
+        <p class="catalog__lead">{t('apps.lead')}</p>
+      </div>
+      <ul class="cards">
+        {apps.map((e) => <Card entry={e} lng={lng} t={t} />)}
+      </ul>
+    </section>
+  )}
+
+  {[...games, ...apps].map((e) => <Sheet entry={e} lng={lng} t={t} />)}
+
+  <script>
+    import { initCatalog } from '../scripts/catalog.ts';
+    initCatalog(document);
+  </script>
+</Layout>

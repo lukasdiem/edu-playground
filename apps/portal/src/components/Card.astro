@@ -1,0 +1,36 @@
+---
+import type { Locale } from '@edu/i18n';
+import type { Translate } from '../i18n/index.ts';
+import type { CatalogEntry } from '../catalog/types.ts';
+import { entryStyle, entryHref } from '../catalog/view.ts';
+import Icon from './Icon.astro';
+
+interface Props { entry: CatalogEntry; lng: Locale; t: Translate }
+const { entry: e, lng, t } = Astro.props;
+const title = e.title[lng];
+const isGame = e.kind === 'game';
+const label = isGame ? e.subjects.map((s) => t(`subject.${s}`)).join(' · ') : t('card.app');
+---
+<li
+  class="card heft"
+  style={entryStyle(e)}
+  data-entry={e.id}
+  data-subjects={e.subjects.join(' ')}
+  data-purposes={e.purposes.join(' ')}
+  data-levels={e.levels.join(' ')}
+>
+  <div class="card__thumb" aria-hidden="true"><Icon name={e.icon} /></div>
+  <div class="card__body">
+    <span class="card__subj">{label}</span>
+    <h3><button type="button" class="card__open" data-sheet={`sheet-${e.id}`} aria-haspopup="dialog" aria-label={t('card.details', { title })}>{title}</button></h3>
+    {isGame && e.age && e.estimatedMinutes !== null && (
+      <div class="card__meta">
+        <span class="badge">{t('card.ages', { min: e.age.min, max: e.age.max })}</span>
+        <span class="card__time"><Icon name="schedule" /> {t('card.minutes', { count: e.estimatedMinutes })}</span>
+      </div>
+    )}
+  </div>
+  <a class="icon-btn icon-btn--accent card__play" href={entryHref(e, lng)} aria-label={t(isGame ? 'card.playGame' : 'card.openApp', { title })}>
+    <Icon name={isGame ? 'play_arrow' : 'arrow_forward'} />
+  </a>
+</li>

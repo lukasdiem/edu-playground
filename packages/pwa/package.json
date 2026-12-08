@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Tiny precache service worker for one game, generated at build time. Caches app assets only.",
-  "exports": { "./vite": "./src/vite-plugin.ts", "./register": "./src/register.ts" },
+  "exports": { "./vite": "./src/vite-plugin.ts", "./register": "./src/register.ts", "./dir": "./src/precache-dir.ts" },
   "scripts": { "test": "vitest run", "typecheck": "tsc -p tsconfig.json" },
   "devDependencies": { "@types/node": "22.20.7", "typescript": "5.9.3", "vite": "8.4.2", "vitest": "5.1.2" }
 }

@@ -1,0 +1,117 @@
+{
+  "meta": {
+    "title": "Edu Playground – learning games for school",
+    "description": "Small learning games from primary school to the final exams. No sign-up, no ads, works offline.",
+    "privacyTitle": "Privacy – Edu Playground"
+  },
+  "skip": "Skip to content",
+  "brand": "Edu Playground",
+  "home": "Edu Playground, home",
+  "nav": {
+    "label": "Sections",
+    "games": "Games",
+    "apps": "Apps",
+    "privacy": "Privacy"
+  },
+  "lang": {
+    "label": "Language"
+  },
+  "hero": {
+    "kicker": "Learning games from primary to upper secondary",
+    "title": "Pick a game.",
+    "lead": "In every game the task is the move you play: you learn by playing, not on the side.",
+    "promises": "What we promise",
+    "noAccount": "No account, no names, no ads",
+    "offline": "Works offline after the first visit",
+    "private": "Your progress stays in this tab"
+  },
+  "catalog": {
+    "title": "Games",
+    "count_one": "{{count}} game",
+    "count_other": "{{count}} games",
+    "empty": "No game for this choice yet. Maybe the next one?"
+  },
+  "filter": {
+    "toggle": "Filters",
+    "subject": "Subject",
+    "purpose": "Purpose",
+    "level": "School level",
+    "any": "All",
+    "reset": "Reset all filters"
+  },
+  "subject": {
+    "math": "Math",
+    "language": "Languages",
+    "science": "Science",
+    "society": "Society",
+    "arts": "Arts & music",
+    "logic": "Logic & computing"
+  },
+  "purpose": {
+    "practice": "Practice",
+    "discover": "Discover",
+    "challenge": "Puzzle",
+    "create": "Create"
+  },
+  "level": {
+    "volksschule": "Primary",
+    "sek1": "Lower secondary",
+    "sek2": "Upper secondary",
+    "volksschuleRange": "Primary · 6–10",
+    "sek1Range": "Lower secondary · 10–14",
+    "sek2Range": "Upper secondary · 14–19"
+  },
+  "card": {
+    "details": "Details for {{title}}",
+    "play": "Play",
+    "playGame": "Play {{title}}",
+    "open": "Open",
+    "openApp": "Open {{title}}",
+    "minutes": "{{count}} min",
+    "ages": "{{min}}–{{max}}",
+    "app": "App"
+  },
+  "sheet": {
+    "close": "Close",
+    "age": "Age",
+    "ageValue": "{{min}}–{{max}} years",
+    "level": "School level",
+    "duration": "Duration",
+    "durationValue": "about {{count}} minutes",
+    "purpose": "Purpose",
+    "content": "Learning content",
+    "offline": "Offline",
+    "offlineYes": "Yes, after the first load",
+    "offlineNo": "No, needs the internet",
+    "stores": "Stored",
+    "storesNone": "Nothing",
+    "storesTab": "Only in this tab: {{list}}"
+  },
+  "apps": {
+    "title": "Apps",
+    "lead": "Tools around Edu Playground, to look at and try out."
+  },
+  "footer": {
+    "note": "No sign-up, no ads, no requests to other servers.",
+    "privacy": "Privacy"
+  },
+  "privacy": {
+    "title": "Privacy",
+    "lead": "In short: we don't want to know anything about you. This page explains for students, teachers and parents what still happens in the browser.",
+    "back": "Back to the games",
+    "nothingTitle": "What we don't do",
+    "nothing": "There is no sign-up and no account. We never ask for names, e-mail addresses, age or class. There are no cookies, no analytics or ad services, and no fonts or images from other servers. Nothing you play is sent to us or anyone else.",
+    "storedTitle": "What is kept in the browser",
+    "stored": "Some games remember your progress so it survives a reload. It lives only in this browser tab's session storage and is gone as soon as you close the tab. The list below is generated from what the games themselves declare.",
+    "storedNothing": "stores nothing",
+    "offlineTitle": "Playing offline",
+    "offline": "So that games also run without the internet, the browser keeps the program files (pages, images, fonts) in a cache. It never contains results or anything you typed. You can clear it in your browser settings under \"site data\".",
+    "teacherTitle": "Tasks from teachers",
+    "teacher": "In some games teachers can create their own tasks and share them as a file or a link. Such a link carries the tasks after the # sign; browsers never send that part to a server.",
+    "kinds": {
+      "progress": "Progress",
+      "settings": "Settings",
+      "teacher-sets": "Tasks from teachers"
+    }
+  }
+}

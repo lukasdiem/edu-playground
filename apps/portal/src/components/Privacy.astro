@@ -1,0 +1,48 @@
+---
+import type { Locale } from '@edu/i18n';
+import { ROUTES, translator } from '../i18n/index.ts';
+import { APPS, GAMES } from '../catalog/discover.ts';
+import { sortEntries } from '../catalog/catalog.ts';
+import Layout from './Layout.astro';
+import Icon from './Icon.astro';
+
+interface Props { lng: Locale }
+const { lng } = Astro.props;
+const t = await translator(lng);
+const base = import.meta.env.BASE_URL;
+// Generated from the manifests, so this notice can never drift from what the games store.
+const entries = sortEntries([...GAMES, ...APPS], lng).map((e) => ({
+  title: e.title[lng],
+  kinds: [...new Set(e.stores.map((s) => s.split(':')[0] ?? s))].map((k) => t(`privacy.kinds.${k}`)),
+}));
+---
+<Layout lng={lng} t={t} route="privacy" title={t('meta.privacyTitle')} description={t('privacy.lead')}>
+  <Fragment slot="nav">
+    <a href={`${base}${ROUTES.home[lng]}#games`}>{t('nav.games')}</a>
+  </Fragment>
+  <article class="band prose" aria-labelledby="privacy-title">
+    <a class="btn btn--text prose__back" href={`${base}${ROUTES.home[lng]}`}><Icon name="arrow_back" />{t('privacy.back')}</a>
+    <h1 id="privacy-title">{t('privacy.title')}</h1>
+    <p class="lead">{t('privacy.lead')}</p>
+
+    <h2>{t('privacy.nothingTitle')}</h2>
+    <p>{t('privacy.nothing')}</p>
+
+    <h2>{t('privacy.storedTitle')}</h2>
+    <p>{t('privacy.stored')}</p>
+    <dl class="stores" id="stores">
+      {entries.map((e) => (
+        <div>
+          <dt>{e.title}</dt>
+          <dd>{e.kinds.length > 0 ? e.kinds.join(', ') : t('privacy.storedNothing')}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <h2>{t('privacy.teacherTitle')}</h2>
+    <p>{t('privacy.teacher')}</p>
+
+    <h2>{t('privacy.offlineTitle')}</h2>
+    <p>{t('privacy.offline')}</p>
+  </article>
+</Layout>

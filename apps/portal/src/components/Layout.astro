@@ -1,0 +1,74 @@
+---
+import '@edu/design-tokens/fonts.css';
+import '@edu/design-tokens/tokens.css';
+import '../styles/portal.css';
+import favicon from '@edu/design-tokens/brand/favicon.svg?url';
+import type { Locale } from '@edu/i18n';
+import { ROUTES, type Route, type Translate } from '../i18n/index.ts';
+import Logo from './Logo.astro';
+
+interface Props {
+  lng: Locale;
+  t: Translate;
+  route: Route;
+  title: string;
+  description: string;
+}
+const { lng, t, route, title, description } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const home = `${base}${ROUTES.home[lng]}`;
+// Explicit ?lang= so the language switch is never overridden by the browser-language redirect.
+const langHref = (l: Locale) => `${base}${ROUTES[route][l]}${route === 'home' ? `?lang=${l}` : ''}`;
+---
+<!doctype html>
+<html lang={lng}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={favicon} type="image/svg+xml" />
+    <link rel="alternate" hreflang="de" href={`${base}${ROUTES[route].de}`} />
+    <link rel="alternate" hreflang="en" href={`${base}${ROUTES[route].en}`} />
+    {route === 'home' && (
+      // Same rule as the games: ?lang= wins, then (only at the site root) the browser languages, then
+      // German. A direct link to en/ stays English.
+      <script is:inline data-redirect-lang define:vars={{ lng }}>
+        const q = new URLSearchParams(location.search).get('lang');
+        const browser = (navigator.languages || []).map((l) => l.toLowerCase().split('-')[0]).find((l) => l === 'de' || l === 'en');
+        const want = q === 'de' || q === 'en' ? q : lng === 'de' ? browser || 'de' : lng;
+        if (want !== lng) location.replace((want === 'en' ? 'en/' : '../') + location.search + location.hash);
+      </script>
+    )}
+  </head>
+  <body>
+    <a class="skip" href="#main">{t('skip')}</a>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a class="brand" href={home} aria-label={t('home')}><Logo /><span>{t('brand')}</span></a>
+        <nav class="nav" aria-label={t('nav.label')}>
+          <slot name="nav" />
+        </nav>
+        <div class="seg" role="group" aria-label={t('lang.label')}>
+          {(['de', 'en'] as const).map((l) => (
+            <a href={langHref(l)} hreflang={l} lang={l} aria-current={l === lng ? 'true' : undefined}>{l.toUpperCase()}</a>
+          ))}
+        </div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="footer">
+      <div class="footer__inner">
+        <a class="brand brand--small" href={home}><Logo /><span>{t('brand')}</span></a>
+        <p>{t('footer.note')}</p>
+        <a href={`${base}${ROUTES.privacy[lng]}`}>{t('footer.privacy')}</a>
+      </div>
+    </footer>
+    <script>
+      import { registerServiceWorker } from '@edu/pwa/register';
+      if (import.meta.env.PROD) registerServiceWorker(`${import.meta.env.BASE_URL}sw.js`, import.meta.env.BASE_URL);
+    </script>
+  </body>
+</html>
