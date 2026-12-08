@@ -267,22 +267,28 @@ These make the product recognisable and keep it from looking generic.
 
 ## 5a. Logo
 
-The mark is a page from an exercise book turned into a face: one round eye, a short soft smile set under
-the middle of the face (lifting slightly towards the wink), and the dog-ear in the top-right corner as
-the wink. The smile stays narrower than the gap between eye and wink and as heavy as the eye, so the
-face reads as friendly rather than a grin, even at 16 px. Positive, simple, and built from the
-same Heftecke shape as the cards.
+The mark is a page from an exercise book turned into a face: two upright eyes, a short soft smile, and
+a wide dog-ear folded over the top-right corner. It is built on a rule-of-thirds grid over the page
+(26 × 26 units inside a 32 viewBox):
+
+- the dog-ear spans the right two thirds of the top edge and folds down to the top third;
+- the eyes sit on the two vertical thirds lines, centred at half height;
+- the smile spans the middle of the face, just above the lower third, lifting slightly to the right;
+- the outer corners use a radius of 3.2 units and the inner corner of the flap 1.6, so the fold stays
+  crisp at small sizes.
+
+Positive, simple, readable at 16 px, and built from the same Heftecke shape as the cards.
 
 | File | Use |
 |---|---|
-| [`brand/logo.svg`](packages/design-tokens/brand/logo.svg) | Default: Donau 40 page, Marille 70 wink, white eye and smile |
-| [`brand/logo-dark.svg`](packages/design-tokens/brand/logo-dark.svg) | On dark backgrounds: Donau 80 page, Marille 80 wink, Donau 20 ink |
+| [`brand/logo.svg`](packages/design-tokens/brand/logo.svg) | Default: Donau 40 page, Marille 70 dog-ear, white eyes and smile |
+| [`brand/logo-dark.svg`](packages/design-tokens/brand/logo-dark.svg) | On dark backgrounds: Donau 80 page, Marille 80 dog-ear, Donau 20 ink |
 | [`brand/logo-mono.svg`](packages/design-tokens/brand/logo-mono.svg) | Single color (`currentColor`), e.g. on a primary surface or in print |
 | [`brand/favicon.svg`](packages/design-tokens/brand/favicon.svg) | Browser tab; switches to the dark variant with `prefers-color-scheme` |
 
 Rules: minimum size 16 px; keep clear space of a quarter of the mark's width; never rotate, outline or
-recolor the wink in anything but the accent (or the single color in the mono version). The wink may
-animate once on hover or tap (`spring-bouncy`, `duration-long-2`), never loop.
+recolor the dog-ear in anything but the accent (or the single color in the mono version). The dog-ear may
+flip once on hover or tap (`spring-bouncy`, `duration-long-2`), never loop.
 
 ## 6. Iconography and illustration
 
