@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Edu Playground – learning games for school",
-    "description": "Small learning games from primary school to the final exams. No sign-up, no ads, works offline.",
+    "description": "Experimental learning games for upper secondary school. No sign-up, no ads, works offline.",
     "privacyTitle": "Privacy – Edu Playground",
     "imprintTitle": "Imprint – Edu Playground"
   },
@@ -19,7 +19,7 @@
     "label": "Language"
   },
   "hero": {
-    "kicker": "Learning games from primary to upper secondary",
+    "kicker": "Learning games for upper secondary school",
     "title": "Pick a game.",
     "lead": "In every game the task is the move you play: you learn by playing, not on the side.",
     "promises": "What we promise",
@@ -134,7 +134,9 @@
     "lead": "Disclosure under § 25 of the Austrian Media Act (Mediengesetz) for this private website.",
     "ownerTitle": "Media owner",
     "directionTitle": "Purpose of the site",
-    "direction": "Edu Playground is a private, non-commercial project: free educational games for students from primary school to the Matura. There are no ads, no income and no sign-up.",
+    "direction": "Edu Playground is a private, non-commercial and highly experimental project: free educational games for upper secondary students (Sekundarstufe II, ages 14–19). There are no ads, no income and no sign-up.",
+    "disclaimerTitle": "Disclaimer",
+    "disclaimer": "This website is an experiment and changes all the time. All content, games and tasks are provided without any guarantee of accuracy, completeness or availability. You use them at your own risk; liability is excluded to the extent permitted by law.",
     "privacyTitle": "Privacy",
     "privacy": "What happens to data when you visit this site is explained in the privacy notice:"
   }

@@ -148,6 +148,8 @@ test.describe('portal', () => {
     await expect(owner).toContainText('Lukas Diem');
     await expect(owner).toContainText('Dornbirn');
     await expect(page.getByRole('heading', { name: 'Grundlegende Richtung' })).toBeVisible();
+    await expect(page.getByRole('main')).toContainText('Sekundarstufe II');
+    await expect(page.getByRole('heading', { name: 'Haftungsausschluss' })).toBeVisible();
     await expect(page.getByRole('contentinfo').getByRole('link', { name: 'Impressum' })).toHaveAttribute('aria-current', 'page');
     await expectNoA11yViolations(page);
     await page.getByRole('link', { name: 'EN', exact: true }).click();

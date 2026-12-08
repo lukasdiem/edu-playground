@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Edu Playground – Lernspiele für die Schule",
-    "description": "Kleine Lernspiele für Volksschule bis Matura. Ohne Anmeldung, ohne Werbung, offline nutzbar.",
+    "description": "Experimentelle Lernspiele für die Sekundarstufe II. Ohne Anmeldung, ohne Werbung, offline nutzbar.",
     "privacyTitle": "Datenschutz – Edu Playground",
     "imprintTitle": "Impressum – Edu Playground"
   },
@@ -19,7 +19,7 @@
     "label": "Sprache"
   },
   "hero": {
-    "kicker": "Lernspiele für Volksschule bis Matura",
+    "kicker": "Lernspiele für die Sekundarstufe II",
     "title": "Such dir ein Spiel aus.",
     "lead": "In jedem Spiel ist die Aufgabe selbst der Spielzug: Du lernst, indem du spielst, nicht nebenbei.",
     "promises": "Was wir versprechen",
@@ -134,7 +134,9 @@
     "lead": "Offenlegung nach § 25 Mediengesetz für diese private Website.",
     "ownerTitle": "Medieninhaber",
     "directionTitle": "Grundlegende Richtung",
-    "direction": "Edu Playground ist ein privates, nicht kommerzielles Projekt: kostenlose Lernspiele für Schülerinnen und Schüler von der Volksschule bis zur Matura. Es gibt keine Werbung, keine Einnahmen und keine Anmeldung.",
+    "direction": "Edu Playground ist ein privates, nicht kommerzielles und sehr experimentelles Projekt: kostenlose Lernspiele für Schülerinnen und Schüler der Sekundarstufe II (14–19 Jahre). Es gibt keine Werbung, keine Einnahmen und keine Anmeldung.",
+    "disclaimerTitle": "Haftungsausschluss",
+    "disclaimer": "Diese Website ist ein Experiment und wird laufend verändert. Alle Inhalte, Spiele und Aufgaben werden ohne Gewähr für Richtigkeit, Vollständigkeit oder Verfügbarkeit bereitgestellt. Die Nutzung erfolgt auf eigene Verantwortung; eine Haftung ist ausgeschlossen, soweit das gesetzlich zulässig ist.",
     "privacyTitle": "Datenschutz",
     "privacy": "Was beim Besuch dieser Seite mit Daten passiert, steht in der Datenschutzerklärung:"
   }
