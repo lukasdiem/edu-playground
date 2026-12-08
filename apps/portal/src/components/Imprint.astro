@@ -3,6 +3,7 @@ import type { Locale } from '@edu/i18n';
 import { ROUTES, translator } from '../i18n/index.ts';
 import { OWNER } from '../legal.ts';
 import Layout from './Layout.astro';
+import Mail from './Mail.astro';
 import Icon from './Icon.astro';
 
 interface Props { lng: Locale }
@@ -23,7 +24,7 @@ const base = import.meta.env.BASE_URL;
     <address class="owner" id="owner">
       <span>{OWNER.name}</span>
       <span>{OWNER.place}</span>
-      {OWNER.email && <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a>}
+      {OWNER.email && <Mail address={OWNER.email} t={t} />}
     </address>
 
     <h2>{t('imprint.directionTitle')}</h2>

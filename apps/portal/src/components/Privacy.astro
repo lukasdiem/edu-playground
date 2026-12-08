@@ -5,6 +5,7 @@ import { APPS, GAMES } from '../catalog/discover.ts';
 import { sortEntries } from '../catalog/catalog.ts';
 import { AUTHORITY, HOST, HOST_PRIVACY_URL, OWNER } from '../legal.ts';
 import Layout from './Layout.astro';
+import Mail from './Mail.astro';
 import Icon from './Icon.astro';
 
 interface Props { lng: Locale }
@@ -61,7 +62,7 @@ const entries = sortEntries([...GAMES, ...APPS], lng).map((e) => ({
     <address class="owner" id="controller">
       <span>{OWNER.name}</span>
       <span>{OWNER.place}</span>
-      {OWNER.email && <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a>}
+      {OWNER.email && <Mail address={OWNER.email} t={t} />}
     </address>
 
     <h2>{t('privacy.rightsTitle')}</h2>

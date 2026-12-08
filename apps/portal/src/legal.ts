@@ -7,8 +7,8 @@ export const OWNER = {
   /** § 25 Abs 5 MedienG asks for the Wohnort only; no street address. */
   place: '6850 Dornbirn, Österreich',
   /**
-   * How visitors reach the owner about privacy (Art. 13 Abs. 1 lit. a DSGVO). An e-mail address,
-   * shown as a mailto: link. Empty until the owner decides which address to publish.
+   * How visitors reach the owner about privacy (Art. 13 Abs. 1 lit. a DSGVO). Rendered through
+   * Mail.astro: encoded in the HTML, decoded into a mailto: link by a script. Empty until chosen.
    */
   email: '',
 } as const;

@@ -139,5 +139,9 @@
     "disclaimer": "Diese Website ist ein Experiment und wird laufend verändert. Alle Inhalte, Spiele und Aufgaben werden ohne Gewähr für Richtigkeit, Vollständigkeit oder Verfügbarkeit bereitgestellt. Die Nutzung erfolgt auf eigene Verantwortung; eine Haftung ist ausgeschlossen, soweit das gesetzlich zulässig ist.",
     "privacyTitle": "Datenschutz",
     "privacy": "Was beim Besuch dieser Seite mit Daten passiert, steht in der Datenschutzerklärung:"
+  },
+  "mail": {
+    "at": "at",
+    "dot": "Punkt"
   }
 }

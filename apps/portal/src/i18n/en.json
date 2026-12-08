@@ -139,5 +139,9 @@
     "disclaimer": "This website is an experiment and changes all the time. All content, games and tasks are provided without any guarantee of accuracy, completeness or availability. You use them at your own risk; liability is excluded to the extent permitted by law.",
     "privacyTitle": "Privacy",
     "privacy": "What happens to data when you visit this site is explained in the privacy notice:"
+  },
+  "mail": {
+    "at": "at",
+    "dot": "dot"
   }
 }
