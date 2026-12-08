@@ -17,6 +17,7 @@ defaults that can still change without a formal decision. Record every new decis
 ```
 edu-playground/
 ├── apps/
+│   ├── kreide-demo/             # Living demo of the design language (tokens, components, tuner)
 │   └── portal/                  # Landing page: catalog, filters, about, Impressum, Datenschutz
 │       ├── src/
 │       │   ├── pages/           # /de/…, /en/… routes
@@ -41,7 +42,7 @@ edu-playground/
 │           ├── unit/            # Vitest, against src/logic
 │           └── e2e/             # Playwright: phone + desktop, offline, a11y, privacy
 ├── packages/                    # Shared, framework-agnostic building blocks
-│   ├── design-tokens/           # CSS custom properties + TS export, generated from STYLE_GUIDE values
+│   ├── design-tokens/           # tokens.css (CSS custom properties), fonts.css + self-hosted fonts, contrast tests
 │   ├── ui/                      # Accessible primitives (buttons, dialogs, game chrome) as Web Components
 │   ├── i18n/                    # Thin wrapper around i18next: shared config, typed resources, locale detection
 │   ├── storage/                 # Versioned, namespaced sessionStorage adapter (swappable backend)
@@ -163,3 +164,4 @@ Kept in mind so today's design does not block it:
 | 3 | 2026-12-07 | Monorepo tooling: pnpm workspaces | accepted |
 | 4 | 2026-12-07 | Test stack: Vitest + Playwright + axe | accepted |
 | 5 | 2026-12-07 | i18n: i18next behind a shared `packages/i18n` wrapper | accepted |
+| 6 | 2026-12-07 | Fonts: Lexend for headings, Atkinson Hyperlegible Next for body, Atkinson Hyperlegible Mono for numbers; all self-hosted | accepted |

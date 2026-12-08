@@ -27,6 +27,17 @@ browser tab. No sign-ups, no tracking.
 | [docs/TESTING.md](docs/TESTING.md) | Required tests and the test-change policy |
 | [docs/ADDING_A_GAME.md](docs/ADDING_A_GAME.md) | Step-by-step guide and game design checklist |
 | [STYLE_GUIDE.md](STYLE_GUIDE.md) | "Kreide" design language: color, type, spacing, motion |
+| [apps/kreide-demo](apps/kreide-demo) | Living demo of the design language with a color tuner |
+
+## Getting started
+
+```sh
+corepack enable          # provides pnpm
+pnpm install
+pnpm --filter kreide-demo build && pnpm --filter kreide-demo serve   # http://localhost:4322/
+pnpm test                # unit tests (e.g. token contrast)
+pnpm test:e2e            # Playwright, phone + desktop
+```
 
 ## License
 
