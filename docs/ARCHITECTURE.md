@@ -140,12 +140,19 @@ range all fail the build).
 
 ## Build and deploy
 
-- `pnpm build` builds the portal into `dist/` and every game into `dist/games/<id>/`.
+- `pnpm build` builds every workspace package, then `scripts/assemble-site.mjs` collects each
+  `dist/` into the root `dist/`: `apps/portal` at the site root, other apps at `dist/<app>/`, and every
+  game at `dist/games/<id>/`. A build without `index.html` fails. Until the portal exists, the root
+  forwards to the first app.
+- Builds use relative asset URLs (Vite: `base: './'`), so they work under any base path.
 - Base path is `/edu-playground/` (GitHub Pages project site); every package reads it from one config.
 - Each game registers its own service worker scoped to its folder, so games can be updated and cached
   independently. The portal's worker caches the portal shell and catalog.
 - `ci.yml` runs on every pull request: install → lint → type check → unit tests → build → e2e + a11y.
-- `deploy.yml` runs on `main` with the same steps and publishes `dist/` to Pages only if all pass.
+- `deploy.yml` runs on every push to `main` (or by hand): it calls `ci.yml` as a reusable workflow,
+  which uploads `dist/` as the Pages artifact, and deploys it only if every step passed.
+- Live site: <https://lukasdiem.github.io/edu-playground/> (repository settings → Pages → Source:
+  GitHub Actions).
 
 ## Future: anonymous teacher dashboard (not built yet)
 

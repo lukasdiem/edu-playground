@@ -2,8 +2,13 @@ name: CI
 
 on:
   pull_request:
-  push:
-    branches: [main]
+  # deploy.yml calls this workflow on main, so the tests that gate a merge also gate the deploy.
+  workflow_call:
+    inputs:
+      upload-site:
+        description: Upload the assembled dist/ as the GitHub Pages artifact
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -38,3 +43,8 @@ jobs:
       - run: pnpm test:e2e
         env:
           CI: true
+      - name: Upload site for GitHub Pages
+        if: inputs.upload-site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
