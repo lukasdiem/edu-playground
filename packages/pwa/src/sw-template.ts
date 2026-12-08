@@ -1,6 +1,8 @@
 /**
- * Source of the generated service worker. It precaches the listed build files and serves them
- * cache-first. It never caches anything else: no API responses, no user data.
+ * Source of the generated service worker. It precaches the listed build files. Pages (navigations)
+ * come from the network first, so a new deploy shows up on the next visit; the cached page is only
+ * the offline fallback. Hashed assets are served cache-first. Nothing else is cached: no API
+ * responses, no user data.
  *
  * `pages` limits which navigations the worker answers. Without it, every navigation in its scope gets
  * the cached `./` (fine for a one-page game in its own folder). A worker at the site root must pass
@@ -30,6 +32,13 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+const OPTS = { ignoreSearch: true, ignoreVary: true };
+
+/** Network first; the precached page only when offline. */
+function networkFirst(request, cachedPath) {
+  return fetch(request).catch(() => caches.match(cachedPath, OPTS).then((cached) => cached || Response.error()));
+}
+
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
@@ -40,15 +49,13 @@ self.addEventListener('fetch', (event) => {
       const scope = new URL(self.registration.scope).pathname;
       const page = './' + url.pathname.slice(scope.length);
       if (!url.pathname.startsWith(scope) || !PAGES.includes(page)) return;
-      event.respondWith(caches.match(page, { ignoreSearch: true, ignoreVary: true }).then((cached) => cached || fetch(request)));
+      event.respondWith(networkFirst(request, page));
       return;
     }
-    event.respondWith(
-      caches.match('./', { ignoreSearch: true, ignoreVary: true }).then((cached) => cached || fetch(request)),
-    );
+    event.respondWith(networkFirst(request, './'));
     return;
   }
-  event.respondWith(caches.match(request, { ignoreSearch: true, ignoreVary: true }).then((cached) => cached || fetch(request)));
+  event.respondWith(caches.match(request, OPTS).then((cached) => cached || fetch(request)));
 });
 `;
 }

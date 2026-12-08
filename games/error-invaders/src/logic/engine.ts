@@ -25,6 +25,8 @@ export const SECOND_SPAWN_Y = 0.4;
 /** Pause after a sentence is resolved, so the student can read the correction. */
 export const GAP_AFTER_RESOLVE = 1.4;
 export const FIRST_SPAWN_DELAY = 0.6;
+/** With a seed, a correct sentence (to let through) shows up among the first this many. */
+export const EARLY_CORRECT = 3;
 export const BASE_POINTS = 100;
 export const STREAK_POINTS = 20;
 
@@ -104,6 +106,15 @@ export function createGame(sentences: readonly Sentence[], options: GameOptions 
   if (sentences.length === 0) throw new Error('A game needs at least one sentence');
   const order = sentences.map((_, i) => i);
   const items = options.seed === undefined ? order : shuffled(order, options.seed);
+  if (options.seed !== undefined) {
+    // Show early that "Passt" matters: move a correct sentence into the first few if none is there.
+    const isCorrect = (i: number): boolean => sentences[i]?.target === null;
+    const first = items.findIndex(isCorrect);
+    if (first >= EARLY_CORRECT) {
+      const slot = Math.floor(random(options.seed + 1)() * EARLY_CORRECT);
+      [items[slot], items[first]] = [items[first] as number, items[slot] as number];
+    }
+  }
   return {
     phase: 'playing',
     tempo: options.tempo ?? 'normal',

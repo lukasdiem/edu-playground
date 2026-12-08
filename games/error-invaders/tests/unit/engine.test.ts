@@ -54,6 +54,15 @@ describe('createGame', () => {
     expect(shuffled([1, 2, 3], 1)).toHaveLength(3);
   });
 
+  it('puts a correct sentence among the first three when shuffling', () => {
+    const list = sentences(...Array(10).fill(WRONG), RIGHT, RIGHT);
+    for (let seed = 1; seed <= 50; seed++) {
+      const first = createGame(list, { seed }).queue.slice(0, 3).map((q) => q.item);
+      expect(first.some((i) => i >= 10), `seed ${seed}`).toBe(true);
+    }
+    expect(createGame(sentences(WRONG, WRONG, WRONG, WRONG), { seed: 3 }).queue).toHaveLength(4);
+  });
+
   it('refuses an empty set', () => {
     expect(() => createGame([])).toThrow();
   });

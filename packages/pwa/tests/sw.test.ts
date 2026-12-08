@@ -14,6 +14,11 @@ describe('serviceWorkerSource', () => {
     expect(src).toContain('url.origin !== self.location.origin');
   });
 
+  it('loads pages from the network first, so a new deploy shows up on the next visit', () => {
+    expect(src).toContain("event.respondWith(networkFirst(request, './'))");
+    expect(src).toMatch(/return fetch\(request\)\.catch\(\(\) => caches\.match\(cachedPath/);
+  });
+
   it('never writes responses into the cache at runtime', () => {
     expect(src).not.toMatch(/cache\.put/);
   });
