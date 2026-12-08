@@ -48,7 +48,8 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
   const set = screen.set;
   const sentences = sentencesOf(set);
   const game: GameState = (screen.game ??= createGame(sentences, { tempo: ctx.tempo, seed: Math.floor(Math.random() * 2 ** 31) }));
-  const hasCorrect = sentences.some((s) => s.target === null);
+  // "Passt" is always there, so its presence never gives away whether a sentence is correct.
+  const hasCorrect = true;
   const title = setTitle(set, ctx.lng);
   const reduced = prefersReducedMotion();
 
@@ -107,7 +108,7 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
 
   // ---------- Feedback ----------
   const feedback = h('div', { class: 'feedback', attrs: { 'aria-live': 'polite', 'aria-atomic': 'true' } });
-  showBanner('info', hasCorrect ? t('play.readyMixed') : t('play.ready'));
+  showBanner('info', t('play.readyMixed'));
 
   const el = h('div', { class: 'play' }, hud, h('div', { class: 'arena' }, board, h('aside', { class: 'side' }, feedback)));
 

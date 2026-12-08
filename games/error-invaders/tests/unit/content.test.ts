@@ -38,14 +38,14 @@ describe('starter levels', () => {
     expect(typeof item.rule === 'object' && item.rule.de.length > 0 && item.rule.en.length > 0).toBe(true);
   });
 
-  it('only the mixed level contains correct sentences', () => {
+  it('every level mixes in correct sentences to let through', () => {
     for (const level of STARTER_LEVELS) {
       const correct = level.items.filter((i) => {
         const r = parseSentence(i.text);
         return r.ok && r.value.target === null;
       });
-      if (level.id === 'mezcla') expect(correct.length).toBeGreaterThan(0);
-      else expect(correct).toEqual([]);
+      expect(correct.length, level.id).toBeGreaterThanOrEqual(4);
+      expect(correct.length, level.id).toBeLessThanOrEqual(level.items.length / 2);
     }
   });
 });

@@ -15,7 +15,7 @@ import type { Sentence } from './sentence.ts';
 export type Tempo = 'calm' | 'normal' | 'fast';
 
 /** Seconds a sentence needs to fall the whole board at the base speed. */
-export const FALL_SECONDS: Record<Tempo, number> = { calm: 28, normal: 19, fast: 13 };
+export const FALL_SECONDS: Record<Tempo, number> = { calm: 24, normal: 16, fast: 11 };
 export const STREAK_SPEEDUP = 0.07;
 export const MAX_STREAK_BONUS = 10;
 export const CALM_FACTOR = 0.75;
