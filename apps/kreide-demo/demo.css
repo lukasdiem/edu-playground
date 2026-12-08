@@ -422,3 +422,13 @@ h1, h2 { text-wrap: balance; }
   *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
 }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Logo sketches: clean redraws on a thirds / golden-ratio grid */
+.logo__grid path { fill: none; stroke: var(--kr-accent-strong); stroke-width: 0.12; stroke-dasharray: 0.6 0.5; opacity: 0.75; }
+.sketches { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: var(--kr-space-3); width: 100%; }
+.sketch { all: unset; box-sizing: border-box; cursor: pointer; display: grid; justify-items: center; gap: var(--kr-space-2); padding: var(--kr-space-3); border-radius: var(--kr-radius-card); border: 1px solid var(--kr-outline-variant); font: var(--kr-label-md); text-align: center; }
+.sketch[aria-checked='true'] { background: var(--kr-primary-container); color: var(--kr-on-primary-container); border-color: var(--kr-primary); }
+.sketch:focus-visible { outline: 3px solid var(--kr-focus-ring); outline-offset: 2px; }
+.sketch .logo--grid { width: 120px; height: 120px; overflow: visible; }
+.sketch__small { display: flex; align-items: end; gap: var(--kr-space-3); }
+.sketch small { font-weight: 400; color: inherit; opacity: 0.8; }

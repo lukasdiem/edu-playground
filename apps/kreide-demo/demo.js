@@ -23,7 +23,7 @@ import { tonalPalette } from './vendor/hct.js';
       'game.pizza': 'Pizza mit {n} Stücken, {k} davon belegt', 'game.next': 'Nächste Pizza',
       back: 'Zurück', fullscreen: 'Vollbild', progress: 'Fortschritt', again: 'Nochmal', hintLabel: 'Tipp', checkLabel: 'Prüfen',
       'logo.h': 'Logo: das Heft zwinkert', 'logo.p': 'Ein Heftblatt als Gesicht: ein Auge, ein Lächeln, und das Eselsohr zwinkert. Einfach genug für 16 px, freundlich genug für die Startseite. Fahr mit der Maus darüber oder tippe darauf.',
-      'logo.label': 'Kreide-Logo, zwinkert beim Antippen', 'logo.sizes': '64 · 32 · 16 px', 'logo.dark': 'Auf Dunkel', 'logo.mono': 'Einfarbig', 'logo.lockup': 'Mit Wortmarke', 'logo.tab': 'Als Favicon im Browser-Tab', 'logo.smiles': 'Lächeln zur Wahl: tippen zum Vergleichen',
+      'logo.label': 'Kreide-Logo, zwinkert beim Antippen', 'logo.sizes': '64 · 32 · 16 px', 'logo.dark': 'Auf Dunkel', 'logo.mono': 'Einfarbig', 'logo.lockup': 'Mit Wortmarke', 'logo.tab': 'Als Favicon im Browser-Tab', 'logo.smiles': 'Lächeln zur Wahl: tippen zum Vergleichen', 'logo.sketches': 'Deine Skizzen, sauber gezeichnet: Raster eingeblendet, tippen setzt das Logo überall auf der Seite',
       'colors.h': 'Farben: Donau, Tafel, Marille',
       'colors.p': 'Jede Rolle zeigt hell und dunkel nebeneinander. Komponenten verwenden nur Rollen, nie Töne direkt. Marille ist der eine Akzent pro Bildschirm.',
       'colors.palettes': 'Tonpaletten', 'colors.subjects': 'Fächerfarben', light: 'Hell', dark: 'Dunkel',
@@ -81,7 +81,7 @@ import { tonalPalette } from './vendor/hct.js';
       'game.pizza': 'Pizza with {n} slices, {k} with toppings', 'game.next': 'Next pizza',
       back: 'Back', fullscreen: 'Fullscreen', progress: 'Progress', again: 'Again', hintLabel: 'Hint', checkLabel: 'Check',
       'logo.h': 'Logo: the exercise book winks', 'logo.p': 'A sheet of an exercise book as a face: one eye, a smile, and the dog-ear winks. Simple enough for 16 px, friendly enough for the landing page. Hover or tap it.',
-      'logo.label': 'Kreide logo, winks when tapped', 'logo.sizes': '64 · 32 · 16 px', 'logo.dark': 'On dark', 'logo.mono': 'Single color', 'logo.lockup': 'With wordmark', 'logo.tab': 'As favicon in a browser tab', 'logo.smiles': 'Smile options: tap to compare',
+      'logo.label': 'Kreide logo, winks when tapped', 'logo.sizes': '64 · 32 · 16 px', 'logo.dark': 'On dark', 'logo.mono': 'Single color', 'logo.lockup': 'With wordmark', 'logo.tab': 'As favicon in a browser tab', 'logo.smiles': 'Smile options: tap to compare', 'logo.sketches': 'Your sketches, drawn clean: grid shown, tap to use it as the logo everywhere on this page',
       'colors.h': 'Color: Donau, Tafel, Marille',
       'colors.p': 'Each role shows light and dark side by side. Components only use roles, never tones directly. Marille is the one accent per screen.',
       'colors.palettes': 'Tonal palettes', 'colors.subjects': 'Subject colors', light: 'Light', dark: 'Dark',
@@ -439,7 +439,7 @@ import { tonalPalette } from './vendor/hct.js';
     $$('[data-i18n-label]').forEach((el) => el.setAttribute('aria-label', t(el.dataset.i18nLabel)));
     $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang));
     renderStatic(); renderCatalog(); renderTuner(); applyTheme();
-    renderSmiles();
+    renderSmiles(); renderSketches();
     const [n, k] = TASKS[game.i]; drawPizza(n, k);
     $('#feedback').innerHTML = '';
   }
@@ -476,10 +476,51 @@ import { tonalPalette } from './vendor/hct.js';
   $('#smiles').addEventListener('click', (e) => {
     const b = e.target.closest('[data-smile]'); if (!b) return;
     smile = b.dataset.smile; const sm = SMILES.find((x) => x.id === smile);
-    $$('svg.logo').forEach((svg) => { const old = svg.querySelector('.logo__smile, .logo__mouth'); if (old) old.outerHTML = smileEl(sm); });
+    $$('svg.logo').forEach((svg) => { const old = svg.querySelector('.logo__smile, .logo__mouth'); if (old && !svg.closest('#sketches')) old.outerHTML = smileEl(sm); });
     renderSmiles();
   });
   renderSmiles();
+
+  /* ------------------------------------------------------------------ logo sketches */
+  // Clean redraws of Lukas's sketches: page 26 units wide inside the 32 viewBox, every
+  // anchor sits on a thirds or golden-ratio grid line. Tapping one uses it everywhere.
+  // Logo generator: square page 3..29 (26 units) on a 32 grid.
+  function sketchSvg(o, { grid = false } = {}) {
+    const L = 3, T = 3, S = 26, R = L + S, B = T + S, r = o.r ?? 3.2, rf = o.rf ?? 1.6;
+    const x0 = L + S * (1 - o.earW), y0 = T + S * o.earH;
+    const page = `M${L + r} ${T}H${x0}L${R} ${y0}V${B - r}A${r} ${r} 0 0 1 ${R - r} ${B}H${L + r}A${r} ${r} 0 0 1 ${L} ${B - r}V${T + r}A${r} ${r} 0 0 1 ${L + r} ${T}Z`;
+    const flap = `M${x0} ${T}V${y0 - rf}A${rf} ${rf} 0 0 0 ${x0 + rf} ${y0}H${R}Z`;
+    const ex = o.eyes.map((f) => L + S * f), ey = T + S * o.eyeY, ew = o.eyeW ?? 2.2, eh = o.eyeH ?? 4.2;
+    const eyes = ex.map((x) => `<rect class="logo__ink" x="${(x - ew / 2).toFixed(2)}" y="${(ey - eh / 2).toFixed(2)}" width="${ew}" height="${eh}" rx="${ew / 2}"/>`).join('');
+    const [sx1, sx2] = o.smile.x.map((f) => L + S * f), sy = T + S * o.smile.y, lift = o.smile.lift ?? 0, depth = o.smile.depth ?? 1.7;
+    const smile = `<path class="logo__smile" d="M${sx1.toFixed(2)} ${sy.toFixed(2)}C${(sx1 + (sx2 - sx1) * 0.3).toFixed(2)} ${(sy + depth).toFixed(2)} ${(sx1 + (sx2 - sx1) * 0.75).toFixed(2)} ${(sy + depth * 0.9 - lift).toFixed(2)} ${sx2.toFixed(2)} ${(sy - lift).toFixed(2)}"/>`;
+    const lines = grid ? (o.grid === 'golden' ? [0.382, 0.618] : [1 / 3, 2 / 3]).flatMap((f) => [`<path d="M${L + S * f} ${T - 2}V${B + 2}"/>`, `<path d="M${L - 2} ${T + S * f}H${R + 2}"/>`]).join('') : '';
+    return `<path class="logo__page" d="${page}"/><path class="logo__wink" d="${flap}"/>${eyes}${smile}${grid ? `<g class="logo__grid">${lines}</g>` : ''}`;
+  }
+  const SKETCHES = [
+    { id: 'third-wide', grid: 'thirds', earW: 2 / 3, earH: 1 / 3, eyes: [1 / 3, 2 / 3], eyeY: 0.5, smile: { x: [0.38, 0.62], y: 0.69, lift: 0.3 },
+      label: { de: 'Drittel, breites Ohr', en: 'Thirds, wide ear' } },
+    { id: 'third-corner', grid: 'thirds', earW: 1 / 3, earH: 1 / 3, eyes: [1 / 3, 2 / 3], eyeY: 0.45, smile: { x: [1 / 3, 0.6], y: 0.66, lift: 1.4, depth: 1.5 },
+      label: { de: 'Drittel, Eckohr, einseitig', en: 'Thirds, corner ear, one-sided' } },
+    { id: 'golden-wide', grid: 'golden', earW: 0.618, earH: 0.236, eyes: [0.382, 0.618], eyeY: 0.47, smile: { x: [0.382, 0.618], y: 0.66, lift: 0.3 },
+      label: { de: 'Goldener Schnitt, flaches Ohr', en: 'Golden ratio, flat ear' } },
+    { id: 'golden-corner', grid: 'golden', earW: 0.382, earH: 0.382, eyes: [0.382, 0.618], eyeY: 0.5, smile: { x: [0.382, 0.618], y: 0.68, lift: 0.9 },
+      label: { de: 'Goldener Schnitt, Eckohr', en: 'Golden ratio, corner ear' } },
+  ];
+  let sketch = null;
+  function renderSketches() {
+    $('#sketches').innerHTML = SKETCHES.map((sk) => `<button type="button" class="sketch" role="radio" aria-checked="${sk.id === sketch}" data-sketch="${sk.id}">
+      <svg class="logo logo--grid" viewBox="0 0 32 32" aria-hidden="true">${sketchSvg(sk, { grid: true })}</svg>
+      <span class="sketch__small">${[40, 24, 16].map((s) => `<svg class="logo" viewBox="0 0 32 32" width="${s}" height="${s}" aria-hidden="true">${sketchSvg(sk)}</svg>`).join('')}</span>
+      <small>${esc(sk.label[lang])}</small></button>`).join('');
+  }
+  $('#sketches').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-sketch]'); if (!b) return;
+    sketch = b.dataset.sketch; const sk = SKETCHES.find((x) => x.id === sketch);
+    $$('svg.logo').forEach((svg) => { if (!svg.closest('#sketches, #smiles')) svg.innerHTML = sketchSvg(sk); });
+    renderSketches();
+  });
+  renderSketches();
 
   /* ------------------------------------------------------------------ boot */
   $$('[data-icon]').forEach((el) => { if (!el.innerHTML.trim()) el.innerHTML = icon(el.dataset.icon); });
