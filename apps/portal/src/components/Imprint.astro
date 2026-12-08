@@ -1,0 +1,35 @@
+---
+import type { Locale } from '@edu/i18n';
+import { ROUTES, translator } from '../i18n/index.ts';
+import { OWNER } from '../legal.ts';
+import Layout from './Layout.astro';
+import Icon from './Icon.astro';
+
+interface Props { lng: Locale }
+const { lng } = Astro.props;
+const t = await translator(lng);
+const base = import.meta.env.BASE_URL;
+---
+<Layout lng={lng} t={t} route="imprint" title={t('meta.imprintTitle')} description={t('imprint.lead')}>
+  <Fragment slot="nav">
+    <a href={`${base}${ROUTES.home[lng]}#games`}>{t('nav.games')}</a>
+  </Fragment>
+  <article class="band prose" aria-labelledby="imprint-title">
+    <a class="btn btn--text prose__back" href={`${base}${ROUTES.home[lng]}`}><Icon name="arrow_back" />{t('privacy.back')}</a>
+    <h1 id="imprint-title">{t('imprint.title')}</h1>
+    <p class="lead">{t('imprint.lead')}</p>
+
+    <h2>{t('imprint.ownerTitle')}</h2>
+    <address class="owner" id="owner">
+      <span>{OWNER.name}</span>
+      <span>{OWNER.place}</span>
+      {OWNER.email && <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a>}
+    </address>
+
+    <h2>{t('imprint.directionTitle')}</h2>
+    <p>{t('imprint.direction')}</p>
+
+    <h2>{t('imprint.privacyTitle')}</h2>
+    <p>{t('imprint.privacy')} <a href={`${base}${ROUTES.privacy[lng]}`}>{t('footer.privacy')}</a></p>
+  </article>
+</Layout>

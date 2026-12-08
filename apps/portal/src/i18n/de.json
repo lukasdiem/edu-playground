@@ -2,7 +2,8 @@
   "meta": {
     "title": "Edu Playground – Lernspiele für die Schule",
     "description": "Kleine Lernspiele für Volksschule bis Matura. Ohne Anmeldung, ohne Werbung, offline nutzbar.",
-    "privacyTitle": "Datenschutz – Edu Playground"
+    "privacyTitle": "Datenschutz – Edu Playground",
+    "imprintTitle": "Impressum – Edu Playground"
   },
   "skip": "Zum Inhalt springen",
   "brand": "Edu Playground",
@@ -11,7 +12,8 @@
     "label": "Bereiche",
     "games": "Spiele",
     "apps": "Apps",
-    "privacy": "Datenschutz"
+    "privacy": "Datenschutz",
+    "imprint": "Impressum"
   },
   "lang": {
     "label": "Sprache"
@@ -93,7 +95,9 @@
   },
   "footer": {
     "note": "Keine Anmeldung, keine Werbung, keine Anfragen an fremde Server.",
-    "privacy": "Datenschutz"
+    "privacy": "Datenschutz",
+    "imprint": "Impressum",
+    "legal": "Rechtliches"
   },
   "privacy": {
     "title": "Datenschutz",
@@ -108,10 +112,30 @@
     "offline": "Damit Spiele auch ohne Internet laufen, legt der Browser die Programmdateien (Seiten, Bilder, Schriften) in einem Zwischenspeicher ab. Darin stehen nie Ergebnisse oder Eingaben. Du kannst ihn in den Browser-Einstellungen unter „Websitedaten“ löschen.",
     "teacherTitle": "Aufgaben von Lehrkräften",
     "teacher": "Lehrkräfte können in manchen Spielen eigene Aufgaben erstellen und als Datei oder Link weitergeben. Ein solcher Link trägt die Aufgaben nach dem #-Zeichen; dieser Teil wird vom Browser nie an einen Server geschickt.",
+    "hostingTitle": "Hosting bei GitHub",
+    "hosting": "Die Website ist eine Sammlung fester Dateien und wird über GitHub Pages ausgeliefert. Anbieter ist:",
+    "hostingLogs": "Wie bei jeder Website schickt dein Browser beim Aufruf technische Daten an den Server, damit er die Seite liefern kann: deine IP-Adresse, die aufgerufene Seite, Datum und Uhrzeit sowie Browser und Betriebssystem. GitHub speichert die IP-Adresse aus Sicherheitsgründen in Server-Protokollen. Wir haben keinen Zugriff auf diese Protokolle und werten nichts aus.",
+    "hostingBasis": "Rechtsgrundlage ist unser berechtigtes Interesse, die Website sicher und zuverlässig auszuliefern (Art. 6 Abs. 1 lit. f DSGVO). Die Daten können dabei auch in den USA verarbeitet werden. GitHub ist nach dem EU-US Data Privacy Framework zertifiziert, für das ein Angemessenheitsbeschluss der EU-Kommission besteht (Art. 45 DSGVO).",
+    "hostingMore": "Mehr dazu in der Datenschutzerklärung von GitHub:",
+    "controllerTitle": "Verantwortlich",
+    "controller": "Verantwortlich für diese Website im Sinne der DSGVO ist:",
+    "rightsTitle": "Deine Rechte",
+    "rights": "Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung, auf Datenübertragbarkeit und auf Widerspruch (Art. 15 bis 21 DSGVO). Weil wir selbst keine Daten über dich haben, betrifft das vor allem die Server-Protokolle bei GitHub. Schreib uns trotzdem gern, wir helfen weiter.",
+    "complaint": "Wenn du meinst, dass mit deinen Daten etwas nicht stimmt, kannst du dich bei der Datenschutzbehörde beschweren:",
+    "updated": "Stand: Dezember 2026",
     "kinds": {
       "progress": "Fortschritt",
       "settings": "Einstellungen",
       "teacher-sets": "Aufgaben von Lehrkräften"
     }
+  },
+  "imprint": {
+    "title": "Impressum",
+    "lead": "Offenlegung nach § 25 Mediengesetz für diese private Website.",
+    "ownerTitle": "Medieninhaber",
+    "directionTitle": "Grundlegende Richtung",
+    "direction": "Edu Playground ist ein privates, nicht kommerzielles Projekt: kostenlose Lernspiele für Schülerinnen und Schüler von der Volksschule bis zur Matura. Es gibt keine Werbung, keine Einnahmen und keine Anmeldung.",
+    "privacyTitle": "Datenschutz",
+    "privacy": "Was beim Besuch dieser Seite mit Daten passiert, steht in der Datenschutzerklärung:"
   }
 }

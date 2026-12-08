@@ -43,6 +43,17 @@ test.describe('Kreide demo page', () => {
     await expect(page.locator('#game-title')).toHaveText('Bruch-Pizza');
   });
 
+  test('links the Impressum and Datenschutz pages of the site, in the chosen language', async ({ page }) => {
+    await page.goto('/');
+    const legal = page.getByRole('navigation', { name: 'Rechtliches' });
+    await expect(legal.getByRole('link', { name: 'Impressum' })).toHaveAttribute('href', '../impressum/');
+    await expect(legal.getByRole('link', { name: 'Datenschutz' })).toHaveAttribute('href', '../datenschutz/');
+    await page.getByRole('button', { name: 'EN', exact: true }).click();
+    const en = page.getByRole('navigation', { name: 'Legal' });
+    await expect(en.getByRole('link', { name: 'Imprint' })).toHaveAttribute('href', '../en/imprint/');
+    await expect(en.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '../en/privacy/');
+  });
+
   test('sample task gives a kind hint for a wrong answer and celebrates a right one', async ({ page }) => {
     await page.goto('/');
     // First task: 3 of 4 slices.

@@ -129,6 +129,32 @@ test.describe('portal', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Privacy');
   });
 
+  test('privacy page names the host, its server logs, the controller and the complaint authority', async ({ page }) => {
+    await page.goto('./datenschutz/');
+    await expect(page.getByRole('heading', { name: 'Hosting bei GitHub' })).toBeVisible();
+    await expect(page.getByRole('main')).toContainText('GitHub, Inc.');
+    await expect(page.getByRole('main')).toContainText('IP-Adresse');
+    await expect(page.locator('#controller')).toContainText('Lukas Diem');
+    await expect(page.getByRole('main')).toContainText('Datenschutzbehörde');
+  });
+
+  test('imprint page shows the small disclosure (kleine Offenlegung) in German and English', async ({ page }) => {
+    await page.goto('./');
+    await page.getByRole('contentinfo').getByRole('link', { name: 'Impressum' }).click();
+    await expect(page).toHaveURL(/\/edu-playground\/impressum\/$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Impressum');
+    await expect(page.getByRole('main')).toContainText('§ 25 Mediengesetz');
+    const owner = page.locator('#owner');
+    await expect(owner).toContainText('Lukas Diem');
+    await expect(owner).toContainText('Dornbirn');
+    await expect(page.getByRole('heading', { name: 'Grundlegende Richtung' })).toBeVisible();
+    await expect(page.getByRole('contentinfo').getByRole('link', { name: 'Impressum' })).toHaveAttribute('aria-current', 'page');
+    await expectNoA11yViolations(page);
+    await page.getByRole('link', { name: 'EN', exact: true }).click();
+    await expect(page).toHaveURL(/\/edu-playground\/en\/imprint\/$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Imprint');
+  });
+
   test('has no accessibility violations on the start page', async ({ page }) => {
     await page.goto('./');
     await expectNoA11yViolations(page);
@@ -144,6 +170,8 @@ test.describe('portal', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pick a game.');
     await page.goto('./datenschutz/');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Datenschutz');
+    await page.goto('./impressum/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Impressum');
     await context.setOffline(false);
   });
 });

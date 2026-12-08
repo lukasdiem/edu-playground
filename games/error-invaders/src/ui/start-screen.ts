@@ -1,4 +1,5 @@
 /** Title screen: pitch, tempo, starter levels, the student's loaded sets and the teacher entry. */
+import { sitePageHref } from '@edu/game-sdk';
 import type { Tempo } from '../logic/engine.ts';
 import { STARTER_LEVELS } from '../logic/levels.ts';
 import type { StoredSet } from '../logic/progress.ts';
@@ -180,9 +181,21 @@ export function renderStart(ctx: Ctx, screen: Extract<Screen, { name: 'start' }>
       h('p', { class: 'muted small', text: t('start.teacherHint') }),
     ),
     h('p', { class: 'muted small session-note', text: t('start.sessionNote') }),
+    legalLinks(ctx),
   );
 
   return { el, title: t('start.title') };
+}
+
+/** Impressum and Datenschutz live on the portal, two folders up (dist/games/<id>/ → dist/). */
+function legalLinks(ctx: Ctx): HTMLElement {
+  const { t, lng } = ctx;
+  return h(
+    'nav',
+    { class: 'legal', attrs: { 'aria-label': t('chrome.legal') } },
+    h('a', { attrs: { href: sitePageHref('imprint', lng, 2) }, text: t('chrome.imprint') }),
+    h('a', { attrs: { href: sitePageHref('privacy', lng, 2) }, text: t('chrome.privacy') }),
+  );
 }
 
 /** A small, static picture of the game: a falling sentence with the wrong word struck out. */

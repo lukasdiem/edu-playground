@@ -11,7 +11,8 @@ the school's data protection officer.
 | Data protection | DSGVO (EU GDPR) + Datenschutzgesetz (DSG) | Data minimisation (Art. 5), privacy by design and by default (Art. 25). Best: process no personal data at all. |
 | Children's consent | § 4 Abs. 4 DSG | Consent-based processing for under-14s needs a guardian's consent. We avoid the problem by not processing personal data. |
 | Storage on the device | § 165 Abs. 3 TKG 2021 (ePrivacy) | Writing to the browser (`sessionStorage`, cookies, …) is allowed without consent only when strictly necessary for a service the user asked for. Game state during play qualifies; analytics would not. |
-| Imprint | § 5 ECG, § 25 MedienG | The portal needs an Impressum / Offenlegung page. |
+| Imprint | § 25 Abs 5 MedienG (§ 5 ECG only if the site becomes commercial) | A private, non-commercial site needs the "kleine Offenlegung": name and Wohnort of the Medieninhaber. We add the grundlegende Richtung voluntarily. Owner data lives only in `apps/portal/src/legal.ts`. |
+| Hosting logs | Art. 6 Abs. 1 lit. f, Art. 45 DSGVO | GitHub Pages logs visitors' IP addresses for security. The Datenschutz page names GitHub as host, the logs, the legal basis and the US transfer. |
 | Third-party resources | DSGVO, Austrian warning-letter wave 2022 on remote Google Fonts | Loading fonts, scripts or images from other servers sends the visitor's IP address there. All assets are self-hosted. |
 | Accessibility | Web-Zugänglichkeits-Gesetz (public bodies), Barrierefreiheitsgesetz, EN 301 549 | Schools may only use accessible tools. We target WCAG 2.2 AA. |
 | Youth protection | general | No ads, no in-app purchases, no external links without a clear notice, no chat between users. |
@@ -36,10 +37,13 @@ the school's data protection officer.
 
 ## Pages the portal must have
 
-- **Impressum / Offenlegung** (DE and EN).
-- **Datenschutz** – plain-language explanation for students, teachers and parents: what is stored
-  (generated from manifests), where (only this browser tab), for how long (until the tab is closed),
-  and that nothing is sent to us or anyone else.
+- **Impressum / Offenlegung** (DE and EN) at `impressum/` and `en/imprint/`.
+- **Datenschutz** (DE and EN) at `datenschutz/` and `en/privacy/` – plain-language explanation for
+  students, teachers and parents: what is stored (generated from manifests), where (only this browser
+  tab), for how long (until the tab is closed), that nothing is sent to us or anyone else, the host
+  (GitHub Pages) and its server logs, the controller, the rights under Art. 15–21 and the complaint
+  authority.
+- The portal footer and every game and app link both pages (`SITE_PAGES` in `packages/game-sdk`).
 - **Barrierefreiheitserklärung** (accessibility statement) once the first games are stable.
 
 ## Future: teacher dashboard

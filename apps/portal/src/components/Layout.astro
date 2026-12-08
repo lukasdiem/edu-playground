@@ -63,7 +63,10 @@ const langHref = (l: Locale) => `${base}${ROUTES[route][l]}${route === 'home' ? 
       <div class="footer__inner">
         <a class="brand brand--small" href={home}><Logo /><span>{t('brand')}</span></a>
         <p>{t('footer.note')}</p>
-        <a href={`${base}${ROUTES.privacy[lng]}`}>{t('footer.privacy')}</a>
+        <nav class="footer__links" aria-label={t('footer.legal')}>
+          <a href={`${base}${ROUTES.imprint[lng]}`} aria-current={route === 'imprint' ? 'page' : undefined}>{t('footer.imprint')}</a>
+          <a href={`${base}${ROUTES.privacy[lng]}`} aria-current={route === 'privacy' ? 'page' : undefined}>{t('footer.privacy')}</a>
+        </nav>
       </div>
     </footer>
     <script>

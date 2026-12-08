@@ -254,6 +254,9 @@ a { color: var(--kr-primary); }
 .prose h1 { font: var(--kr-display-lg); letter-spacing: -0.02em; }
 .prose h2 { font: var(--kr-headline-sm); margin-top: var(--kr-space-4); }
 .prose__back { justify-self: start; margin-left: calc(var(--kr-space-3) * -1); }
+.prose .owner { display: grid; font-style: normal; }
+.prose .url { overflow-wrap: anywhere; font-family: var(--kr-font-mono); }
+.prose .note { color: var(--kr-on-surface-variant); }
 .stores { display: grid; gap: var(--kr-space-2); }
 .stores div {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--kr-space-3);
@@ -269,4 +272,5 @@ a { color: var(--kr-primary); }
   max-width: var(--kr-max-content); margin: 0 auto; padding: var(--kr-space-6) var(--kr-margin);
 }
 .footer p { flex: 1 1 24ch; color: var(--kr-on-surface-variant); font: var(--kr-label-md); font-weight: 400; }
+.footer__links { display: flex; flex-wrap: wrap; gap: 0 var(--kr-space-4); }
 .footer a:not(.brand) { font: var(--kr-label-lg); display: inline-flex; align-items: center; min-height: var(--kr-target); }
