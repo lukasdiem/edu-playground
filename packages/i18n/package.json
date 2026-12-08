@@ -1,0 +1,11 @@
+{
+  "name": "@edu/i18n",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared i18next setup: bundled DE/EN resources, locale detection, strict missing keys in tests.",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "test": "vitest run", "typecheck": "tsc -p tsconfig.json" },
+  "dependencies": { "i18next": "27.2.11" },
+  "devDependencies": { "@types/node": "22.20.7", "typescript": "5.9.3", "vitest": "5.1.2" }
+}

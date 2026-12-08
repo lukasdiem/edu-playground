@@ -37,8 +37,10 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
       - run: pnpm build
       - run: pnpm test
+      # All workspaces pin the same Playwright version, so one browser install serves them all.
       - run: pnpm --filter kreide-demo exec playwright install --with-deps chromium
       - run: pnpm test:e2e
         env:
