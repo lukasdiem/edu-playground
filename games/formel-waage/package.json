@@ -19,7 +19,8 @@
     "@edu/pwa": "workspace:*",
     "@edu/share": "workspace:*",
     "@edu/storage": "workspace:*",
-    "i18next": "27.2.11"
+    "i18next": "27.2.11",
+    "katex": "0.19.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

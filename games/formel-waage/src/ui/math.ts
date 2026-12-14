@@ -1,8 +1,11 @@
 /**
- * Equations as students write them in Austrian schools: real fraction bars (numerator over
- * denominator), a root sign with a bar, raised exponents, variables in italics, "·" between
- * letters and ":" for division. Each rendered equation also gets a spoken version for screen readers.
+ * Equations as students write them in Austrian schools, typeset with KaTeX (self-hosted, no
+ * network): real fraction bars, root signs, raised exponents, italic variables, "·" between letters
+ * and ":" for division. The layout is built here as LaTeX from the term model, never from user text.
+ * Each rendered equation also gets a spoken version (German or English) for screen readers; the
+ * KaTeX output itself is hidden from them.
  */
+import katex from 'katex';
 import type { TFunction } from 'i18next';
 import type { Equation, Factor, Sum, Term } from '../logic/expr.ts';
 import type { Op } from '../logic/ops.ts';
@@ -10,92 +13,139 @@ import type { Disp, DispEquation, InterimNote } from '../logic/display.ts';
 import * as R from '../logic/rational.ts';
 import { h } from './dom.ts';
 
-type Node = HTMLElement | string;
+// ---------- LaTeX from the term model ----------
 
-/** Variable name with its index as subscript: s0 → s₀, m1 → m₁, π upright. */
-function variable(name: string): HTMLElement {
-  const base = name.slice(0, 1);
-  const index = name.slice(1);
-  return h('span', { class: base === 'π' ? 'm-var m-var--const' : 'm-var' }, base, index ? h('sub', { text: index }) : null);
+const GREEK_LOWER = 'alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi o pi rho varsigma sigma tau upsilon phi chi psi omega'.split(' ');
+const GREEK_UPPER = 'A B Gamma Delta E Z H Theta I K Lambda M N Xi O Pi P - Sigma T Upsilon Phi X Psi Omega'.split(' ');
+
+/** A letter as LaTeX: Latin as is, Greek as its command (ρ → \\rho, Ω → \\Omega). */
+function texLetter(ch: string): string {
+  if (/^[A-Za-z0-9]$/.test(ch)) return ch;
+  const code = ch.codePointAt(0) ?? 0;
+  const lower = GREEK_LOWER[code - 0x3b1];
+  if (lower) return lower.length === 1 ? lower : `\\${lower}`;
+  const upper = GREEK_UPPER[code - 0x391];
+  if (upper && upper !== '-') return upper.length === 1 ? `\\mathrm{${upper}}` : `\\${upper}`;
+  throw new Error(`no LaTeX for "${ch}"`);
 }
 
-function frac(num: Node[], den: Node[]): HTMLElement {
-  return h('span', { class: 'm-frac' }, h('span', { class: 'm-num' }, ...num), h('span', { class: 'm-den' }, ...den));
+/** Variable name with its index as subscript: s0 → s_{0}, ρ → \\rho, π upright as usual. */
+function texVar(name: string): string {
+  const [base = '', ...index] = [...name];
+  const b = texLetter(base);
+  return index.length ? `${b}_{${index.map(texLetter).join('')}}` : b;
 }
 
-function root(inner: Node[]): HTMLElement {
-  return h('span', { class: 'm-root' }, h('span', { class: 'm-radical', text: '√' }), h('span', { class: 'm-radicand' }, ...inner));
-}
-
-function parens(inner: Node[]): Node[] {
-  return [h('span', { class: 'm-paren', text: '(' }), ...inner, h('span', { class: 'm-paren', text: ')' })];
-}
+const parens = (inner: string): string => `\\left(${inner}\\right)`;
 
 /** A factor with a positive power. `alone`: the only thing in a numerator or denominator. */
-function factorNodes(f: Factor, alone: boolean): Node[] {
+function texFactor(f: Factor, alone: boolean): string {
   const e = f.exp;
-  let core: Node[];
-  if (f.base.kind === 'var') core = [variable(f.base.name)];
+  let core: string;
+  if (f.base.kind === 'var') core = texVar(f.base.name);
   else {
-    const inner = sumNodes(f.base.sum);
-    const isRootOnly = e.d === 2;
+    const inner = texSum(f.base.sum);
     const single = f.base.sum.length === 1;
-    core = isRootOnly || (alone && R.isOne(e)) || (single && R.isOne(e)) ? inner : parens(inner);
+    core = e.d === 2 || (alone && R.isOne(e)) || (single && R.isOne(e)) ? inner : parens(inner);
   }
   if (e.d === 2) {
-    const r = root(core);
-    return e.n === 1 ? [r] : [r, h('sup', { text: String(e.n) })];
+    const r = `\\sqrt{${core}}`;
+    return e.n === 1 ? r : `${r}^{${e.n}}`;
   }
   if (R.isOne(e)) return core;
-  return [...core, h('sup', { text: R.key(e) })];
+  return `{${core}}^{${R.key(e)}}`;
 }
 
-function product(k: number, factors: Factor[], alone: boolean): Node[] {
-  const out: Node[] = [];
+function texProduct(k: number, factors: Factor[], alone: boolean): string {
   const showK = k !== 1 || factors.length === 0;
-  if (showK) out.push(h('span', { class: 'm-num-lit', text: String(k) }));
-  factors.forEach((f, i) => {
-    // 2x, 2(x + 1), 2√a; between letters and brackets a multiplication dot: a·b, x·(a + b).
-    if (i > 0) out.push(h('span', { class: 'm-op m-op--dot', text: '·' }));
-    out.push(...factorNodes(f, alone && factors.length === 1 && !showK));
-  });
-  return out;
+  // 2x, 2(x + 1), 2√a; between letters and brackets a multiplication dot: a·b, x·(a + b).
+  const fs = factors.map((f) => texFactor(f, alone && factors.length === 1 && !showK)).join(' \\cdot ');
+  return `${showK ? String(k) : ''}${showK && fs ? ' ' : ''}${fs}`;
 }
 
 /** A term without its sign. */
-export function termNodes(t: Term): Node[] {
+export function texTerm(t: Term): string {
   const num = t.f.filter((f) => R.sign(f.exp) > 0);
   const den = t.f.filter((f) => R.sign(f.exp) < 0).map((f) => ({ base: f.base, exp: R.neg(f.exp) }));
   const p = Math.abs(t.c.n);
   const q = t.c.d;
-  if (den.length === 0 && q === 1) return product(p, num, false);
-  return [frac(product(p, num, true), product(q, den, true))];
+  if (den.length === 0 && q === 1) return texProduct(p, num, false);
+  return `\\frac{${texProduct(p, num, true)}}{${texProduct(q, den, true)}}`;
 }
 
-export function sumNodes(s: Sum): Node[] {
-  if (s.length === 0) return [h('span', { class: 'm-num-lit', text: '0' })];
-  const out: Node[] = [];
-  s.forEach((t, i) => {
-    const negative = R.sign(t.c) < 0;
-    if (i > 0) out.push(h('span', { class: 'm-op', text: negative ? '−' : '+' }));
-    else if (negative) out.push(h('span', { class: 'm-sign', text: '−' }));
-    out.push(...termNodes(t));
-  });
-  return out;
+export function texSum(s: Sum): string {
+  if (s.length === 0) return '0';
+  return s
+    .map((t, i) => {
+      const negative = R.sign(t.c) < 0;
+      const sign = i > 0 ? (negative ? ' - ' : ' + ') : negative ? '-' : '';
+      return sign + texTerm(t);
+    })
+    .join('');
 }
 
-export function renderEquation(e: Equation, t: TFunction): HTMLElement {
+function isPlainNumber(d: Disp): boolean {
+  const t = d.k === 'sum' && d.s.length === 1 ? d.s[0] : undefined;
+  return !!t && t.f.length === 0 && R.sign(t.c) > 0 && R.isInt(t.c);
+}
+
+function startsWithLetterOrBracket(d: Disp): boolean {
+  if (d.k === 'add') return true;
+  if (d.k !== 'sum') return false;
+  const first = d.s[0];
+  return d.s.length > 1 || (d.s.length === 1 && !!first && R.isOne(first.c) && first.f.length > 0);
+}
+
+export function texDisp(d: Disp): string {
+  switch (d.k) {
+    case 'sum':
+      return texSum(d.s);
+    case 'frac':
+      return `\\frac{${texDisp(d.num)}}{${texDisp(d.den)}}`;
+    case 'prod':
+      return d.parts
+        .map((p, i) => {
+          const inner = texDisp(p);
+          const body = (p.k === 'sum' && p.s.length > 1) || p.k === 'add' ? parens(inner) : inner;
+          // 2a and 2(x + 1) without a dot, as in school; otherwise a multiplication dot.
+          const prev = d.parts[i - 1];
+          if (i === 0) return body;
+          return prev && isPlainNumber(prev) && startsWithLetterOrBracket(p) ? ` ${body}` : ` \\cdot ${body}`;
+        })
+        .join('');
+    case 'add':
+      return d.parts
+        .map((p, i) => {
+          const neg = (d.signs[i] ?? 1) < 0;
+          return (i === 0 ? (neg ? '-' : '') : neg ? ' - ' : ' + ') + texDisp(p);
+        })
+        .join('');
+  }
+}
+
+/** Typeset LaTeX that this module built. Fractions keep full size (display style). */
+function tex(src: string, cls: string): HTMLElement {
+  const el = h('span', { class: cls, attrs: { 'aria-hidden': 'true' } });
+  katex.render(`\\displaystyle ${src}`, el, { output: 'html', throwOnError: true, strict: 'error', trust: false });
+  return el;
+}
+
+function equationEl(left: string, right: string, label: string): HTMLElement {
   return h(
     'span',
-    { class: 'm-eq', attrs: { role: 'img', 'aria-label': speakEquation(e, t) } },
-    h('span', { class: 'm-side m-side--left', attrs: { 'aria-hidden': 'true' } }, ...sumNodes(e.left)),
-    h('span', { class: 'm-op m-op--eq', attrs: { 'aria-hidden': 'true' }, text: '=' }),
-    h('span', { class: 'm-side m-side--right', attrs: { 'aria-hidden': 'true' } }, ...sumNodes(e.right)),
+    { class: 'm-eq', attrs: { role: 'img', 'aria-label': label } },
+    tex(left, 'm-side m-side--left'),
+    tex('=', 'm-side m-op--eq'),
+    tex(right, 'm-side m-side--right'),
   );
 }
 
+export function renderEquation(e: Equation, t: TFunction): HTMLElement {
+  return equationEl(texSum(e.left), texSum(e.right), speakEquation(e, t));
+}
+
 export function renderTerm(term: Term, t: TFunction): HTMLElement {
-  return h('span', { class: 'm-term', attrs: { role: 'img', 'aria-label': speakTerm(term, t) } }, h('span', { attrs: { 'aria-hidden': 'true' } }, ...termNodes(term)));
+  return h('span', { class: 'm-term', attrs: { role: 'img', 'aria-label': speakTerm(term, t) } }, tex(texTerm(term), 'm-tex'));
 }
 
 /** Austrian notation for the move written behind a line: "| −3", "| :2", "| ·t". */
@@ -114,15 +164,19 @@ export function opSymbol(op: Op, t: TFunction): string {
   }
 }
 
+const TEX_OP: Record<string, string> = { '+': '+', '−': '-', '·': '\\cdot', ':': '\\mathbin{:}', '÷': '\\div' };
+
 export function renderOp(op: Op, t: TFunction): HTMLElement {
   if ('operand' in op) {
     const negative = R.sign(op.operand.c) < 0;
-    const body = termNodes(op.operand);
-    const operand = negative ? parens([h('span', { class: 'm-sign', text: '−' }), ...body]) : body;
+    const body = texTerm(op.operand);
+    const operand = negative ? parens(`-${body}`) : body;
+    const symbol = TEX_OP[opSymbol(op, t)] ?? '';
     return h(
       'span',
       { class: 'm-opnote', attrs: { role: 'img', 'aria-label': speakOp(op, t) } },
-      h('span', { attrs: { 'aria-hidden': 'true' } }, h('span', { class: 'm-bar', text: '|' }), h('span', { class: 'm-op', text: opSymbol(op, t) }), ...operand),
+      h('span', { class: 'm-bar', attrs: { 'aria-hidden': 'true' }, text: '|' }),
+      tex(`${symbol} ${operand}`, 'm-tex'),
     );
   }
   return h('span', { class: 'm-opnote m-opnote--text' }, h('span', { class: 'm-bar', attrs: { 'aria-hidden': 'true' }, text: '|' }), h('span', { text: t(`moves.${op.kind}.note`) }));
@@ -181,32 +235,6 @@ export function speakOp(op: Op, t: TFunction): string {
 
 // ---------- in-between lines (not simplified) ----------
 
-function dispNodes(d: Disp): Node[] {
-  switch (d.k) {
-    case 'sum':
-      return sumNodes(d.s);
-    case 'frac':
-      return [frac(dispNodes(d.num), dispNodes(d.den))];
-    case 'prod':
-      return d.parts.flatMap((p, i) => {
-        const inner = dispNodes(p);
-        const body = p.k === 'sum' && p.s.length > 1 ? parens(inner) : p.k === 'add' ? parens(inner) : inner;
-        // 2a and 2(x + 1) without a dot, as in school; otherwise a multiplication dot.
-        const prev = d.parts[i - 1];
-        const prevIsNumber = prev?.k === 'sum' && prev.s.length === 1 && prev.s[0]?.f.length === 0 && R.sign(prev.s[0].c) > 0 && R.isInt(prev.s[0].c);
-        const startsWithLetterOrBracket = (p.k === 'sum' && (p.s.length > 1 || (p.s.length === 1 && R.isOne(p.s[0]?.c ?? R.ZERO) && (p.s[0]?.f.length ?? 0) > 0))) || p.k === 'add';
-        if (i === 0 || (prevIsNumber && startsWithLetterOrBracket)) return body;
-        return [h('span', { class: 'm-op m-op--dot', text: '·' }), ...body];
-      });
-    case 'add':
-      return d.parts.flatMap((p, i) => {
-        const sign = d.signs[i] ?? 1;
-        const op = i === 0 ? (sign < 0 ? [h('span', { class: 'm-sign', text: '−' })] : []) : [h('span', { class: 'm-op', text: sign < 0 ? '−' : '+' })];
-        return [...op, ...dispNodes(p)];
-      });
-  }
-}
-
 function speakDisp(d: Disp, t: TFunction): string {
   switch (d.k) {
     case 'sum':
@@ -221,13 +249,7 @@ function speakDisp(d: Disp, t: TFunction): string {
 }
 
 export function renderDispEquation(e: DispEquation, t: TFunction): HTMLElement {
-  return h(
-    'span',
-    { class: 'm-eq', attrs: { role: 'img', 'aria-label': `${speakDisp(e.left, t)} ${t('speech.equals')} ${speakDisp(e.right, t)}` } },
-    h('span', { class: 'm-side m-side--left', attrs: { 'aria-hidden': 'true' } }, ...dispNodes(e.left)),
-    h('span', { class: 'm-op m-op--eq', attrs: { 'aria-hidden': 'true' }, text: '=' }),
-    h('span', { class: 'm-side m-side--right', attrs: { 'aria-hidden': 'true' } }, ...dispNodes(e.right)),
-  );
+  return equationEl(texDisp(e.left), texDisp(e.right), `${speakDisp(e.left, t)} ${t('speech.equals')} ${speakDisp(e.right, t)}`);
 }
 
 export function renderInterimNote(note: InterimNote, t: TFunction): HTMLElement {

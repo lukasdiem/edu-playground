@@ -15,9 +15,11 @@ The game applies each move to both sides, writes the line underneath in Austrian
 - **Hints in two steps:** first what is in the way ("Vor x steht noch ein Faktor"), then the move itself.
 - **Stars:** 3 for the shortest way without hints or mistakes, 2 for up to two extra steps or helps,
   1 otherwise. The goal ("Ziel: 2 Schritte") is shown with every task.
-- **Real fractions:** numerator over a fraction bar over denominator, root signs with a bar, raised
-  exponents, italic variables, indices (s₀). The main fraction bar sits at the height of "=". Each
-  line also has a spoken version for screen readers.
+- **Real fractions, typeset by KaTeX:** numerator over a fraction bar over denominator, root signs,
+  raised exponents, italic variables, indices (s₀), Greek letters. `math.ts` builds LaTeX from the
+  term model and KaTeX (self-hosted, woff2 fonts precached) typesets it; each side and "=" are set
+  separately so lines align at "=", and the main fraction bar sits at the height of "=". Each line
+  also has a spoken version for screen readers.
 - **In-between lines (`src/logic/display.ts`):** after "| : 2" the sheet first shows the whole fraction,
   then (for a sum) every term divided ("jedes Glied dividieren"), then the cancelled line. A double
   fraction gets its own line before it is resolved. These lines are written by the game and are no steps.
@@ -61,7 +63,7 @@ the Oberstufe; teachers can adjust content with their own sets.
   (`expr.ts`), the parser, the moves and their rules (`ops.ts`), the solver, task sessions and stars,
   levels, the endless generator, teacher sets, in-between lines (`display.ts`), Fehler-finden levels
   (`mistakes.ts`).
-- `src/ui/` – plain DOM, no framework; `math.ts` typesets equations with HTML and CSS.
+- `src/ui/` – plain DOM, no framework; `math.ts` turns equations into LaTeX and typesets them with KaTeX.
 - `tests/unit/` – Vitest: algebra, rules, numeric equivalence checks, every level solvable in its
   par, generator, sets. `tests/e2e/` – Playwright on phone and desktop: full level, any order,
   refused moves, hints and undo, fractions, keyboard, teacher link, axe, offline, privacy.
