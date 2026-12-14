@@ -243,6 +243,12 @@
     "shared": "Geteilt.",
     "shareCopied": "Text und Link sind kopiert. Füge sie im Chat oder in Moodle ein.",
     "shareFailed": "Teilen ging nicht. Markiere den Link und kopiere ihn selbst.",
+    "qr": "QR-Code",
+    "qrHint": "Mit der Kamera von Tablet oder Handy scannen, dann geht die Formel-Waage mit diesen Aufgaben auf.",
+    "qrLabel": "QR-Code mit dem Link zu „{{title}}“",
+    "qrDense": "Der Code ist sehr fein: Geh näher hin oder teile weniger Aufgaben.",
+    "qrTooLong": "Der Link ist zu lang für einen QR-Code. Teile ihn als Link.",
+    "qrClose": "Schließen",
     "linkHint": "Der Link enthält die Aufgaben selbst (hinter dem #). Er wird an keinen Server geschickt. Speichere ihn, um die Aufgaben später wieder zu öffnen.",
     "syntaxTitle": "So schreibst du Aufgaben",
     "syntax": {

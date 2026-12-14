@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
+import { expectNoA11yViolations } from '@edu/test-utils/e2e';
 import { parseSentence } from '../../src/logic/sentence.ts';
 import { activeCard, solveNext } from './helpers.ts';
 
@@ -130,9 +131,11 @@ test('the share button sends a text that says what is shared, or copies text and
   await page.goto('./');
   await page.getByRole('button', { name: 'Sätze erstellen' }).click();
   await page.getByLabel('Titel').fill('ser oder estar – 3B');
+  // Opening the text mode fills the text area on the `toggle` event; wait for it before typing.
+  const toggled = page.locator('details.textmode').evaluate((d) => new Promise((r) => d.addEventListener('toggle', r, { once: true })));
   await page.getByText('Als Text bearbeiten').click();
+  await toggled;
   const area = page.getByLabel('Sätze als Text');
-  await expect(area).toBeVisible();
   const lines = 'Yo [soy|estoy] cansado.\nEl agua está fría.';
   await area.fill(lines);
   await expect(area).toHaveValue(lines);
@@ -154,4 +157,33 @@ test('the share button sends a text that says what is shared, or copies text and
   await expect(page.getByText('Text und Link sind kopiert.')).toBeVisible();
   const copied = await page.evaluate(() => navigator.clipboard.readText());
   expect(copied).toBe(`${shared?.text}\n${shared?.url}`);
+});
+
+test('the QR code opens big enough to photograph from the projector, and closes again', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Sätze erstellen' }).click();
+  await page.getByLabel('Titel').fill('ser oder estar – 3B');
+  // Opening the text mode fills the text area on the `toggle` event; wait for it before typing.
+  const toggled = page.locator('details.textmode').evaluate((d) => new Promise((r) => d.addEventListener('toggle', r, { once: true })));
+  await page.getByText('Als Text bearbeiten').click();
+  await toggled;
+  const area = page.getByLabel('Sätze als Text');
+  await area.fill('Yo [soy|estoy] cansado.');
+  await expect(area).toHaveValue('Yo [soy|estoy] cansado.');
+  await page.getByRole('button', { name: 'Text übernehmen' }).click();
+  await expect(page.locator('.item')).toHaveCount(1);
+
+  const open = page.getByRole('button', { name: 'QR-Code' });
+  await open.click();
+  const dialog = page.getByRole('dialog', { name: 'ser oder estar – 3B' });
+  await expect(dialog).toBeVisible();
+  const code = dialog.getByRole('img', { name: 'QR-Code mit dem Link zu „ser oder estar – 3B“' });
+  const box = await code.boundingBox();
+  const viewport = page.viewportSize();
+  expect(box && viewport && box.width >= Math.min(viewport.width, viewport.height) / 2).toBe(true);
+  await expectNoA11yViolations(page);
+
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(open).toBeFocused();
 });

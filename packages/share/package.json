@@ -3,11 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Put small JSON documents (teacher sets) into a link fragment: JSON → deflate-raw → base64url. Works offline, never sent to a server. Also: link-preview meta tags and the share button helper.",
+  "description": "Put small JSON documents (teacher sets) into a link fragment: JSON → deflate-raw → base64url. Works offline, never sent to a server. Also: link-preview meta tags and the share button helper, and a QR dialog for projectors.",
   "exports": {
     ".": "./src/index.ts",
     "./meta": "./src/meta.ts",
-    "./vite": "./src/vite.ts"
+    "./vite": "./src/vite.ts",
+    "./qr": "./src/qr-dialog.ts",
+    "./qr-dialog.css": "./src/qr-dialog.css"
   },
   "scripts": {
     "test": "vitest run",
@@ -17,5 +19,8 @@
     "@types/node": "22.20.7",
     "typescript": "5.9.3",
     "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "qrcode-generator": "2.0.4"
   }
 }

@@ -4,6 +4,7 @@
  * teacher keeps and shares it.
  */
 import { shareLink, shareUrl } from '@edu/share';
+import { openQrDialog } from '@edu/share/qr';
 import type { TaskDef } from '../logic/levels.ts';
 import { eq } from '../logic/parse.ts';
 import { startLevel } from '../logic/runs.ts';
@@ -141,6 +142,15 @@ export function renderEditor(ctx: Ctx, screen: Extract<Screen, { name: 'editor' 
     return file;
   }
 
+  const qrTexts = (title: string) => ({
+    title,
+    hint: t('editor.qrHint'),
+    codeLabel: t('editor.qrLabel', { title }),
+    dense: t('editor.qrDense'),
+    tooLong: t('editor.qrTooLong'),
+    close: t('editor.qrClose'),
+  });
+
   async function makeLink(): Promise<void> {
     if (!validDraft()) return;
     const file = save();
@@ -165,6 +175,12 @@ export function renderEditor(ctx: Ctx, screen: Extract<Screen, { name: 'editor' 
               status.textContent = r === 'shared' ? t('editor.shared') : r === 'copied' ? t('editor.shareCopied') : r === 'failed' ? t('editor.shareFailed') : '';
             });
           },
+        }),
+        button({
+          variant: 'tonal',
+          label: t('editor.qr'),
+          icon: 'qr_code',
+          onClick: () => void openQrDialog(url, qrTexts(file.title)),
         }),
         button({
           variant: 'tonal',

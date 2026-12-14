@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { expectNoA11yViolations } from '@edu/test-utils/e2e';
 import { step } from './helpers.ts';
 
 test('a teacher builds a set, shares a link, and a student plays it', async ({ page, context }) => {
@@ -80,4 +81,31 @@ test('the share button sends a text that says what is shared, or copies text and
   await page.getByRole('button', { name: 'Teilen', exact: true }).click();
   await expect(page.getByText('Text und Link sind kopiert.')).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(`${shared?.text}\n${shared?.url}`);
+});
+
+test('the QR code opens big enough to photograph from the projector, and closes again', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Aufgaben erstellen' }).click();
+  await page.getByLabel('Titel').fill('Formeln 4B');
+  await page.getByLabel('Gleichung oder Formel').fill('3x − 4 = 11');
+  await page.getByRole('button', { name: 'Hinzufügen' }).click();
+  await page.getByRole('button', { name: 'Link zum Teilen' }).click();
+
+  const open = page.getByRole('button', { name: 'QR-Code' });
+  await open.click();
+  const dialog = page.getByRole('dialog', { name: 'Formeln 4B' });
+  await expect(dialog).toBeVisible();
+  const code = dialog.getByRole('img', { name: 'QR-Code mit dem Link zu „Formeln 4B“' });
+  const box = await code.boundingBox();
+  const viewport = page.viewportSize();
+  // At least half of the shorter screen side.
+  expect(box && viewport && box.width >= Math.min(viewport.width, viewport.height) / 2).toBe(true);
+  await expectNoA11yViolations(page);
+
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(open).toBeFocused();
+  await open.click();
+  await page.getByRole('button', { name: 'Schließen' }).click();
+  await expect(dialog).toHaveCount(0);
 });
