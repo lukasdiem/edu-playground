@@ -6,7 +6,8 @@ test('start screen shows the levels, endless mode and the teacher entry', async 
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('./');
   await expect(page.getByRole('heading', { level: 1, name: 'Formel-Waage' })).toBeVisible();
-  await expect(page.locator('.level')).toHaveCount(11);
+  await expect(page.locator('[data-level]')).toHaveCount(14);
+  await expect(page.locator('[data-hunt]')).toHaveCount(3);
   await expect(page.getByRole('button', { name: 'Mit Gleichungen starten' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Aufgaben erstellen' })).toBeVisible();
   expect(errors).toEqual([]);
@@ -130,4 +131,27 @@ test('switches to English and back', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'Formula Balance' })).toBeVisible();
   await page.getByRole('button', { name: /DE/ }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Formel-Waage' })).toBeVisible();
+});
+
+test('dividing shows the whole fraction first, then the cancelled line', async ({ page }) => {
+  await page.goto('./');
+  await openLevel(page, 'Mal und durch');
+  await step(page, ':', '3'); // 3x = 21
+  const interim = page.locator('.line--interim');
+  await expect(interim).toHaveCount(1);
+  await expect(interim.locator('.m-frac')).toHaveCount(2);
+  await expect(interim).toContainText('kürzen');
+  await expect(page.locator('.line--current')).toHaveAttribute('class', /line--solved/);
+  await expect(page.getByText('1 Schritt gemacht')).toBeVisible(); // in-between lines are no steps
+});
+
+test('the main fraction bar sits at the height of the equals sign', async ({ page }) => {
+  await page.goto('./');
+  await openLevel(page, 'Brüche');
+  const line = page.locator('.line--current');
+  const bar = await line.locator('.m-frac > .m-den').first().boundingBox();
+  const equals = await line.locator('.m-op--eq').boundingBox();
+  if (!bar || !equals) throw new Error('not rendered');
+  const middle = equals.y + equals.height / 2;
+  expect(Math.abs(bar.y - middle)).toBeLessThan(equals.height / 2);
 });

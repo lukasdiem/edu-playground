@@ -34,22 +34,56 @@
     "customEmpty": "None yet. Open a link from your teacher or create tasks yourself.",
     "create": "Create tasks",
     "teacherHint": "For teachers: enter your own equations or formulas and share them as a link. The link contains the tasks themselves; nothing is uploaded to a server.",
-    "sessionNote": "Progress and tasks are kept only in this browser tab. When you close it, everything is gone. There are no accounts and no names."
+    "sessionNote": "Progress and tasks are kept only in this browser tab. When you close it, everything is gone. There are no accounts and no names.",
+    "huntTitle": "Spot the mistake",
+    "huntText": "Someone solved these and made exactly one typical mistake. Find the first wrong line and set it right.",
+    "huntItems_one": "{{count}} worked solution",
+    "huntItems_other": "{{count}} worked solutions"
   },
   "ops": {
     "divSymbol": "÷",
-    "add": { "label": "Add on both sides (+)", "verb": "add" },
-    "sub": { "label": "Subtract on both sides (−)", "verb": "subtract" },
-    "mul": { "label": "Multiply both sides (·)", "verb": "multiply by" },
-    "div": { "label": "Divide both sides (÷)", "verb": "divide by" }
+    "add": {
+      "label": "Add on both sides (+)",
+      "verb": "add"
+    },
+    "sub": {
+      "label": "Subtract on both sides (−)",
+      "verb": "subtract"
+    },
+    "mul": {
+      "label": "Multiply both sides (·)",
+      "verb": "multiply by"
+    },
+    "div": {
+      "label": "Divide both sides (÷)",
+      "verb": "divide by"
+    }
   },
   "moves": {
-    "combine": { "label": "Collect like terms", "note": "collect" },
-    "expand": { "label": "Expand brackets", "note": "expand" },
-    "factor": { "label": "Factor out", "note": "factor out" },
-    "swap": { "label": "Swap sides", "note": "swap sides" },
-    "sqrt": { "label": "Take the root", "note": "√" },
-    "square": { "label": "Square", "note": "( )²" }
+    "combine": {
+      "label": "Collect like terms",
+      "note": "collect"
+    },
+    "expand": {
+      "label": "Expand brackets",
+      "note": "expand"
+    },
+    "factor": {
+      "label": "Factor out",
+      "note": "factor out"
+    },
+    "swap": {
+      "label": "Swap sides",
+      "note": "swap sides"
+    },
+    "sqrt": {
+      "label": "Take the root",
+      "note": "√"
+    },
+    "square": {
+      "label": "Square",
+      "note": "( )²"
+    }
   },
   "speech": {
     "plus": "plus",
@@ -235,5 +269,46 @@
     "tooMany": "The link contains too many tasks.",
     "noTitle": "The link has no title.",
     "badTask": "Task {{n}} in the link does not fit: {{problem}}"
+  },
+  "interim": {
+    "eachTerm": "divide every term",
+    "doubleFraction": "resolve the double fraction",
+    "simplify": "cancel"
+  },
+  "hunt": {
+    "itemOf": "Solution {{n}} of {{total}}",
+    "lines": "Worked solution with one mistake",
+    "task": "Task",
+    "find": "Exactly one line is wrong. Check line by line whether it follows from the line above, and tap the first wrong one.",
+    "fine": "This line is right: it follows from the line above. The mistake comes further down.",
+    "follows": "This line follows correctly from the line above. The mistake happened further up.",
+    "found": "Found it! Which line should have been here?",
+    "choose": "What should this line have said?",
+    "same": "That is exactly the wrong line from above.",
+    "wrong": "This line does not follow from the line above either. Work the step out yourself.",
+    "fixed": "Set right!",
+    "badgeOk": "correct",
+    "badgeWrong": "mistake",
+    "badgeFixed": "right",
+    "next": "Next solution",
+    "verdict1": "All mistakes found. Next time, check each line carefully before you tap.",
+    "verdict2": "Well done! You found almost every mistake at first try.",
+    "verdict3": "Excellent! You spotted and fixed every mistake straight away.",
+    "review": "The mistakes you found",
+    "badgeFollows": "follows"
+  },
+  "mistakes": {
+    "wrongInverse": "Wrong inverse: what is added is removed by subtracting, on both sides. Here the other side was added to instead of subtracted from.",
+    "oneTermOnly": "When you divide a side, every term is divided, not just one. Tip: first write the whole fraction, for example (6x + 4) ÷ 2, and cancel in the next line.",
+    "mulEveryTerm": "When you multiply a side, every term is multiplied. In x/3 + 2 = 6 times 3, the 2 becomes a 6 as well.",
+    "oneSideOnly": "The balance only stays level if you do the same on both sides. Here 2x was subtracted on one side only.",
+    "signDivide": "Dividing by a negative number changes the sign: 8 ÷ (−2) = −4.",
+    "klapustri": "Brackets, then times, then plus: multiply first. 3 + 2(x − 1) is not 5(x − 1), and 4 + 6x is not 10x, because the 6 belongs to the x.",
+    "minusBracket": "With a minus in front of a bracket, every sign inside changes when you remove it: −(2x − 4) = −2x + 4 and −3(x + 2) = −3x − 6.",
+    "expandAll": "When you expand, every term inside the bracket is multiplied: 2(x + 3) = 2x + 6.",
+    "cancelSum": "You cannot simply cancel out of a sum. In (x + 6)/2 every term is divided by 2: x/2 + 3.",
+    "divideNotMultiply": "Dividing by a means a goes into the denominator. 2A = a·h becomes 2A/a = h, not 2A·a.",
+    "fractionBracket": "The fraction bar covers the whole side: (s − s₀)/v. Without a common fraction bar or brackets only s₀ would be divided.",
+    "rootSum": "The root of a sum is not the sum of the roots: √(a² + b²) is not a + b. Check: √(9 + 16) = 5, but 3 + 4 = 7."
   }
 }

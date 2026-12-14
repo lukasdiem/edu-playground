@@ -20,6 +20,18 @@ test.describe('accessibility (WCAG 2.2 AA)', () => {
     await expectNoA11yViolations(page);
   });
 
+  test('spot-the-mistake screen while choosing and after the fix', async ({ page }) => {
+    await page.goto('./');
+    await page.getByRole('button', { name: 'Fehlersuche: Formeln spielen' }).click();
+    await page.locator('[data-line="1"] button').click();
+    await expect(page.locator('.bubble--warning')).toBeVisible();
+    await page.locator('[data-line="2"] button').click();
+    await expectNoA11yViolations(page);
+    await page.locator('.hunt-option').first().click();
+    await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'));
+    await expectNoA11yViolations(page);
+  });
+
   test('editor', async ({ page }) => {
     await page.goto('./');
     await page.getByRole('button', { name: 'Aufgaben erstellen' }).click();

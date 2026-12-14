@@ -1,5 +1,6 @@
 /** Title screen: Waagi, the levels, endless mode, and teacher sets. */
 import { STARTER_LEVELS, localize, type Level } from '../logic/levels.ts';
+import { HUNT_LEVELS, startHunt, type HuntLevel } from '../logic/mistakes.ts';
 import { eq } from '../logic/parse.ts';
 import { levelFromFile } from '../logic/sets.ts';
 import type { Ctx, Screen, View } from './context.ts';
@@ -40,6 +41,26 @@ export function renderStart(ctx: Ctx, screen: Extract<Screen, { name: 'start' }>
       first ? h('p', { class: 'level__sample' }, renderEquation(eq(first.eq), t)) : null,
       h('p', { class: 'level__meta' }, h('span', { text: t('start.tasks', { count: level.tasks.length }) }), best ? stars(best, t('start.best', { stars: best })) : null),
       actions,
+    );
+  }
+
+  function huntCard(level: HuntLevel): HTMLElement {
+    const title = localize(level.title, ctx.lng);
+    const best = progress.levels[level.id];
+    const first = level.items[0]?.lines[0];
+    return h(
+      'li',
+      { class: 'level heft level--hunt', attrs: { 'data-hunt': level.id } },
+      h('p', { class: 'level__kicker' }, h('span', { class: 'level__grade', text: t(`start.grade${level.grade}`) })),
+      h('h3', { class: 'level__title', text: title }),
+      h('p', { class: 'level__blurb', text: localize(level.blurb, ctx.lng) }),
+      first ? h('p', { class: 'level__sample' }, renderEquation(eq(first.eq), t)) : null,
+      h('p', { class: 'level__meta' }, h('span', { text: t('start.huntItems', { count: level.items.length }) }), best ? stars(best, t('start.best', { stars: best })) : null),
+      h(
+        'div',
+        { class: 'level__actions' },
+        button({ variant: 'tonal', label: t('start.play'), icon: 'play_arrow', onClick: () => ctx.go({ name: 'hunt', run: startHunt(level) }), attrs: { 'aria-label': t('start.playLevel', { title }) } }),
+      ),
     );
   }
 
@@ -92,6 +113,13 @@ export function renderStart(ctx: Ctx, screen: Extract<Screen, { name: 'start' }>
       { class: 'levels', attrs: { 'aria-labelledby': 'levels-title' } },
       h('h2', { text: t('start.levelsTitle'), attrs: { id: 'levels-title' } }),
       h('ol', { class: 'level-grid' }, ...STARTER_LEVELS.map((l, i) => levelCard(l, i + 1))),
+    ),
+    h(
+      'section',
+      { class: 'hunt-levels', attrs: { 'aria-labelledby': 'hunt-title' } },
+      h('h2', { text: t('start.huntTitle'), attrs: { id: 'hunt-title' } }),
+      h('p', { class: 'lead', text: t('start.huntText') }),
+      h('ul', { class: 'level-grid' }, ...HUNT_LEVELS.map(huntCard)),
     ),
     h(
       'section',

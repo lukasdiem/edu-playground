@@ -12,7 +12,7 @@ import { current, levelStars, move, nextMove, steps, taskStars, undo, useHint, t
 import type { Ctx, Screen, View } from './context.ts';
 import { append, button, h, icon, replayClass } from './dom.ts';
 import { createMascot, type Mood } from './mascot.ts';
-import { renderEquation, renderOp, renderTerm, speakEquation, speakOp } from './math.ts';
+import { renderDispEquation, renderEquation, renderInterimNote, renderOp, renderTerm, speakEquation, speakOp } from './math.ts';
 import { stars } from './texts.ts';
 
 const ARITH: ArithKind[] = ['add', 'sub', 'mul', 'div'];
@@ -50,7 +50,8 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
 
   const goal = h('div', { class: 'goal' });
   const lines = h('ol', { class: 'lines', attrs: { 'aria-label': t('play.lines') } });
-  const sheet = h('section', { class: 'sheet', attrs: { 'aria-label': t('play.sheet') } }, lines);
+  // Focusable so long lines can be scrolled with the keyboard on narrow screens.
+  const sheet = h('section', { class: 'sheet', attrs: { 'aria-label': t('play.sheet'), tabindex: 0 } }, lines);
   const bubble = h('div', { class: 'bubble', attrs: { role: 'status', 'aria-live': 'polite' } });
   const coach = h('aside', { class: 'coach', attrs: { 'aria-label': t('play.coach') } }, h('div', { class: 'coach__waagi' }, mascot.el), bubble);
   const controls = h('section', { class: 'controls', attrs: { 'aria-label': t('play.controls') } });
@@ -213,10 +214,12 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
   function renderLines(): void {
     const s = task();
     lines.replaceChildren(
-      ...s.lines.map((line, i) => {
+      ...s.lines.flatMap((line, i) => {
         const last = i === s.lines.length - 1;
         const note = line.op ? renderOp(line.op, t) : last && operator ? pendingNote(operator) : null;
-        return h('li', { class: `line ${last ? 'line--current' : ''} ${last && s.solved ? 'line--solved' : ''}`.trim() }, renderEquation(line.eq, t), note);
+        const main = h('li', { class: `line ${last ? 'line--current' : ''} ${last && s.solved ? 'line--solved' : ''}`.trim() }, renderEquation(line.eq, t), note);
+        const between = (line.interim ?? []).map((x) => h('li', { class: 'line line--interim' }, renderDispEquation(x.eq, t), renderInterimNote(x.note, t)));
+        return [main, ...between];
       }),
     );
     lines.lastElementChild?.scrollIntoView({ block: 'nearest' });
