@@ -2,7 +2,9 @@
   "meta": {
     "title": "Edu Playground – Lernspiele für die Schule",
     "description": "Kleine Lernspiele für Volksschule bis Matura. Ohne Anmeldung, ohne Werbung, offline nutzbar.",
-    "privacyTitle": "Datenschutz – Edu Playground"
+    "privacyTitle": "Datenschutz – Edu Playground",
+    "tagline": "Lernspiele für die Schule",
+    "cardAlt": "Edu Playground – Lernspiele für die Schule"
   },
   "skip": "Zum Inhalt springen",
   "brand": "Edu Playground",

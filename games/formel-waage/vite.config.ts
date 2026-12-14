@@ -1,4 +1,7 @@
 import { eduPwa } from '@edu/pwa/vite';
+import { manifestShareMeta } from '@edu/share/meta';
+import { eduShareMeta } from '@edu/share/vite';
+import manifest from './game.manifest.ts';
 import { defineConfig, type Plugin } from 'vitest/config';
 
 /** KaTeX lists woff2, woff and ttf for every font. Evergreen browsers read woff2, so only those are
@@ -18,6 +21,10 @@ export default defineConfig({
   // Relative base: works under the Pages base path (/edu-playground/games/formel-waage/) and locally.
   base: './',
   build: { target: 'es2022', assetsInlineLimit: 0 },
-  plugins: [katexWoff2Only(), eduPwa({ id: 'formel-waage' })],
+  plugins: [
+    katexWoff2Only(),
+    eduPwa({ id: 'formel-waage' }),
+    eduShareMeta(manifestShareMeta(manifest)),
+  ],
   test: { include: ['tests/unit/**/*.test.ts'] },
 });

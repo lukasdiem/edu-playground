@@ -1,6 +1,7 @@
 import '@edu/design-tokens/fonts.css';
 import '@edu/design-tokens/tokens.css';
 import 'katex/dist/katex.min.css';
+import '@edu/share/qr-dialog.css';
 import './styles.css';
 import favicon from '@edu/design-tokens/brand/favicon.svg?url';
 import { detectLocale } from '@edu/i18n';

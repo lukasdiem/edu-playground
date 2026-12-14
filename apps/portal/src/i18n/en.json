@@ -2,7 +2,9 @@
   "meta": {
     "title": "Edu Playground – learning games for school",
     "description": "Small learning games from primary school to the final exams. No sign-up, no ads, works offline.",
-    "privacyTitle": "Privacy – Edu Playground"
+    "privacyTitle": "Privacy – Edu Playground",
+    "tagline": "Learning games for school",
+    "cardAlt": "Edu Playground – learning games for school"
   },
   "skip": "Skip to content",
   "brand": "Edu Playground",

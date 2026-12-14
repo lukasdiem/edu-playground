@@ -23,3 +23,32 @@ describe('share links', () => {
     expect(shareUrl('https://example.org/g/?lang=de#old', 'abc')).toBe('https://example.org/g/#set=abc');
   });
 });
+
+describe('link previews and the share button', () => {
+  it('meta tags: absolute image URL under the site base, escaped text', async () => {
+    const { shareMetaTags } = await import('../src/meta.ts');
+    const html = shareMetaTags({ title: 'Formel-Waage', description: 'A "quote" & <tag>', path: 'games/formel-waage/', imageAlt: 'Karte' });
+    expect(html).toContain('<meta property="og:image" content="https://lukasdiem.github.io/edu-playground/games/formel-waage/share-card.png" />');
+    expect(html).toContain('<meta property="og:url" content="https://lukasdiem.github.io/edu-playground/games/formel-waage/" />');
+    expect(html).toContain('content="A &quot;quote&quot; &amp; &lt;tag&gt;"');
+    expect(html).toContain('<meta name="twitter:card" content="summary_large_image" />');
+  });
+
+  it('uses the share sheet when there is one, otherwise copies text and link', async () => {
+    const { shareLink } = await import('../src/index.ts');
+    const data = { title: 'T', text: 'Formel-Waage: „4B“', url: 'https://x/#set=abc' };
+    const shared: unknown[] = [];
+    const copied: string[] = [];
+    const clipboard = { writeText: async (s: string) => void copied.push(s) } as unknown as Clipboard;
+    expect(await shareLink(data, { share: async (d) => void shared.push(d), canShare: () => true, clipboard })).toBe('shared');
+    expect(shared).toEqual([data]);
+    // No share sheet (desktop): copy both.
+    expect(await shareLink(data, { clipboard } as unknown as Navigator)).toBe('copied');
+    expect(copied).toEqual(['Formel-Waage: „4B“\nhttps://x/#set=abc']);
+    // Closed the sheet: nothing else happens.
+    const abort = async () => {
+      throw new DOMException('closed', 'AbortError');
+    };
+    expect(await shareLink(data, { share: abort, canShare: () => true, clipboard })).toBe('cancelled');
+  });
+});

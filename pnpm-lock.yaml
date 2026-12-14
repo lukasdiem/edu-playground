@@ -13,6 +13,9 @@ importers:
       '@edu/design-tokens':
         specifier: workspace:*
         version: link:../../packages/design-tokens
+      '@edu/share':
+        specifier: workspace:*
+        version: link:../../packages/share
     devDependencies:
       '@axe-core/playwright':
         specifier: 4.14.1
@@ -41,6 +44,9 @@ importers:
       '@edu/pwa':
         specifier: workspace:*
         version: link:../../packages/pwa
+      '@edu/share':
+        specifier: workspace:*
+        version: link:../../packages/share
       astro:
         specifier: 7.4.14
         version: 7.4.14(@types/node@22.20.7)(esbuild@0.28.2)(yaml@2.9.1)
@@ -208,6 +214,10 @@ importers:
         version: 5.1.2(@types/node@22.20.7)(vite@8.4.2(@types/node@22.20.7)(esbuild@0.28.2)(yaml@2.9.1))
 
   packages/share:
+    dependencies:
+      qrcode-generator:
+        specifier: 2.0.4
+        version: 2.0.4
     devDependencies:
       '@types/node':
         specifier: 22.20.7
@@ -1699,6 +1709,9 @@ packages:
 
   property-information@7.2.0:
     resolution: {integrity: sha512-IAtzIB6sUiWaJYrX9smp3V46pBGbBeLFRGdh25kg1334VcBlD8HzhPeNIWQH9zhGmo2itIe25EHt9dQP7G5hmg==}
+
+  qrcode-generator@2.0.4:
+    resolution: {integrity: sha512-mZSiP6RnbHl4xL2Ap5HfkjLnmxfKcPWpWe/c+5XxCuetEenqmNFf1FH/ftXPCtFG5/TDobjsjz6sSNL0Sr8Z9g==}
 
   radix3@1.1.2:
     resolution: {integrity: sha512-b484I/7b8rDEdSDKckSSBA8knMpcdsXudlE/LNL639wFoHKwLbEkQFZHWEYwDC0wa0FKUcCY+GAF73Z7wxNVFA==}
@@ -3510,6 +3523,8 @@ snapshots:
   process-ancestry@0.1.0: {}
 
   property-information@7.2.0: {}
+
+  qrcode-generator@2.0.4: {}
 
   radix3@1.1.2: {}
 

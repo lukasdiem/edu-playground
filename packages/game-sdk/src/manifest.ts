@@ -21,6 +21,8 @@ export interface GameManifest {
   status: 'experimental' | 'beta' | 'stable';
   title: LocalizedText;
   summary: LocalizedText;
+  /** A few words for the link preview card, e.g. "Formeln umformen mit Waagi" (at most 40 characters). */
+  tagline?: LocalizedText;
   subjects: Subject[];
   purposes: Purpose[];
   age: { min: number; max: number };
@@ -48,6 +50,8 @@ export function schoolLevels(age: { min: number; max: number }): SchoolLevel[] {
   return LEVELS.filter((l) => age.min < l.max && age.max >= l.min).map((l) => l.level);
 }
 
+export const TAGLINE_MAX = 40;
+
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const SEMVER = /^\d+\.\d+\.\d+$/;
 
@@ -64,6 +68,10 @@ export function validateManifest(m: GameManifest): string[] {
   if (!SEMVER.test(m.version)) errors.push('version must be x.y.z');
   checkText(errors, 'title', m.title);
   checkText(errors, 'summary', m.summary);
+  if (m.tagline) {
+    checkText(errors, 'tagline', m.tagline);
+    for (const lng of ['de', 'en'] as const) if ((m.tagline[lng] ?? '').length > TAGLINE_MAX) errors.push(`tagline.${lng} must be at most ${TAGLINE_MAX} characters`);
+  }
   if (m.subjects.length === 0) errors.push('subjects must not be empty');
   for (const s of m.subjects) if (!SUBJECTS.includes(s)) errors.push(`unknown subject: ${s}`);
   if (m.purposes.length === 0) errors.push('purposes must not be empty');
