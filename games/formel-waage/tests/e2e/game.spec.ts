@@ -82,14 +82,15 @@ test('hints first explain, then name the step; undo takes a step back', async ({
 test('fractions are written with a real fraction bar', async ({ page }) => {
   await page.goto('./');
   await openLevel(page, 'Brüche');
-  const frac = page.locator('.line--current .m-frac').first();
-  const num = await frac.locator('.m-num').boundingBox();
-  const den = await frac.locator('.m-den').boundingBox();
-  expect(num && den && num.y + num.height <= den.y + 1).toBe(true);
+  // Typeset by KaTeX: numerator above the fraction line.
+  const frac = page.locator('.line--current .mfrac').first();
+  const num = await frac.getByText('x', { exact: true }).boundingBox();
+  const bar = await frac.locator('.frac-line').boundingBox();
+  expect(num && bar && num.y + num.height <= bar.y + 1).toBe(true);
   await expect(page.locator('.line--current .m-eq')).toHaveAttribute('aria-label', 'Bruch: (x minus 1) durch 4 ist gleich 2');
   // (x − 1)/4 = 2: ·4, then +1.
   await step(page, '·', '4');
-  await expect(page.locator('.line--current .m-frac')).toHaveCount(0);
+  await expect(page.locator('.line--current .mfrac')).toHaveCount(0);
   await step(page, '+', '1');
   await expect(page.locator('.stamp')).toBeVisible();
 });
@@ -99,7 +100,7 @@ test('formulas: special moves such as the square root', async ({ page }) => {
   await openLevel(page, 'Quadrat und Wurzel');
   await expect(page.locator('.goal')).toContainText('Forme um nach');
   await page.getByRole('button', { name: 'Wurzel ziehen' }).click(); // A = a²
-  await expect(page.locator('.line--current .m-root')).toBeVisible();
+  await expect(page.locator('.line--current .sqrt')).toBeVisible();
   await expect(page.locator('.stamp')).toBeVisible();
 });
 
@@ -139,7 +140,7 @@ test('dividing shows the whole fraction first, then the cancelled line', async (
   await step(page, ':', '3'); // 3x = 21
   const interim = page.locator('.line--interim');
   await expect(interim).toHaveCount(1);
-  await expect(interim.locator('.m-frac')).toHaveCount(2);
+  await expect(interim.locator('.mfrac')).toHaveCount(2);
   await expect(interim).toContainText('kürzen');
   await expect(page.locator('.line--current')).toHaveAttribute('class', /line--solved/);
   await expect(page.getByText('1 Schritt gemacht')).toBeVisible(); // in-between lines are no steps
@@ -149,9 +150,41 @@ test('the main fraction bar sits at the height of the equals sign', async ({ pag
   await page.goto('./');
   await openLevel(page, 'Brüche');
   const line = page.locator('.line--current');
-  const bar = await line.locator('.m-frac > .m-den').first().boundingBox();
-  const equals = await line.locator('.m-op--eq').boundingBox();
+  await page.evaluate(() => document.fonts.ready);
+  const bar = await line.locator('.m-side--left .frac-line').first().boundingBox();
+  // The strut of "=" spans exactly its two bars (baseline up to 0.37em).
+  const equals = await line.locator('.m-op--eq .katex-strut').boundingBox();
   if (!bar || !equals) throw new Error('not rendered');
-  const middle = equals.y + equals.height / 2;
-  expect(Math.abs(bar.y - middle)).toBeLessThan(equals.height / 2);
+  const barMiddle = bar.y + bar.height / 2;
+  expect(barMiddle).toBeGreaterThanOrEqual(equals.y);
+  expect(barMiddle).toBeLessThanOrEqual(equals.y + equals.height);
+});
+
+test('simple in-between steps can be switched off', async ({ page }) => {
+  await page.goto('./');
+  await openLevel(page, 'Mal und durch');
+  await step(page, ':', '3'); // 3x = 21
+  await expect(page.locator('.line--interim')).toHaveCount(1);
+  await page.getByRole('switch', { name: 'Einfache Zwischenschritte zeigen' }).uncheck();
+  await expect(page.locator('.line--interim')).toHaveCount(0);
+  await next(page);
+  await expect(page.getByRole('switch', { name: 'Einfache Zwischenschritte zeigen' })).not.toBeChecked();
+});
+
+test('a double fraction at the end is resolved in its own lines, even with simple steps off', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Aufgaben erstellen' }).click();
+  await page.getByLabel('Titel').fill('Zinsen');
+  await page.getByLabel('Gleichung oder Formel').fill('K = K0 + K0*p/100');
+  await page.getByLabel('Gesucht').selectOption('K0');
+  await page.getByRole('button', { name: 'Hinzufügen' }).click();
+  await page.getByRole('button', { name: 'Speichern und spielen' }).click();
+  await page.getByRole('switch', { name: 'Einfache Zwischenschritte zeigen' }).uncheck();
+  await page.getByRole('button', { name: 'Herausheben' }).click();
+  await step(page, ':', '(1 plus Bruch: p durch 100)');
+  await expect(page.locator('.stamp')).toBeVisible();
+  await expect(page.getByText('Doppelbruch auflösen: erweitern mit')).toBeVisible();
+  await expect(page.locator('.line--interim')).toHaveCount(2);
+  await expect(page.locator('.line--current .m-eq')).toHaveAttribute('aria-label', 'Bruch: 100 mal K durch (100 plus p) ist gleich K 0');
+  await expect(page.getByText('2 Schritte gemacht')).toBeVisible();
 });

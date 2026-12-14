@@ -185,7 +185,8 @@
     "good": "Gut gelöst! Der kürzeste Weg hat {{par}} Schritte.",
     "done": "Gelöst! Versuch es beim nächsten Mal mit weniger Schritten oder Tipps.",
     "next": "Nächste Aufgabe",
-    "toResults": "Zum Ergebnis"
+    "toResults": "Zum Ergebnis",
+    "simpleSteps": "Einfache Zwischenschritte zeigen"
   },
   "results": {
     "stamp": "Geschafft!",
@@ -273,7 +274,9 @@
   "interim": {
     "eachTerm": "jedes Glied dividieren",
     "doubleFraction": "Doppelbruch auflösen",
-    "simplify": "kürzen"
+    "simplify": "kürzen",
+    "multiplyOut": "ausmultiplizieren",
+    "resolve": "Doppelbruch auflösen: erweitern mit"
   },
   "hunt": {
     "itemOf": "Rechenweg {{n}} von {{total}}",

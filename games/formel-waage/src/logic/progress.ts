@@ -40,3 +40,15 @@ export function isStoredSets(v: unknown): v is StoredSet[] {
 export function upsertSet(sets: StoredSet[], set: StoredSet, limit = 12): StoredSet[] {
   return [set, ...sets.filter((s) => s.id !== set.id)].slice(0, limit);
 }
+
+/** UI preferences for this tab. */
+export interface Settings {
+  /** Show the simple in-between lines (whole fraction, every term, cancel). Double fractions are always shown. */
+  simpleSteps: boolean;
+}
+
+export const DEFAULT_SETTINGS: Settings = { simpleSteps: true };
+
+export function isSettings(v: unknown): v is Settings {
+  return isRecord(v) && typeof v.simpleSteps === 'boolean';
+}

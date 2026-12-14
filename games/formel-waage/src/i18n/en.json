@@ -185,7 +185,8 @@
     "good": "Well solved! The shortest way has {{par}} steps.",
     "done": "Solved! Next time try fewer steps or hints.",
     "next": "Next task",
-    "toResults": "See results"
+    "toResults": "See results",
+    "simpleSteps": "Show simple in-between steps"
   },
   "results": {
     "stamp": "Done!",
@@ -273,7 +274,9 @@
   "interim": {
     "eachTerm": "divide every term",
     "doubleFraction": "resolve the double fraction",
-    "simplify": "cancel"
+    "simplify": "cancel",
+    "multiplyOut": "multiply out",
+    "resolve": "resolve the double fraction: expand with"
   },
   "hunt": {
     "itemOf": "Solution {{n}} of {{total}}",

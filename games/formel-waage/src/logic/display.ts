@@ -18,11 +18,13 @@ export interface DispEquation {
 }
 
 /** What happens between this in-between line and the next one. */
-export type InterimNote = 'eachTerm' | 'doubleFraction' | 'simplify';
+export type InterimNote = 'eachTerm' | 'doubleFraction' | 'simplify' | 'multiplyOut';
 
 export interface Interim {
   eq: DispEquation;
   note: InterimNote;
+  /** A simple in-between line (whole fraction, every term, cancel) that students may hide. Double fractions are never simple. */
+  simple?: boolean;
 }
 
 const sum = (s: Sum): Disp => ({ k: 'sum', s });
@@ -63,12 +65,12 @@ function divLines(e: Equation, d: Term): Interim[] {
   // 2b: a fraction divided again: resolve the double fraction.
   const double = sides.some((s) => s.length === 1 && hasFraction(s[0] as Term));
   if (multi) {
-    out.push({ eq: { left: whole[0] as Disp, right: whole[1] as Disp }, note: 'eachTerm' });
+    out.push({ eq: { left: whole[0] as Disp, right: whole[1] as Disp }, note: 'eachTerm', simple: true });
     const each = sides.map((s) => (s.length > 1 ? eachTermDiv(s, d) : (whole[sides.indexOf(s)] as Disp)));
-    out.push({ eq: { left: each[0] as Disp, right: each[1] as Disp }, note: 'simplify' });
+    out.push({ eq: { left: each[0] as Disp, right: each[1] as Disp }, note: 'simplify', simple: true });
     return out;
   }
-  out.push({ eq: { left: whole[0] as Disp, right: whole[1] as Disp }, note: double ? 'doubleFraction' : 'simplify' });
+  out.push(double ? { eq: { left: whole[0] as Disp, right: whole[1] as Disp }, note: 'doubleFraction' } : { eq: { left: whole[0] as Disp, right: whole[1] as Disp }, note: 'simplify', simple: true });
   if (double) {
     const resolved = sides.map((s, i) => {
       const t = s[0];
@@ -114,7 +116,7 @@ function mulLines(e: Equation, m: Term): Interim[] {
     }
     return (isNumber(m) ? { k: 'prod', parts: [termDisp(m), sum(s)] } : { k: 'prod', parts: [sum(s), termDisp(m)] }) as Disp;
   });
-  return [{ eq: { left: shown[0] as Disp, right: shown[1] as Disp }, note: 'simplify' }];
+  return [{ eq: { left: shown[0] as Disp, right: shown[1] as Disp }, note: 'simplify', simple: true }];
 }
 
 // ---------- plain-text printing (for comparing lines and for tests) ----------
