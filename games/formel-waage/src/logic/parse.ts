@@ -98,7 +98,9 @@ class Parser {
     }
     for (;;) {
       const t = this.product();
-      terms.push(...t.map((x) => (sign < 0 ? { c: R.neg(x.c), f: x.f } : x)));
+      // A bracket standing alone keeps its bracket: 7 − (x + 2) is not rewritten as 7 − x − 2.
+      const parts: Term[] = t.length > 1 ? [{ c: R.ONE, f: [group(t)] }] : t;
+      terms.push(...parts.map((x) => (sign < 0 ? { c: R.neg(x.c), f: x.f } : x)));
       if (this.isOp('+')) sign = 1;
       else if (this.isOp('-')) sign = -1;
       else break;

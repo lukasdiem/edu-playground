@@ -2,6 +2,7 @@
  * One task being solved: the lines written so far, mistakes, hints, and the feedback for each move.
  * Any order of allowed moves is fine; the task is solved as soon as the variable stands alone.
  */
+import { dedupeInterim, interimLines, type Interim } from './display.ts';
 import { isIsolated, type Equation } from './expr.ts';
 import { applyOp, kindOf, type Op, type OpContext, type Refusal } from './ops.ts';
 import { eq as parse } from './parse.ts';
@@ -12,6 +13,8 @@ export interface Line {
   eq: Equation;
   /** The move that led from this line to the next one. */
   op?: Op;
+  /** Lines the game writes between this line and the next (whole fraction, double fraction). */
+  interim?: Interim[];
 }
 
 export interface TaskState {
@@ -60,7 +63,8 @@ export function move(s: TaskState, op: Op): { state: TaskState; feedback: Feedba
     const counts = r.reason !== 'notApplicable' && r.reason !== 'tooBig';
     return { state: { ...s, mistakes: s.mistakes + (counts ? 1 : 0) }, feedback: { kind: 'refused', op, reason: r.reason } };
   }
-  const lines = [...s.lines.slice(0, -1), { eq: before, op }, { eq: r.value }];
+  const interim = dedupeInterim(before, interimLines(before, op), r.value);
+  const lines = [...s.lines.slice(0, -1), interim.length > 0 ? { eq: before, op, interim } : { eq: before, op }, { eq: r.value }];
   const solved = isIsolated(r.value, s.ctx.target);
   const d0 = distance(before, s.ctx);
   const d1 = solved ? 0 : distance(r.value, s.ctx);

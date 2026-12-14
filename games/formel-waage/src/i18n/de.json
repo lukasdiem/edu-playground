@@ -34,22 +34,56 @@
     "customEmpty": "Noch keine. Öffne einen Link von deiner Lehrkraft oder erstelle selbst Aufgaben.",
     "create": "Aufgaben erstellen",
     "teacherHint": "Für Lehrkräfte: Gib eigene Gleichungen oder Formeln ein und teile sie als Link. Der Link enthält die Aufgaben selbst; nichts wird auf einen Server geladen.",
-    "sessionNote": "Fortschritt und Aufgaben bleiben nur in diesem Browser-Tab gespeichert. Schließt du ihn, ist alles weg. Es gibt keine Konten und keine Namen."
+    "sessionNote": "Fortschritt und Aufgaben bleiben nur in diesem Browser-Tab gespeichert. Schließt du ihn, ist alles weg. Es gibt keine Konten und keine Namen.",
+    "huntTitle": "Fehler finden",
+    "huntText": "Hier hat jemand gerechnet und dabei genau einen typischen Fehler gemacht. Finde die erste falsche Zeile und stelle sie richtig.",
+    "huntItems_one": "{{count}} Rechenweg",
+    "huntItems_other": "{{count}} Rechenwege"
   },
   "ops": {
     "divSymbol": ":",
-    "add": { "label": "Auf beiden Seiten addieren (+)", "verb": "addieren" },
-    "sub": { "label": "Auf beiden Seiten subtrahieren (−)", "verb": "subtrahieren" },
-    "mul": { "label": "Beide Seiten multiplizieren (·)", "verb": "multiplizieren" },
-    "div": { "label": "Beide Seiten dividieren (:)", "verb": "dividieren" }
+    "add": {
+      "label": "Auf beiden Seiten addieren (+)",
+      "verb": "addieren"
+    },
+    "sub": {
+      "label": "Auf beiden Seiten subtrahieren (−)",
+      "verb": "subtrahieren"
+    },
+    "mul": {
+      "label": "Beide Seiten multiplizieren (·)",
+      "verb": "multiplizieren"
+    },
+    "div": {
+      "label": "Beide Seiten dividieren (:)",
+      "verb": "dividieren"
+    }
   },
   "moves": {
-    "combine": { "label": "Zusammenfassen", "note": "zusammenfassen" },
-    "expand": { "label": "Klammer auflösen", "note": "Klammer auflösen" },
-    "factor": { "label": "Herausheben", "note": "herausheben" },
-    "swap": { "label": "Seiten tauschen", "note": "Seiten tauschen" },
-    "sqrt": { "label": "Wurzel ziehen", "note": "√" },
-    "square": { "label": "Quadrieren", "note": "( )²" }
+    "combine": {
+      "label": "Zusammenfassen",
+      "note": "zusammenfassen"
+    },
+    "expand": {
+      "label": "Klammer auflösen",
+      "note": "Klammer auflösen"
+    },
+    "factor": {
+      "label": "Herausheben",
+      "note": "herausheben"
+    },
+    "swap": {
+      "label": "Seiten tauschen",
+      "note": "Seiten tauschen"
+    },
+    "sqrt": {
+      "label": "Wurzel ziehen",
+      "note": "√"
+    },
+    "square": {
+      "label": "Quadrieren",
+      "note": "( )²"
+    }
   },
   "speech": {
     "plus": "plus",
@@ -235,5 +269,46 @@
     "tooMany": "Im Link sind zu viele Aufgaben.",
     "noTitle": "Im Link fehlt der Titel.",
     "badTask": "Aufgabe {{n}} im Link passt nicht: {{problem}}"
+  },
+  "interim": {
+    "eachTerm": "jedes Glied dividieren",
+    "doubleFraction": "Doppelbruch auflösen",
+    "simplify": "kürzen"
+  },
+  "hunt": {
+    "itemOf": "Rechenweg {{n}} von {{total}}",
+    "lines": "Rechenweg mit einem Fehler",
+    "task": "Angabe",
+    "find": "Genau eine Zeile ist falsch. Prüfe Zeile für Zeile, ob sie aus der Zeile darüber folgt, und tippe auf die erste falsche.",
+    "fine": "Diese Zeile stimmt: Sie folgt richtig aus der Zeile darüber. Der Fehler kommt weiter unten.",
+    "follows": "Diese Zeile folgt richtig aus der Zeile darüber. Der Fehler passiert aber schon weiter oben.",
+    "found": "Gefunden! Welche Zeile hätte hier stehen müssen?",
+    "choose": "Was hätte in dieser Zeile stehen müssen?",
+    "same": "Das ist genau die falsche Zeile von oben.",
+    "wrong": "Auch diese Zeile folgt nicht aus der Zeile darüber. Rechne den Schritt selbst nach.",
+    "fixed": "Richtiggestellt!",
+    "badgeOk": "stimmt",
+    "badgeWrong": "Fehler",
+    "badgeFixed": "richtig",
+    "next": "Nächster Rechenweg",
+    "verdict1": "Alle Fehler gefunden. Prüfe beim nächsten Mal jede Zeile genau, bevor du tippst.",
+    "verdict2": "Gut gemacht! Fast alle Fehler auf Anhieb gefunden.",
+    "verdict3": "Ausgezeichnet! Du hast jeden Fehler sofort entdeckt und richtiggestellt.",
+    "review": "Diese Fehler hast du gefunden",
+    "badgeFollows": "folgt richtig"
+  },
+  "mistakes": {
+    "wrongInverse": "Falsche Gegenrechnung: Was mit + dasteht, wird mit − weggerechnet, und zwar auf beiden Seiten. Hier wurde auf der anderen Seite addiert statt subtrahiert.",
+    "oneTermOnly": "Dividierst du eine Seite, wird jedes Glied dividiert, nicht nur eines. Tipp: Schreib zuerst den ganzen Bruch an, zum Beispiel (6x + 4) : 2, und kürze erst in der nächsten Zeile.",
+    "mulEveryTerm": "Multiplizierst du eine Seite, wird jedes Glied multipliziert. Bei x/3 + 2 = 6 mal 3 wird auch aus der 2 eine 6.",
+    "oneSideOnly": "Die Waage bleibt nur im Gleichgewicht, wenn du auf beiden Seiten dasselbe machst. Hier wurde 2x nur auf einer Seite abgezogen.",
+    "signDivide": "Beim Dividieren durch eine negative Zahl ändert sich das Vorzeichen: 8 : (−2) = −4.",
+    "klapustri": "Klammer vor Punkt vor Strich: Zuerst wird multipliziert. 3 + 2(x − 1) ist nicht 5(x − 1), und 4 + 6x ist nicht 10x, denn die 6 gehört zum x.",
+    "minusBracket": "Steht ein Minus vor der Klammer, ändern sich beim Auflösen alle Vorzeichen in der Klammer: −(2x − 4) = −2x + 4 und −3(x + 2) = −3x − 6.",
+    "expandAll": "Beim Ausmultiplizieren wird jedes Glied in der Klammer multipliziert: 2(x + 3) = 2x + 6.",
+    "cancelSum": "Aus einer Summe darf man nicht einfach kürzen. Bei (x + 6)/2 wird jedes Glied durch 2 dividiert: x/2 + 3.",
+    "divideNotMultiply": "Durch a dividieren heißt: a kommt in den Nenner. Aus 2A = a·h wird 2A/a = h, nicht 2A·a.",
+    "fractionBracket": "Der Bruchstrich gilt für die ganze Seite: (s − s₀)/v. Ohne gemeinsamen Bruchstrich oder Klammer würde nur s₀ dividiert.",
+    "rootSum": "Die Wurzel aus einer Summe ist nicht die Summe der Wurzeln: √(a² + b²) ist nicht a + b. Probe: √(9 + 16) = 5, aber 3 + 4 = 7."
   }
 }

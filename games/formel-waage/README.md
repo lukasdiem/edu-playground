@@ -16,16 +16,31 @@ The game applies each move to both sides, writes the line underneath in Austrian
 - **Stars:** 3 for the shortest way without hints or mistakes, 2 for up to two extra steps or helps,
   1 otherwise. The goal ("Ziel: 2 Schritte") is shown with every task.
 - **Real fractions:** numerator over a fraction bar over denominator, root signs with a bar, raised
-  exponents, italic variables, indices (s₀). Each line also has a spoken version for screen readers.
+  exponents, italic variables, indices (s₀). The main fraction bar sits at the height of "=". Each
+  line also has a spoken version for screen readers.
+- **In-between lines (`src/logic/display.ts`):** after "| : 2" the sheet first shows the whole fraction,
+  then (for a sum) every term divided ("jedes Glied dividieren"), then the cancelled line. A double
+  fraction gets its own line before it is resolved. These lines are written by the game and are no steps.
 
 ## Levels and the AHS curriculum
 
 | Level | Content | AHS |
 |---|---|---|
 | 1–2 | x + a = b, a·x = b, x/a = b | Wiederholung 3. Klasse |
-| 3–6 | two steps, x on both sides, brackets, fractions (no x in the denominator) | 4. Klasse: lineare Gleichungen, Äquivalenzumformungen |
-| 7–8 | formulas from geometry and physics, one to three steps | 4. Klasse: Formeln umformen |
-| 9–11 | several steps, squares and roots, herausheben | 5. Klasse: Formeln und Gleichungen umformen, Potenzen und Wurzeln |
+| 3–4 | two steps; Klammer vor Punkt vor Strich (3 + 2(x − 1) = 15, 7 − (x + 2) = 1) | 4. Klasse: lineare Gleichungen |
+| 5–8 | x on both sides, brackets, Klammerausdrücke (minus before a bracket, products of brackets), fractions | 4. Klasse: Äquivalenzumformungen, Terme mit Klammern |
+| 9–11 | formulas from geometry and physics, also with brackets (U = 2(a + b), °C/°F) | 4. Klasse: Formeln umformen |
+| 12–14 | several steps, squares and roots, herausheben | 5. Klasse: Formeln und Gleichungen umformen, Potenzen und Wurzeln |
+
+## Fehler finden (spot the mistake)
+
+Three extra levels (`src/logic/mistakes.ts`) show a finished worked solution with exactly one typical
+mistake: wrong inverse, dividing only one term, forgetting a side, sign when dividing by a negative
+number, Klammer vor Punkt vor Strich, minus before a bracket, expanding only one term, cancelling out
+of a sum, multiplying instead of dividing, the missing fraction bracket, √(a² + b²) = a + b. Students
+tap the first wrong line (tapping a correct line says whether the mistake is above or below), then pick
+the correct line out of three. Waagi explains the mistake. Misses cost stars. Unit tests check every
+worked line numerically: lines before the mistake hold, the mistake and the distractor do not, the fix does.
 
 The mapping follows the Lehrplan for AHS Unterstufe (Mathematik, 3./4. Klasse) and the first year of
 the Oberstufe; teachers can adjust content with their own sets.
@@ -44,7 +59,8 @@ the Oberstufe; teachers can adjust content with their own sets.
 
 - `src/logic/` – pure TypeScript: fractions (`rational.ts`), the term model and simplification
   (`expr.ts`), the parser, the moves and their rules (`ops.ts`), the solver, task sessions and stars,
-  levels, the endless generator, teacher sets.
+  levels, the endless generator, teacher sets, in-between lines (`display.ts`), Fehler-finden levels
+  (`mistakes.ts`).
 - `src/ui/` – plain DOM, no framework; `math.ts` typesets equations with HTML and CSS.
 - `tests/unit/` – Vitest: algebra, rules, numeric equivalence checks, every level solvable in its
   par, generator, sets. `tests/e2e/` – Playwright on phone and desktop: full level, any order,

@@ -6,6 +6,7 @@
 import type { TFunction } from 'i18next';
 import type { Equation, Factor, Sum, Term } from '../logic/expr.ts';
 import type { Op } from '../logic/ops.ts';
+import type { Disp, DispEquation, InterimNote } from '../logic/display.ts';
 import * as R from '../logic/rational.ts';
 import { h } from './dom.ts';
 
@@ -176,4 +177,59 @@ export function speakEquation(e: Equation, t: TFunction): string {
 export function speakOp(op: Op, t: TFunction): string {
   if ('operand' in op) return t(`speech.op.${op.kind}`, { x: speakTerm(op.operand, t) });
   return t(`moves.${op.kind}.label`);
+}
+
+// ---------- in-between lines (not simplified) ----------
+
+function dispNodes(d: Disp): Node[] {
+  switch (d.k) {
+    case 'sum':
+      return sumNodes(d.s);
+    case 'frac':
+      return [frac(dispNodes(d.num), dispNodes(d.den))];
+    case 'prod':
+      return d.parts.flatMap((p, i) => {
+        const inner = dispNodes(p);
+        const body = p.k === 'sum' && p.s.length > 1 ? parens(inner) : p.k === 'add' ? parens(inner) : inner;
+        // 2a and 2(x + 1) without a dot, as in school; otherwise a multiplication dot.
+        const prev = d.parts[i - 1];
+        const prevIsNumber = prev?.k === 'sum' && prev.s.length === 1 && prev.s[0]?.f.length === 0 && R.sign(prev.s[0].c) > 0 && R.isInt(prev.s[0].c);
+        const startsWithLetterOrBracket = (p.k === 'sum' && (p.s.length > 1 || (p.s.length === 1 && R.isOne(p.s[0]?.c ?? R.ZERO) && (p.s[0]?.f.length ?? 0) > 0))) || p.k === 'add';
+        if (i === 0 || (prevIsNumber && startsWithLetterOrBracket)) return body;
+        return [h('span', { class: 'm-op m-op--dot', text: '·' }), ...body];
+      });
+    case 'add':
+      return d.parts.flatMap((p, i) => {
+        const sign = d.signs[i] ?? 1;
+        const op = i === 0 ? (sign < 0 ? [h('span', { class: 'm-sign', text: '−' })] : []) : [h('span', { class: 'm-op', text: sign < 0 ? '−' : '+' })];
+        return [...op, ...dispNodes(p)];
+      });
+  }
+}
+
+function speakDisp(d: Disp, t: TFunction): string {
+  switch (d.k) {
+    case 'sum':
+      return speakSum(d.s, t);
+    case 'frac':
+      return t('speech.fraction', { num: speakDisp(d.num, t), den: speakDisp(d.den, t) });
+    case 'prod':
+      return d.parts.map((p) => (p.k === 'sum' && p.s.length > 1 ? `(${speakDisp(p, t)})` : speakDisp(p, t))).join(` ${t('speech.times')} `);
+    case 'add':
+      return d.parts.map((p, i) => `${(d.signs[i] ?? 1) < 0 ? `${t('speech.minus')} ` : i > 0 ? `${t('speech.plus')} ` : ''}${speakDisp(p, t)}`).join(' ');
+  }
+}
+
+export function renderDispEquation(e: DispEquation, t: TFunction): HTMLElement {
+  return h(
+    'span',
+    { class: 'm-eq', attrs: { role: 'img', 'aria-label': `${speakDisp(e.left, t)} ${t('speech.equals')} ${speakDisp(e.right, t)}` } },
+    h('span', { class: 'm-side m-side--left', attrs: { 'aria-hidden': 'true' } }, ...dispNodes(e.left)),
+    h('span', { class: 'm-op m-op--eq', attrs: { 'aria-hidden': 'true' }, text: '=' }),
+    h('span', { class: 'm-side m-side--right', attrs: { 'aria-hidden': 'true' } }, ...dispNodes(e.right)),
+  );
+}
+
+export function renderInterimNote(note: InterimNote, t: TFunction): HTMLElement {
+  return h('span', { class: 'm-opnote m-opnote--text' }, h('span', { class: 'm-bar', attrs: { 'aria-hidden': 'true' }, text: '|' }), h('span', { text: t(`interim.${note}`) }));
 }

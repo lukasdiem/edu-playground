@@ -9,8 +9,9 @@ import { renderChrome } from './chrome.ts';
 import type { Ctx, Notice, Screen, View } from './context.ts';
 import { h } from './dom.ts';
 import { renderEditor } from './editor-screen.ts';
+import { renderHunt } from './hunt-screen.ts';
 import { renderPlay } from './play-screen.ts';
-import { renderEndlessResults, renderResults } from './results-screen.ts';
+import { renderEndlessResults, renderHuntResults, renderResults } from './results-screen.ts';
 import { renderStart } from './start-screen.ts';
 
 export interface AppOptions {
@@ -78,6 +79,10 @@ export async function startApp(o: AppOptions): Promise<{ ctx: Ctx; i18n: I18n }>
         return renderEndlessResults(ctx, screen);
       case 'editor':
         return renderEditor(ctx, screen);
+      case 'hunt':
+        return renderHunt(ctx, screen);
+      case 'hunt-results':
+        return renderHuntResults(ctx, screen);
     }
   }
 

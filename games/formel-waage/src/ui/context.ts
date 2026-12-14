@@ -1,6 +1,7 @@
 import type { Locale } from '@edu/i18n';
 import type { TFunction } from 'i18next';
 import type { Level, TaskDef } from '../logic/levels.ts';
+import type { HuntLevel, HuntRun } from '../logic/mistakes.ts';
 import type { Progress, StoredSet } from '../logic/progress.ts';
 import type { Run } from '../logic/runs.ts';
 import type { Stars, TaskState } from '../logic/session.ts';
@@ -15,6 +16,8 @@ export type Screen =
   | { name: 'play'; run: Run }
   | { name: 'results'; level: Level; stars: Stars[]; tasks: TaskState[] }
   | { name: 'endless-results'; solved: number; tier: number }
+  | { name: 'hunt'; run: HuntRun }
+  | { name: 'hunt-results'; level: HuntLevel; stars: Stars[] }
   | { name: 'editor'; setId: string | null; draft?: EditorDraft };
 
 export interface EditorDraft {
