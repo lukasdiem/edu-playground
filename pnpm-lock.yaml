@@ -81,6 +81,55 @@ importers:
       '@edu/pwa':
         specifier: workspace:*
         version: link:../../packages/pwa
+      '@edu/share':
+        specifier: workspace:*
+        version: link:../../packages/share
+      '@edu/storage':
+        specifier: workspace:*
+        version: link:../../packages/storage
+      i18next:
+        specifier: 27.2.11
+        version: 27.2.11(typescript@5.9.3)
+    devDependencies:
+      '@axe-core/playwright':
+        specifier: 4.14.1
+        version: 4.14.1(playwright-core@1.63.0)
+      '@edu/test-utils':
+        specifier: workspace:*
+        version: link:../../packages/test-utils
+      '@playwright/test':
+        specifier: 1.63.0
+        version: 1.63.0
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+      vite:
+        specifier: 8.4.2
+        version: 8.4.2(@types/node@22.20.7)(esbuild@0.28.2)(yaml@2.9.1)
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@22.20.7)(vite@8.4.2(@types/node@22.20.7)(esbuild@0.28.2)(yaml@2.9.1))
+
+  games/formel-waage:
+    dependencies:
+      '@edu/design-tokens':
+        specifier: workspace:*
+        version: link:../../packages/design-tokens
+      '@edu/game-sdk':
+        specifier: workspace:*
+        version: link:../../packages/game-sdk
+      '@edu/i18n':
+        specifier: workspace:*
+        version: link:../../packages/i18n
+      '@edu/pwa':
+        specifier: workspace:*
+        version: link:../../packages/pwa
+      '@edu/share':
+        specifier: workspace:*
+        version: link:../../packages/share
       '@edu/storage':
         specifier: workspace:*
         version: link:../../packages/storage
@@ -151,6 +200,18 @@ importers:
       vite:
         specifier: 8.4.2
         version: 8.4.2(@types/node@22.20.7)(esbuild@0.28.2)(yaml@2.9.1)
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@22.20.7)(vite@8.4.2(@types/node@22.20.7)(esbuild@0.28.2)(yaml@2.9.1))
+
+  packages/share:
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
       vitest:
         specifier: 5.1.2
         version: 5.1.2(@types/node@22.20.7)(vite@8.4.2(@types/node@22.20.7)(esbuild@0.28.2)(yaml@2.9.1))

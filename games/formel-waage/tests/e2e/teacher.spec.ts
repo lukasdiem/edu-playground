@@ -1,0 +1,49 @@
+import { expect, test } from '@playwright/test';
+import { step } from './helpers.ts';
+
+test('a teacher builds a set, shares a link, and a student plays it', async ({ page, context }) => {
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Aufgaben erstellen' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Aufgaben erstellen' })).toBeVisible();
+
+  await page.getByLabel('Titel').fill('Formeln 4B');
+  await page.getByLabel('Gleichung oder Formel').fill('3x − 4 = 11');
+  await expect(page.getByLabel('Gesucht')).toHaveValue('x');
+  await expect(page.locator('.preview')).toContainText('kürzester Weg 2 Schritte');
+  await page.getByRole('button', { name: 'Hinzufügen' }).click();
+  await expect(page.locator('.item')).toHaveCount(1);
+
+  // A formula: the target defaults to the last variable on the right, and can be changed.
+  await page.getByLabel('Gleichung oder Formel').fill('A = a*b');
+  await expect(page.getByLabel('Gesucht')).toHaveValue('b');
+  await page.getByLabel('Gesucht').selectOption('a');
+  await page.getByRole('button', { name: 'Hinzufügen' }).click();
+  await expect(page.locator('.item')).toHaveCount(2);
+
+  // A typo is explained and not added.
+  await page.getByLabel('Gleichung oder Formel').fill('2x + = 5');
+  await expect(page.locator('#task-problem')).toContainText('Das kann ich nicht lesen');
+  await page.getByRole('button', { name: 'Hinzufügen' }).click();
+  await expect(page.locator('.item')).toHaveCount(2);
+
+  await page.getByRole('button', { name: 'Link zum Teilen' }).click();
+  const link = await page.getByLabel('Link für die Klasse').inputValue();
+  expect(link).toMatch(/#set=[A-Za-z0-9_-]+$/);
+
+  // A student opens the link in a fresh tab (new session storage).
+  const student = await context.newPage();
+  await student.goto(link);
+  await expect(student.getByRole('heading', { name: 'Aufgaben von deiner Lehrkraft' })).toBeVisible();
+  await student.locator('.shared').getByRole('button', { name: 'Formeln 4B spielen' }).click();
+  await step(student, '+', '4');
+  await step(student, ':', '3');
+  await expect(student.locator('.stamp')).toBeVisible();
+  await student.getByRole('button', { name: 'Nächste Aufgabe' }).click();
+  await step(student, ':', 'b');
+  await expect(student.locator('.stamp')).toBeVisible();
+});
+
+test('a broken link shows a kind error', async ({ page }) => {
+  await page.goto('./#set=broken');
+  await expect(page.getByRole('alert')).toContainText('Der Link ist beschädigt');
+});
