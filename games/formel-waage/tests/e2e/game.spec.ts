@@ -159,3 +159,32 @@ test('the main fraction bar sits at the height of the equals sign', async ({ pag
   expect(barMiddle).toBeGreaterThanOrEqual(equals.y);
   expect(barMiddle).toBeLessThanOrEqual(equals.y + equals.height);
 });
+
+test('simple in-between steps can be switched off', async ({ page }) => {
+  await page.goto('./');
+  await openLevel(page, 'Mal und durch');
+  await step(page, ':', '3'); // 3x = 21
+  await expect(page.locator('.line--interim')).toHaveCount(1);
+  await page.getByRole('switch', { name: 'Einfache Zwischenschritte zeigen' }).uncheck();
+  await expect(page.locator('.line--interim')).toHaveCount(0);
+  await next(page);
+  await expect(page.getByRole('switch', { name: 'Einfache Zwischenschritte zeigen' })).not.toBeChecked();
+});
+
+test('a double fraction at the end is resolved in its own lines, even with simple steps off', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Aufgaben erstellen' }).click();
+  await page.getByLabel('Titel').fill('Zinsen');
+  await page.getByLabel('Gleichung oder Formel').fill('K = K0 + K0*p/100');
+  await page.getByLabel('Gesucht').selectOption('K0');
+  await page.getByRole('button', { name: 'Hinzufügen' }).click();
+  await page.getByRole('button', { name: 'Speichern und spielen' }).click();
+  await page.getByRole('switch', { name: 'Einfache Zwischenschritte zeigen' }).uncheck();
+  await page.getByRole('button', { name: 'Herausheben' }).click();
+  await step(page, ':', '(1 plus Bruch: p durch 100)');
+  await expect(page.locator('.stamp')).toBeVisible();
+  await expect(page.getByText('Doppelbruch auflösen: erweitern mit')).toBeVisible();
+  await expect(page.locator('.line--interim')).toHaveCount(2);
+  await expect(page.locator('.line--current .m-eq')).toHaveAttribute('aria-label', 'Bruch: 100 mal K durch (100 plus p) ist gleich K 0');
+  await expect(page.getByText('2 Schritte gemacht')).toBeVisible();
+});

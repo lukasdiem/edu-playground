@@ -23,6 +23,11 @@ The game applies each move to both sides, writes the line underneath in Austrian
 - **In-between lines (`src/logic/display.ts`):** after "| : 2" the sheet first shows the whole fraction,
   then (for a sum) every term divided ("jedes Glied dividieren"), then the cancelled line. A double
   fraction gets its own line before it is resolved. These lines are written by the game and are no steps.
+  The switch "Einfache Zwischenschritte zeigen" hides the simple ones (whole fraction, every term,
+  cancel); double-fraction lines always stay. The choice is kept in `sessionStorage` (`settings`).
+- **No double fraction at the end (`src/logic/finish.ts`):** if a solved line still has a fraction in a
+  fraction, such as K/(1 + p/100) = K0, the game expands it with the common denominator, multiplies
+  out, cancels and writes the clean result 100K/(100 + p) = K0 as the last line (no step).
 
 ## Levels and the AHS curriculum
 

@@ -12,7 +12,7 @@ import { current, levelStars, move, nextMove, steps, taskStars, undo, useHint, t
 import type { Ctx, Screen, View } from './context.ts';
 import { append, button, h, icon, replayClass } from './dom.ts';
 import { createMascot, type Mood } from './mascot.ts';
-import { renderDispEquation, renderEquation, renderInterimNote, renderOp, renderTerm, speakEquation, speakOp } from './math.ts';
+import { renderDispEquation, renderEquation, renderInterimNote, renderOp, renderResolveNote, renderTerm, speakEquation, speakOp } from './math.ts';
 import { stars } from './texts.ts';
 
 const ARITH: ArithKind[] = ['add', 'sub', 'mul', 'div'];
@@ -51,7 +51,18 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
   const goal = h('div', { class: 'goal' });
   const lines = h('ol', { class: 'lines', attrs: { 'aria-label': t('play.lines') } });
   // Focusable so long lines can be scrolled with the keyboard on narrow screens.
-  const sheet = h('section', { class: 'sheet', attrs: { 'aria-label': t('play.sheet'), tabindex: 0 } }, lines);
+  const simpleSteps = h('input', {
+    class: 'switch__input',
+    attrs: { type: 'checkbox', role: 'switch', checked: ctx.settings().simpleSteps },
+    on: {
+      change: () => {
+        ctx.saveSettings({ ...ctx.settings(), simpleSteps: simpleSteps.checked });
+        renderLines();
+      },
+    },
+  });
+  const stepsToggle = h('label', { class: 'switch' }, simpleSteps, h('span', { text: t('play.simpleSteps') }));
+  const sheet = h('section', { class: 'sheet', attrs: { 'aria-label': t('play.sheet'), tabindex: 0 } }, stepsToggle, lines);
   const bubble = h('div', { class: 'bubble', attrs: { role: 'status', 'aria-live': 'polite' } });
   const coach = h('aside', { class: 'coach', attrs: { 'aria-label': t('play.coach') } }, h('div', { class: 'coach__waagi' }, mascot.el), bubble);
   const controls = h('section', { class: 'controls', attrs: { 'aria-label': t('play.controls') } });
@@ -216,9 +227,10 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
     lines.replaceChildren(
       ...s.lines.flatMap((line, i) => {
         const last = i === s.lines.length - 1;
-        const note = line.op ? renderOp(line.op, t) : last && operator ? pendingNote(operator) : null;
+        const note = line.op ? renderOp(line.op, t) : line.resolve ? renderResolveNote(line.resolve, t) : last && operator ? pendingNote(operator) : null;
         const main = h('li', { class: `line ${last ? 'line--current' : ''} ${last && s.solved ? 'line--solved' : ''}`.trim() }, renderEquation(line.eq, t), note);
-        const between = (line.interim ?? []).map((x) => h('li', { class: 'line line--interim' }, renderDispEquation(x.eq, t), renderInterimNote(x.note, t)));
+        const showSimple = ctx.settings().simpleSteps;
+        const between = (line.interim ?? []).filter((x) => showSimple || !x.simple).map((x) => h('li', { class: 'line line--interim' }, renderDispEquation(x.eq, t), renderInterimNote(x.note, t)));
         return [main, ...between];
       }),
     );

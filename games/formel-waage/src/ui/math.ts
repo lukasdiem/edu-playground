@@ -255,3 +255,14 @@ export function renderDispEquation(e: DispEquation, t: TFunction): HTMLElement {
 export function renderInterimNote(note: InterimNote, t: TFunction): HTMLElement {
   return h('span', { class: 'm-opnote m-opnote--text' }, h('span', { class: 'm-bar', attrs: { 'aria-hidden': 'true' }, text: '|' }), h('span', { text: t(`interim.${note}`) }));
 }
+
+/** "| Doppelbruch auflösen: erweitern mit 100" behind a solved line that still has a double fraction. */
+export function renderResolveNote(by: Term, t: TFunction): HTMLElement {
+  return h(
+    'span',
+    { class: 'm-opnote m-opnote--text' },
+    h('span', { class: 'm-bar', attrs: { 'aria-hidden': 'true' }, text: '|' }),
+    h('span', { text: `${t('interim.resolve')} ` }),
+    renderTerm(by, t),
+  );
+}

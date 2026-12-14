@@ -3,7 +3,8 @@
  * Any order of allowed moves is fine; the task is solved as soon as the variable stands alone.
  */
 import { dedupeInterim, interimLines, type Interim } from './display.ts';
-import { isIsolated, type Equation } from './expr.ts';
+import { isIsolated, type Equation, type Term } from './expr.ts';
+import { resolveDoubleFractions } from './finish.ts';
 import { applyOp, kindOf, type Op, type OpContext, type Refusal } from './ops.ts';
 import { eq as parse } from './parse.ts';
 import type { TaskDef } from './levels.ts';
@@ -15,6 +16,8 @@ export interface Line {
   op?: Op;
   /** Lines the game writes between this line and the next (whole fraction, double fraction). */
   interim?: Interim[];
+  /** The solved line had a double fraction: the game expands it with this and writes the clean result below. */
+  resolve?: Term;
 }
 
 export interface TaskState {
@@ -64,8 +67,11 @@ export function move(s: TaskState, op: Op): { state: TaskState; feedback: Feedba
     return { state: { ...s, mistakes: s.mistakes + (counts ? 1 : 0) }, feedback: { kind: 'refused', op, reason: r.reason } };
   }
   const interim = dedupeInterim(before, interimLines(before, op), r.value);
-  const lines = [...s.lines.slice(0, -1), interim.length > 0 ? { eq: before, op, interim } : { eq: before, op }, { eq: r.value }];
+  const lines: Line[] = [...s.lines.slice(0, -1), interim.length > 0 ? { eq: before, op, interim } : { eq: before, op }, { eq: r.value }];
   const solved = isIsolated(r.value, s.ctx.target);
+  // A solution never ends with a double fraction: resolve it in its own lines (no step).
+  const res = solved ? resolveDoubleFractions(r.value) : null;
+  if (res) lines.splice(-1, 1, { eq: r.value, resolve: res.by, interim: dedupeInterim(r.value, res.lines, res.result) }, { eq: res.result });
   const d0 = distance(before, s.ctx);
   const d1 = solved ? 0 : distance(r.value, s.ctx);
   const progress: Progress = op.kind === 'swap' ? 'same' : d1 < d0 ? 'closer' : d1 === d0 ? 'same' : 'detour';

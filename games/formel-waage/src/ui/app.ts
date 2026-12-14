@@ -4,7 +4,7 @@ import { createStore, type Store } from '@edu/storage';
 import manifest from '../../game.manifest.ts';
 import de from '../i18n/de.json';
 import en from '../i18n/en.json';
-import { EMPTY_PROGRESS, isProgress, isStoredSets, upsertSet } from '../logic/progress.ts';
+import { DEFAULT_SETTINGS, EMPTY_PROGRESS, isProgress, isSettings, isStoredSets, upsertSet } from '../logic/progress.ts';
 import { renderChrome } from './chrome.ts';
 import type { Ctx, Notice, Screen, View } from './context.ts';
 import { h } from './dom.ts';
@@ -40,6 +40,8 @@ export async function startApp(o: AppOptions): Promise<{ ctx: Ctx; i18n: I18n }>
     lng: o.lng,
     progress: () => store.get('progress', isProgress) ?? EMPTY_PROGRESS,
     saveProgress: (p) => store.set('progress', p),
+    settings: () => store.get('settings', isSettings) ?? DEFAULT_SETTINGS,
+    saveSettings: (v) => store.set('settings', v),
     customSets: () => store.get('teacher-sets', isStoredSets) ?? [],
     saveCustomSet(set) {
       store.set('teacher-sets', upsertSet(ctx.customSets(), set));

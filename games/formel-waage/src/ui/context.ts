@@ -2,7 +2,7 @@ import type { Locale } from '@edu/i18n';
 import type { TFunction } from 'i18next';
 import type { Level, TaskDef } from '../logic/levels.ts';
 import type { HuntLevel, HuntRun } from '../logic/mistakes.ts';
-import type { Progress, StoredSet } from '../logic/progress.ts';
+import type { Progress, Settings, StoredSet } from '../logic/progress.ts';
 import type { Run } from '../logic/runs.ts';
 import type { Stars, TaskState } from '../logic/session.ts';
 
@@ -31,6 +31,8 @@ export interface Ctx {
   lng: Locale;
   progress(): Progress;
   saveProgress(p: Progress): void;
+  settings(): Settings;
+  saveSettings(s: Settings): void;
   customSets(): StoredSet[];
   saveCustomSet(set: StoredSet): void;
   removeCustomSet(id: string): void;
