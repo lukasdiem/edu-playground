@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { expectNoA11yViolations, expectOnlyDeclaredStorage, trackForeignRequests, waitForServiceWorker } from '@edu/test-utils/e2e';
+import { expectLinkPreview, expectNoA11yViolations, expectOnlyDeclaredStorage, trackForeignRequests, waitForServiceWorker } from '@edu/test-utils/e2e';
 import { STORAGE_PREFIX, openLevel, step } from './helpers.ts';
 
 test.describe('accessibility (WCAG 2.2 AA)', () => {
@@ -92,4 +92,9 @@ test('fullscreen toggle has a name and the layout fits the screen width', async 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(0);
   }
+});
+
+test('link preview: title, text and a 1200×630 card for chats and Moodle', async ({ page }) => {
+  await page.goto('./');
+  await expectLinkPreview(page, 'Formel-Waage');
 });

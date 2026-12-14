@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { expectNoA11yViolations, expectOnlyDeclaredStorage, trackForeignRequests, waitForServiceWorker } from '@edu/test-utils/e2e';
+import { expectLinkPreview, expectNoA11yViolations, expectOnlyDeclaredStorage, trackForeignRequests, waitForServiceWorker } from '@edu/test-utils/e2e';
 import { STORAGE_PREFIX, activeCard, playLevel, solveNext } from './helpers.ts';
 
 test.describe('accessibility (WCAG 2.2 AA)', () => {
@@ -72,4 +72,9 @@ test('fullscreen toggle has a name and the layout fits the screen', async ({ pag
   const board = await page.locator('.board').boundingBox();
   const viewport = page.viewportSize();
   expect(board && viewport && board.y + board.height).toBeLessThanOrEqual((viewport?.height ?? 0) + 1);
+});
+
+test('link preview: title, text and a 1200×630 card for chats and Moodle', async ({ page }) => {
+  await page.goto('./');
+  await expectLinkPreview(page, 'Error Invaders');
 });

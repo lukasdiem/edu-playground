@@ -237,6 +237,12 @@
     "copy": "Kopieren",
     "copied": "Kopiert.",
     "copyManually": "Kopieren ging nicht. Markiere den Link und kopiere ihn selbst.",
+    "share": "Teilen",
+    "shareText_one": "Formel-Waage: „{{title}}“ – {{count}} Aufgabe zum Umformen",
+    "shareText_other": "Formel-Waage: „{{title}}“ – {{count}} Aufgaben zum Umformen",
+    "shared": "Geteilt.",
+    "shareCopied": "Text und Link sind kopiert. Füge sie im Chat oder in Moodle ein.",
+    "shareFailed": "Teilen ging nicht. Markiere den Link und kopiere ihn selbst.",
     "linkHint": "Der Link enthält die Aufgaben selbst (hinter dem #). Er wird an keinen Server geschickt. Speichere ihn, um die Aufgaben später wieder zu öffnen.",
     "syntaxTitle": "So schreibst du Aufgaben",
     "syntax": {

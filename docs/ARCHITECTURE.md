@@ -105,6 +105,7 @@ export default defineGame({
   version: '0.1.0',
   status: 'experimental',            // 'experimental' | 'beta' | 'stable'
   title: { de: 'Bruch-Pizza', en: 'Fraction Pizza' },
+  tagline: { de: 'Brüche mit Pizza', en: 'Fractions with pizza' }, // optional, ≤ 40, on the link-preview card
   summary: {
     de: 'Teile Pizzen gerecht auf und entdecke Brüche.',
     en: 'Share pizzas fairly and discover fractions.',
@@ -184,3 +185,4 @@ Kept in mind so today's design does not block it:
 | 9 | 2026-12-08 | Portal built with Astro at the site root; non-game apps join the catalog through `apps/<id>/app.manifest.json`; the root service worker uses a page allow-list so it never answers navigations for games or apps | accepted |
 | 10 | 2026-12-14 | The link codec for teacher sets (decision 8) moves into `packages/share`, because a second game (`formel-waage`) uses it; `error-invaders` keeps its API and delegates to the package | accepted |
 | 11 | 2026-12-14 | `formel-waage` typesets math with KaTeX (MIT, npm, bundled and precached; woff2 fonts only) instead of hand-made HTML/CSS. LaTeX is built from the term model, never from user text; KaTeX's output is hidden from screen readers and the game's own German/English speech label is used. KaTeX over MathJax: synchronous, smaller, no runtime font or script loading | accepted (Lukas asked for proper rendering) |
+| 12 | 2026-12-14 | Link previews: every page has Open Graph tags and a committed 1200×630 `share-card.png` (rendered by `scripts/share-cards.mjs`, not at build time, so the build needs no browser). Open Graph needs an absolute image URL, so the live site's origin is set once in `packages/share/src/meta.ts` (`SITE_ORIGIN`, `SITE_BASE`); this is the only exception to "no absolute URLs", and it is metadata, never a runtime request. Teacher editors get a "Teilen" button (Web Share API, otherwise text and link are copied); the text names the set, because previews never see the `#set=` fragment | accepted (Lukas asked for share cards) |

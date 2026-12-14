@@ -12,7 +12,8 @@
     "vendor": "esbuild src/hct.mjs --bundle --format=esm --minify --outfile=vendor/hct.js --banner:js=\"/* Bundled from @material/material-color-utilities (Apache-2.0). Do not edit; see src/hct.mjs. */\""
   },
   "dependencies": {
-    "@edu/design-tokens": "workspace:*"
+    "@edu/design-tokens": "workspace:*",
+    "@edu/share": "workspace:*"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

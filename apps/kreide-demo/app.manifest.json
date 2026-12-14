@@ -1,11 +1,20 @@
 {
   "id": "kreide-demo",
-  "title": { "de": "Kreide", "en": "Kreide" },
+  "title": {
+    "de": "Kreide",
+    "en": "Kreide"
+  },
   "summary": {
     "de": "Die Designsprache von Edu Playground zum Ausprobieren: Farben, Schrift, Bausteine, eine Beispielaufgabe und ein Farbregler.",
     "en": "Try out the Edu Playground design language: colours, type, components, a sample task and a colour tuner."
   },
+  "tagline": {
+    "de": "Die Designsprache zum Ausprobieren",
+    "en": "The design language to try out"
+  },
   "icon": "palette",
   "offline": false,
-  "privacy": { "stores": [] }
+  "privacy": {
+    "stores": []
+  }
 }

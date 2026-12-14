@@ -118,3 +118,40 @@ test('a teacher set can be edited and removed again', async ({ page }) => {
   await page.getByRole('button', { name: 'Probe entfernen' }).click();
   await expect(page.locator('.custom .level')).toHaveCount(0);
 });
+
+test('the share button sends a text that says what is shared, or copies text and link', async ({ page, context, browserName }) => {
+  // A stand-in share sheet records what the game hands over.
+  await page.addInitScript(() => {
+    const w = window as unknown as { shared: ShareData[] };
+    w.shared = [];
+    Object.defineProperty(navigator, 'share', { configurable: true, value: async (d: ShareData) => void w.shared.push(d) });
+    Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true });
+  });
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Sätze erstellen' }).click();
+  await page.getByLabel('Titel').fill('ser oder estar – 3B');
+  await page.getByText('Als Text bearbeiten').click();
+  const area = page.getByLabel('Sätze als Text');
+  await expect(area).toBeVisible();
+  const lines = 'Yo [soy|estoy] cansado.\nEl agua está fría.';
+  await area.fill(lines);
+  await expect(area).toHaveValue(lines);
+  await page.getByRole('button', { name: 'Text übernehmen' }).click();
+  await expect(page.locator('.item')).toHaveCount(2);
+
+  await page.getByRole('button', { name: 'Teilen', exact: true }).click();
+  await expect(page.getByText('Geteilt.')).toBeVisible();
+  const [shared] = await page.evaluate(() => (window as unknown as { shared: ShareData[] }).shared);
+  expect(shared?.title).toBe('ser oder estar – 3B');
+  expect(shared?.text).toBe('Error Invaders: „ser oder estar – 3B“ – 2 Sätze mit Fehlern zum Abschießen');
+  expect(shared?.url).toMatch(/#set=[A-Za-z0-9_-]+$/);
+
+  // Without a share sheet (most desktops), text and link are copied together.
+  if (browserName !== 'chromium') return;
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.evaluate(() => Object.defineProperty(navigator, 'share', { configurable: true, value: undefined }));
+  await page.getByRole('button', { name: 'Teilen', exact: true }).click();
+  await expect(page.getByText('Text und Link sind kopiert.')).toBeVisible();
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied).toBe(`${shared?.text}\n${shared?.url}`);
+});

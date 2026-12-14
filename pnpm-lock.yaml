@@ -13,6 +13,9 @@ importers:
       '@edu/design-tokens':
         specifier: workspace:*
         version: link:../../packages/design-tokens
+      '@edu/share':
+        specifier: workspace:*
+        version: link:../../packages/share
     devDependencies:
       '@axe-core/playwright':
         specifier: 4.14.1
@@ -41,6 +44,9 @@ importers:
       '@edu/pwa':
         specifier: workspace:*
         version: link:../../packages/pwa
+      '@edu/share':
+        specifier: workspace:*
+        version: link:../../packages/share
       astro:
         specifier: 7.4.14
         version: 7.4.14(@types/node@22.20.7)(esbuild@0.28.2)(yaml@2.9.1)

@@ -85,3 +85,32 @@ export function shareUrl(pageUrl: string, encoded: string, key = HASH_KEY): stri
   url.hash = `${key}=${encoded}`;
   return url.toString();
 }
+
+export interface ShareData {
+  title: string;
+  /** What is shared, in a sentence, e.g. "Formel-Waage: „Formeln 4B“ – 6 Aufgaben". */
+  text: string;
+  url: string;
+}
+
+/**
+ * Share a link with a text saying what it is. Phones and tablets open their share sheet; elsewhere
+ * text and link are copied together. `cancelled`: the person closed the share sheet.
+ */
+export async function shareLink(data: ShareData, nav: Pick<Navigator, 'share' | 'canShare' | 'clipboard'> = navigator): Promise<'shared' | 'copied' | 'cancelled' | 'failed'> {
+  if (typeof nav.share === 'function' && (typeof nav.canShare !== 'function' || nav.canShare(data))) {
+    try {
+      await nav.share(data);
+      return 'shared';
+    } catch (e) {
+      if (e instanceof DOMException && e.name === 'AbortError') return 'cancelled';
+      // Fall through to copying (e.g. NotAllowedError without a user gesture).
+    }
+  }
+  try {
+    await nav.clipboard.writeText(`${data.text}\n${data.url}`);
+    return 'copied';
+  } catch {
+    return 'failed';
+  }
+}

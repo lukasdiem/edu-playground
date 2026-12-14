@@ -47,3 +47,37 @@ test('a broken link shows a kind error', async ({ page }) => {
   await page.goto('./#set=broken');
   await expect(page.getByRole('alert')).toContainText('Der Link ist beschädigt');
 });
+
+test('the share button sends a text that says what is shared, or copies text and link', async ({ page, context, browserName }) => {
+  // A stand-in share sheet records what the game hands over.
+  await page.addInitScript(() => {
+    const w = window as unknown as { shared: ShareData[] };
+    w.shared = [];
+    Object.defineProperty(navigator, 'share', { configurable: true, value: async (d: ShareData) => void w.shared.push(d) });
+    Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true });
+  });
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Aufgaben erstellen' }).click();
+  await page.getByLabel('Titel').fill('Formeln 4B');
+  await page.getByLabel('Gleichung oder Formel').fill('3x − 4 = 11');
+  await page.getByRole('button', { name: 'Hinzufügen' }).click();
+  await page.getByLabel('Gleichung oder Formel').fill('A = a*b');
+  await page.getByRole('button', { name: 'Hinzufügen' }).click();
+  await expect(page.locator('.item')).toHaveCount(2);
+  await page.getByRole('button', { name: 'Link zum Teilen' }).click();
+
+  await page.getByRole('button', { name: 'Teilen', exact: true }).click();
+  await expect(page.getByText('Geteilt.')).toBeVisible();
+  const [shared] = await page.evaluate(() => (window as unknown as { shared: ShareData[] }).shared);
+  expect(shared?.title).toBe('Formeln 4B');
+  expect(shared?.text).toBe('Formel-Waage: „Formeln 4B“ – 2 Aufgaben zum Umformen');
+  expect(shared?.url).toBe(await page.getByLabel('Link für die Klasse').inputValue());
+
+  // Without a share sheet (most desktops), text and link are copied together.
+  if (browserName !== 'chromium') return;
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.evaluate(() => Object.defineProperty(navigator, 'share', { configurable: true, value: undefined }));
+  await page.getByRole('button', { name: 'Teilen', exact: true }).click();
+  await expect(page.getByText('Text und Link sind kopiert.')).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(`${shared?.text}\n${shared?.url}`);
+});

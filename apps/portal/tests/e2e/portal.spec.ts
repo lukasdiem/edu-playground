@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { expectNoA11yViolations, expectOnlyDeclaredStorage, trackForeignRequests, waitForServiceWorker } from '@edu/test-utils/e2e';
+import { expectLinkPreview, expectNoA11yViolations, expectOnlyDeclaredStorage, trackForeignRequests, waitForServiceWorker } from '@edu/test-utils/e2e';
 
 const card = (page: Page, id: string) => page.locator(`[data-entry="${id}"]`);
 
@@ -156,4 +156,11 @@ test.describe('portal for an English browser', () => {
     await expect(page).toHaveURL(/\/edu-playground\/en\/$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   });
+});
+
+test('link preview: both languages show the portal card in chats and Moodle', async ({ page }) => {
+  await page.goto('./');
+  await expectLinkPreview(page, 'Edu Playground – Lernspiele für die Schule');
+  await page.goto('./en/');
+  await expectLinkPreview(page, 'Edu Playground – learning games for school', '../share-card.png');
 });

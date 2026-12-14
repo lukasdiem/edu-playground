@@ -237,6 +237,12 @@
     "copy": "Copy",
     "copied": "Copied.",
     "copyManually": "Copying did not work. Select the link and copy it yourself.",
+    "share": "Share",
+    "shareText_one": "Formula Balance: “{{title}}” – {{count}} task to rearrange",
+    "shareText_other": "Formula Balance: “{{title}}” – {{count}} tasks to rearrange",
+    "shared": "Shared.",
+    "shareCopied": "Text and link are copied. Paste them into the chat or Moodle.",
+    "shareFailed": "Sharing did not work. Select the link and copy it yourself.",
     "linkHint": "The link contains the tasks themselves (after the #). It is never sent to a server. Keep it to open the tasks again later.",
     "syntaxTitle": "How to write tasks",
     "syntax": {

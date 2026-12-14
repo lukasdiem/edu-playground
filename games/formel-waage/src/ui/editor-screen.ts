@@ -3,7 +3,7 @@
  * checked, then play the set or share it as a link. The set stays in this tab; the link is how a
  * teacher keeps and shares it.
  */
-import { shareUrl } from '@edu/share';
+import { shareLink, shareUrl } from '@edu/share';
 import type { TaskDef } from '../logic/levels.ts';
 import { eq } from '../logic/parse.ts';
 import { startLevel } from '../logic/runs.ts';
@@ -154,6 +154,18 @@ export function renderEditor(ctx: Ctx, screen: Extract<Screen, { name: 'editor' 
       h(
         'div',
         { class: 'row' },
+        button({
+          variant: 'filled',
+          label: t('editor.share'),
+          icon: 'share',
+          onClick: () => {
+            // The text says what is shared: the preview card only knows the game, not the set.
+            const text = t('editor.shareText', { title: file.title, count: file.tasks.length });
+            void shareLink({ title: file.title, text, url }).then((r) => {
+              status.textContent = r === 'shared' ? t('editor.shared') : r === 'copied' ? t('editor.shareCopied') : r === 'failed' ? t('editor.shareFailed') : '';
+            });
+          },
+        }),
         button({
           variant: 'tonal',
           label: t('editor.copy'),
