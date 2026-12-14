@@ -20,6 +20,9 @@ importers:
       '@axe-core/playwright':
         specifier: 4.14.1
         version: 4.14.1(playwright-core@1.63.0)
+      '@edu/test-utils':
+        specifier: workspace:*
+        version: link:../../packages/test-utils
       '@material/material-color-utilities':
         specifier: 0.4.0
         version: 0.4.0

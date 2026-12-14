@@ -10,12 +10,18 @@
 5. All text in the i18next resources `src/i18n/de.json` (source of truth for keys) and
    `src/i18n/en.json`, loaded through `packages/i18n`.
 6. Use `packages/storage` for anything that should survive a reload. Nothing else touches storage.
-7. Add the e2e tests from the template: smoke (phone and desktop), offline, privacy, a11y, language.
-8. Link preview: add `eduShareMeta(manifestShareMeta(manifest))` from `@edu/share` to the Vite
+7. Add the e2e tests from the template: smoke (phone and desktop), offline, privacy, language, and
+   `tests/e2e/wcag.spec.ts` with `expectAccessibleScreen(page)` for **every state** of the game (start,
+   dialogs, in game, feedback, results, editor). Test the game mechanic with the keyboard too.
+8. Accessibility statement: copy `docs/accessibility/TEMPLATE.md` to `docs/accessibility/<id>.md` and
+   mark each WCAG 2.2 A/AA criterion. If the concept cannot meet one (e.g. a time limit is the game),
+   say why and what mitigates it (pause, calm tempo, no penalty). Fix findings first; accept a finding
+   only in the statement's "Accepted findings" with a reason. See `docs/accessibility/README.md`.
+9. Link preview: add `eduShareMeta(manifestShareMeta(manifest))` from `@edu/share` to the Vite
    plugins, put a picture of the game as `share-art.png` next to the manifest (optional, about
    440×480, transparent corners) and run `node scripts/share-cards.mjs`. It writes
    `public/share-card.png`; commit it. Without a picture the card shows the logo.
-9. `pnpm verify` must pass locally. Open a pull request and fill in the template.
+10. `pnpm verify` must pass locally. Open a pull request and fill in the template.
 
 The portal picks the game up automatically from its manifest; you do not edit portal code. The
 deploy picks it up too: build to `games/<id>/dist/` with relative asset URLs (Vite `base: './'`) and it
@@ -29,3 +35,6 @@ is published at `/edu-playground/games/<id>/`.
 - Difficulty adapts: easier after repeated mistakes, harder after a streak.
 - A session has a natural end point; no pressure to keep playing.
 - Works with one hand on a phone and with a keyboard on a desktop.
+- Time pressure is optional: if the mechanic uses a time limit, offer pause and a calm tempo, and
+  never punish running out of time (WCAG 2.2.1).
+- No single-letter shortcuts that work outside the game area (WCAG 2.1.4); no hover-only content.
