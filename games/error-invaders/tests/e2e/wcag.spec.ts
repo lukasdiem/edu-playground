@@ -82,3 +82,24 @@ test('2.1.4: the P shortcut only pauses while the focus is inside the game', asy
   await page.keyboard.press('p');
   await expect(page.getByRole('heading', { name: 'Pause' })).toBeVisible();
 });
+
+test('2.2.1: with "Ohne Zeitdruck" a sentence waits above the ledge until it is answered', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('./');
+  await page.getByText('Ohne Zeitdruck').click();
+  await expect(page.getByRole('radio', { name: 'Ohne Zeitdruck' })).toBeChecked();
+  await playLevel(page, /ser oder estar\? spielen/);
+  await page.clock.runFor(2_000);
+  const card = activeCard(page);
+  await expect(card).toBeVisible();
+  // A minute is several falls at any tempo; the very same sentence must still be there, unanswered.
+  await card.evaluate((el) => el.setAttribute('data-probe', ''));
+  for (let i = 0; i < 60; i++) await page.clock.runFor(1_000);
+  await expect(page.locator('.invader[data-probe]:not(.is-done)')).toBeVisible();
+  await expect(page.locator('.feedback')).not.toContainText(/gelandet/i);
+  const board = await page.locator('.board').boundingBox();
+  const box = await card.boundingBox();
+  expect(board && box && box.y + box.height).toBeLessThan((board?.y ?? 0) + (board?.height ?? 0));
+  await solveNext(page);
+  await expect(page.locator('.feedback .banner--success')).toBeVisible();
+});

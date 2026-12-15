@@ -34,8 +34,5 @@ reasoned about; keep it honest and update it with every change that touches the 
 
 ## Open items (need a decision)
 
-- **Error Invaders, 2.2.1 Timing Adjustable – partial.** The calm tempo is only 1.5× slower and the time
-  limit cannot be turned off. Proposal: a tempo "Ohne Zeitdruck" where sentences stop above the ledge
-  until answered.
 - **All games – screen reader test.** Nobody has played the games with NVDA or VoiceOver yet. Do this
   before a game is marked `stable`.

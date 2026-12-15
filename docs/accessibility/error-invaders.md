@@ -3,7 +3,7 @@
 Last reviewed: 2026-12-14. Format and process: [README.md](README.md).
 
 Automated checks (`expectAccessibleScreen`: axe in light and dark mode, keyboard, focus, reflow, text
-spacing, reduced motion) run on: start screen (de, en), in game after a hit, pause dialog, results, teacher editor, QR code dialog.
+spacing, reduced motion) run on: start screen (de, en), in game after a hit, a sentence waiting without time limit, pause dialog, results, teacher editor, QR code dialog.
 Manual review still open: screen reader (NVDA, VoiceOver) and 200 % browser zoom by hand.
 
 ## Criteria
@@ -33,7 +33,7 @@ Manual review still open: screen reader (NVDA, VoiceOver) and 200 % browser zoom
 | 2.1.1 | Keyboard (A) | met | Arrows aim at a word, Space/Enter hits, Esc or P pauses (covered in game.spec.ts); menus and editor are checked automatically. |
 | 2.1.2 | No Keyboard Trap (A) | met | Checked automatically: Tab moves on everywhere; dialogs close with Escape. |
 | 2.1.4 | Character Key Shortcuts (A) | met | "P" pauses only while the focus is inside the game area ("active only on focus"); Esc works anywhere. Tested in wcag.spec.ts. |
-| 2.2.1 | Timing Adjustable (A) | partial | Falling sentences are a time limit and the core mechanic. Mitigations: tempo "Ruhig" (24 s per fall, 1.5× slower than normal), pause at any time (button, Esc, P, switching tabs), no lives: a landed sentence shows its fix and comes back once. Not met: the limit cannot be turned off or extended tenfold. Planned fix: a tempo without time pressure. |
+| 2.2.1 | Timing Adjustable (A) | met | Falling sentences are a time limit and the core mechanic, so the tempo "Ohne Zeitdruck" turns it off: sentences sink above the ledge and wait until they are answered (tested in engine.test.ts and wcag.spec.ts). The timed tempos add pause at any time and no lives: a landed sentence shows its fix and comes back once. |
 | 2.2.2 | Pause, Stop, Hide (A) | met | The falling sentences are the game; Pause stops them, and the game pauses itself when the tab is hidden. |
 | 2.3.1 | Three Flashes or Below Threshold (A) | met | Nothing flashes; reduced-motion users get fades only (checked automatically). |
 | 2.4.1 | Bypass Blocks (A) | met | `<main>` landmark and a short header; the portal also has a skip link. |

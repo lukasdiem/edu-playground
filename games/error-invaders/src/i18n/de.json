@@ -23,6 +23,7 @@
     "playLevel": "{{title}} spielen",
     "best": "Bestes Ergebnis: {{stars}} von 3 Sternen",
     "tempo": "Tempo",
+    "tempoUntimed": "Ohne Zeitdruck",
     "tempoCalm": "Ruhig",
     "tempoNormal": "Normal",
     "tempoFast": "Flott",
