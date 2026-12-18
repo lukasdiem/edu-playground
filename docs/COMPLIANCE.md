@@ -34,6 +34,35 @@ the school's data protection officer.
 9. **External links** (e.g. to further reading) open only after a clear "you are leaving the site"
    step and never carry tracking parameters.
 
+10. **Progress codes for progress that outlives the tab.** See the next section.
+
+## Progress codes (every game)
+
+Students want to keep their stars and unlocked levels, but state lives only in `sessionStorage`. Every
+game that has progress (levels, stars, records) therefore offers a **progress code**, as
+`formel-waage` does first (decision 14 in `ARCHITECTURE.md`):
+
+- **What is in it:** only game progress: per level the best result, records, unlocked tiers. Never a
+  name, nickname, class, date, device data, free text or a random id that could single out a student.
+  Two students with the same progress get the same code.
+- **Where it is shown:** a "Dein Fortschritt" section on the start screen (summary, code, "Code
+  kopieren", field to load a code) and the code on every result screen, so it is visible before a
+  student closes the tab. The text tells students to write it in their exercise book or take a photo.
+- **Loading merges:** a loaded code never lowers progress; the better result of each level wins.
+- **Format:** short and easy to copy by hand: 12 symbols in groups of four, Crockford base 32 (no I, L,
+  O, U; input accepts lower case, spaces, O for 0 and I/L for 1), the first bits are a version, the last
+  symbol is a check symbol that catches every single typo. The order of levels in a code is fixed and
+  only grows with a new version, so codes that students wrote down keep working after updates.
+- **Errors are explained** (wrong length, typo, other version), in DE and EN, with `role="alert"`.
+- **Tests:** round trip, stable code for the same progress, every single wrong symbol rejected, merge,
+  and an e2e test that loads a code in a fresh browser context.
+- **Code:** the codec lives in the game's `src/logic/progress-code.ts` for now; when a second game
+  adopts progress codes, move the generic part (bits, base 32, check symbol) into `packages/` like the
+  share codec (decision 10).
+
+The code is not stored anywhere by us, nothing is sent, and it works on shared school devices, where
+storage on the device would mix up students' results.
+
 ## Pages the portal must have
 
 - **Impressum / Offenlegung** (DE and EN).
