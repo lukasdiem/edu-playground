@@ -7,6 +7,7 @@ import type { Ctx, Screen, View } from './context.ts';
 import { button, h, icon } from './dom.ts';
 import { createMascot } from './mascot.ts';
 import { renderEquation } from './math.ts';
+import { progressCard } from './progress-card.ts';
 import { startEndless, startLevel } from '../logic/runs.ts';
 import { levelTitle, noticeBanner, stars } from './texts.ts';
 
@@ -108,6 +109,7 @@ export function renderStart(ctx: Ctx, screen: Extract<Screen, { name: 'start' }>
           button({ variant: 'play', label: t('start.play'), icon: 'play_arrow', onClick: () => play(sharedLevel), attrs: { 'aria-label': t('start.playLevel', { title: levelTitle(sharedLevel, ctx.lng) }) } }),
         )
       : null,
+    progressCard(ctx, { input: true, headingId: 'progress-title' }),
     h(
       'section',
       { class: 'levels', attrs: { 'aria-labelledby': 'levels-title' } },
@@ -126,7 +128,6 @@ export function renderStart(ctx: Ctx, screen: Extract<Screen, { name: 'start' }>
       { class: 'endless heft', attrs: { 'aria-labelledby': 'endless-title' } },
       h('h2', { text: t('start.endlessTitle'), attrs: { id: 'endless-title' } }),
       h('p', { text: t('start.endlessText') }),
-      progress.endlessBest > 0 ? h('p', { class: 'muted', text: t('start.endlessBest', { count: progress.endlessBest }) }) : null,
       h(
         'div',
         { class: 'row' },

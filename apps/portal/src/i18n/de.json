@@ -97,7 +97,8 @@
     "offlineNo": "Nein, braucht Internet",
     "stores": "Gespeichert",
     "storesNone": "Nichts",
-    "storesTab": "Nur in diesem Tab: {{list}}"
+    "storesTab": "Nur in diesem Tab: {{list}}",
+    "storesDevice": "Auf Wunsch auch auf diesem Gerät: {{list}}"
   },
   "apps": {
     "title": "Apps",
@@ -125,6 +126,8 @@
       "progress": "Fortschritt",
       "settings": "Einstellungen",
       "teacher-sets": "Aufgaben von Lehrkräften"
-    }
+    },
+    "device": "Manche Spiele haben einen Schalter „Fortschritt auf diesem Gerät merken“. Nur wenn du ihn selbst einschaltest, bleiben deine Sterne im Speicher dieses Browsers (localStorage), auch nach dem Schließen. Gespeichert wird nur der Spielfortschritt, kein Name und nichts über dich, und nichts wird verschickt. Schaltest du ihn aus, wird der Fortschritt vom Gerät gelöscht. Weil das nur auf deinen ausdrücklichen Wunsch passiert, gibt es keinen Cookie-Banner.",
+    "storedDevice": "auf Wunsch auch auf dem Gerät: {{list}}"
   }
 }

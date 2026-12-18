@@ -7,6 +7,7 @@ import { current, levelStars, steps } from '../logic/session.ts';
 import type { Ctx, Screen, View } from './context.ts';
 import { button, h } from './dom.ts';
 import { renderEquation } from './math.ts';
+import { progressCard } from './progress-card.ts';
 import { levelTitle, stars } from './texts.ts';
 
 export function renderResults(ctx: Ctx, screen: Extract<Screen, { name: 'results' }>): View {
@@ -50,6 +51,7 @@ export function renderResults(ctx: Ctx, screen: Extract<Screen, { name: 'results
         button({ variant: 'text', label: t('results.levels'), icon: 'arrow_back', onClick: () => ctx.go({ name: 'start' }) }),
       ),
     ),
+    progressCard(ctx, { input: false, headingId: 'progress-title' }),
     h('section', { class: 'results__review', attrs: { 'aria-labelledby': 'review-title' } }, h('h2', { text: t('results.review'), attrs: { id: 'review-title' } }), review),
   );
   return { el, title: t('results.title', { title }) };
@@ -74,6 +76,7 @@ export function renderEndlessResults(ctx: Ctx, screen: Extract<Screen, { name: '
         button({ variant: 'text', label: t('results.levels'), icon: 'arrow_back', onClick: () => ctx.go({ name: 'start' }) }),
       ),
     ),
+    progressCard(ctx, { input: false, headingId: 'progress-title' }),
   );
   return { el, title: t('results.endlessTitle') };
 }
@@ -121,6 +124,7 @@ export function renderHuntResults(ctx: Ctx, screen: Extract<Screen, { name: 'hun
         button({ variant: 'text', label: t('results.levels'), icon: 'arrow_back', onClick: () => ctx.go({ name: 'start' }) }),
       ),
     ),
+    progressCard(ctx, { input: false, headingId: 'progress-title' }),
     h('section', { class: 'results__review', attrs: { 'aria-labelledby': 'review-title' } }, h('h2', { text: t('hunt.review'), attrs: { id: 'review-title' } }), review),
   );
   return { el, title: t('results.title', { title }) };

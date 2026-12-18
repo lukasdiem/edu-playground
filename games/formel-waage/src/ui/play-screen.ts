@@ -4,11 +4,11 @@
  */
 import { termContains, type Term } from '../logic/expr.ts';
 import { localize } from '../logic/levels.ts';
-import { operandChoices, specialMoves, type ArithKind, type Op, type SpecialKind } from '../logic/ops.ts';
+import { SPECIAL_MOVES, operandChoices, type ArithKind, type Op, type SpecialKind } from '../logic/ops.ts';
 import { recordEndless, recordLevel } from '../logic/progress.ts';
 import * as R from '../logic/rational.ts';
 import { advance, type Run } from '../logic/runs.ts';
-import { current, levelStars, move, nextMove, steps, taskStars, undo, useHint, type Feedback, type TaskState } from '../logic/session.ts';
+import { canUndo, current, levelStars, move, nextMove, reset, steps, taskStars, undo, useHint, type Feedback, type TaskState } from '../logic/session.ts';
 import type { Ctx, Screen, View } from './context.ts';
 import { append, button, h, icon, replayClass } from './dom.ts';
 import { createMascot, type Mood } from './mascot.ts';
@@ -85,7 +85,9 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
   function react(f: Feedback, op: Op): void {
     const ctxKind = task().ctx.kind;
     if (f.kind === 'refused') {
-      message = { tone: 'warning', text: t(`refused.${f.reason}`, { target: task().def.target }) };
+      // A move that does not fit here gets its own explanation, so students learn when it applies.
+      const target = task().def.target;
+      message = { tone: 'warning', text: f.reason === 'notApplicable' && !('operand' in op) ? t(`refusedMove.${op.kind}`, { target }) : t(`refused.${f.reason}`, { target }) };
       setMood('oops');
       const last = lines.lastElementChild;
       if (last) replayClass(last, 'is-nudged');
@@ -154,6 +156,16 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
     hintShown = false;
     setMood('idle');
     render('undo');
+  }
+
+  function resetTask(): void {
+    setRun({ ...run, task: reset(task()) } as Run);
+    message = { tone: 'info', text: t('feedback.reset') };
+    operator = null;
+    hintShown = false;
+    setMood('idle');
+    render('undo');
+    ctx.announce(`${message.text} ${speakEquation(current(task()), t)}`);
   }
 
   function onSolved(): void {
@@ -309,13 +321,31 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
       numberInput,
       h('button', { class: 'chip', attrs: { type: 'submit', 'aria-label': t('play.useNumber') } }, icon('check')),
     );
-    const specials = specialMoves(current(s), s.ctx).map((k: SpecialKind) =>
+    const specials = SPECIAL_MOVES.map((k: SpecialKind) =>
       button({ variant: 'outlined', label: t(`moves.${k}.label`), ...(k === 'swap' ? { icon: 'swap_horiz' as const } : {}), class: 'move', onClick: () => apply({ kind: k }), attrs: { 'data-key': `move-${k}` } }),
     );
+    const tools = h(
+      'div',
+      { class: 'tools' },
+      button({ variant: 'text', label: t('play.undo'), icon: 'undo', onClick: undoMove, attrs: { 'data-key': 'undo', disabled: !canUndo(s) } }),
+      button({ variant: 'text', label: t('play.reset'), icon: 'replay', onClick: resetTask, attrs: { 'data-key': 'reset', disabled: s.lines.length < 2, title: t('play.resetTitle') } }),
+      button({ variant: 'tonal', label: t('play.hint'), icon: 'lightbulb', onClick: hint, attrs: { 'data-key': 'hint' } }),
+    );
     controls.replaceChildren(
-      h('div', { class: 'controls__row' }, h('div', { class: 'opgroup', attrs: { role: 'group', 'aria-label': t('play.operator') } }, ...opButtons), h('div', { class: 'tools' }, button({ variant: 'text', label: t('play.undo'), icon: 'undo', onClick: undoMove, attrs: { 'data-key': 'undo', disabled: s.lines.length < 2 } }), button({ variant: 'tonal', label: t('play.hint'), icon: 'lightbulb', onClick: hint, attrs: { 'data-key': 'hint' } }))),
-      h('div', { class: 'operands', attrs: { role: 'group', 'aria-label': operator ? t('play.operandFor', { op: t(`ops.${operator}.verb`) }) : t('play.operand') } }, ...chipButtons, numberForm),
-      h('div', { class: 'moves', attrs: { role: 'group', 'aria-label': t('play.moves') } }, ...specials),
+      tools,
+      h(
+        'div',
+        { class: 'panel', attrs: { role: 'group', 'aria-labelledby': 'panel-calc' } },
+        h('p', { class: 'panel__label', attrs: { id: 'panel-calc' } }, t('play.calcTitle')),
+        h('div', { class: 'opgroup', attrs: { role: 'group', 'aria-label': t('play.operator') } }, ...opButtons),
+        h('div', { class: 'operands', attrs: { role: 'group', 'aria-label': operator ? t('play.operandFor', { op: t(`ops.${operator}.verb`) }) : t('play.operand') } }, ...chipButtons, numberForm),
+      ),
+      h(
+        'div',
+        { class: 'panel panel--moves', attrs: { role: 'group', 'aria-labelledby': 'panel-moves' } },
+        h('p', { class: 'panel__label', attrs: { id: 'panel-moves' } }, t('play.moves')),
+        h('div', { class: 'moves' }, ...specials),
+      ),
     );
   }
 

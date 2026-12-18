@@ -16,7 +16,7 @@ export default defineGame({
   languages: ['de', 'en'],
   topics: ['equations', 'formulas', 'fractions'],
   offline: true,
-  privacy: { stores: ['progress:session', 'teacher-sets:session', 'settings:session'] },
+  privacy: { stores: ['progress:session', 'progress:device-opt-in', 'teacher-sets:session', 'settings:session'] },
   input: ['touch', 'mouse', 'keyboard'],
   estimatedMinutes: 10,
 });

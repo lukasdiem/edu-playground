@@ -13,7 +13,8 @@ const title = e.title[lng];
 const levels: SchoolLevel[] = e.age ? schoolLevels(e.age) : [];
 const contentLanguage = e.contentLanguage ? new Intl.DisplayNames([lng], { type: 'language' }).of(e.contentLanguage) : null;
 const kinds = [...new Set(e.stores.map((s) => s.split(':')[0] ?? s))];
-const stored = kinds.length === 0 ? t('sheet.storesNone') : t('sheet.storesTab', { list: kinds.map((k) => t(`privacy.kinds.${k}`)).join(', ') });
+const deviceKinds = [...new Set(e.stores.filter((s) => s.endsWith(':device-opt-in')).map((s) => s.split(':')[0] ?? s))];
+const stored = kinds.length === 0 ? t('sheet.storesNone') : [t('sheet.storesTab', { list: kinds.map((k) => t(`privacy.kinds.${k}`)).join(', ') }), deviceKinds.length > 0 ? t('sheet.storesDevice', { list: deviceKinds.map((k) => t(`privacy.kinds.${k}`)).join(', ') }) : ''].join(' ').trim();
 const id = `sheet-${e.id}`;
 ---
 <dialog class="sheet" id={id} aria-labelledby={`${id}-title`} style={entryStyle(e)}>

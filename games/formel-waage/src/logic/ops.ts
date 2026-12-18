@@ -152,6 +152,9 @@ export function operandChoices(e: Equation, limit = 12): Term[] {
 
 export type SpecialKind = Exclude<OpKind, ArithKind>;
 
+/** Every special move, in the fixed order the game always shows them (whether they fit or not). */
+export const SPECIAL_MOVES: readonly SpecialKind[] = ['combine', 'expand', 'factor', 'sqrt', 'square', 'swap'];
+
 /** Which special moves make sense to show for this equation. */
 export function specialMoves(e: Equation, ctx: OpContext): SpecialKind[] {
   const out: SpecialKind[] = [];

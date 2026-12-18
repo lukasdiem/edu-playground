@@ -24,6 +24,10 @@ describe('validateManifest', () => {
     expect(defineGame(valid)).toBe(valid);
   });
 
+  it('accepts progress kept on the device after an opt-in switch', () => {
+    expect(validateManifest({ ...valid, privacy: { stores: ['progress:session', 'progress:device-opt-in'] } })).toEqual([]);
+  });
+
   it('reports every problem', () => {
     const bad = {
       ...valid,
