@@ -43,6 +43,14 @@ onto a game. Fun, fairness and a sense of progress come first; there are no dark
 - Game state is stored **only in the browser session** (`sessionStorage`) through the shared storage
   package. It is gone when the tab closes. Using `localStorage`, IndexedDB or cookies for anything
   beyond pure UI preferences needs an explicit decision recorded in `docs/ARCHITECTURE.md`.
+- **Progress codes are the standard way to keep progress.** Every game with levels, stars or records
+  shows a short progress code (e.g. `3Y80-0000-1G08`) on its start and result screens and lets students
+  type it in again. The code carries only game progress, never anything about the person; students
+  write it down or take a photo. See "Progress codes" in `docs/COMPLIANCE.md` for the rules.
+- **Progress on the device only by opt-in.** A game may also keep its progress in `localStorage`, but only
+  after the student turns on a switch "Fortschritt auf diesem Gerät merken" (off by default; turning it
+  off deletes the data). Only game progress, never anything about the person; declared as
+  `progress:device-opt-in`. No cookie banner is needed for this (decision 15).
 - The service worker may cache **application assets only**, never personal or game-result data.
 - No leaderboards for now. A future anonymous teacher dashboard is planned; see `docs/COMPLIANCE.md`
   for the constraints it must meet before any data leaves the browser.

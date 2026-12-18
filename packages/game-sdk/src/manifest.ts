@@ -12,8 +12,12 @@ export type Input = (typeof INPUTS)[number];
 export type UiLocale = 'de' | 'en';
 export type LocalizedText = Record<UiLocale, string>;
 
-/** `<what>:<where>`, e.g. `progress:session`. Only session storage is allowed today. */
-export type StorageDeclaration = `${string}:session`;
+/** `<what>:<where>`, e.g. `progress:session`. See StorageDeclaration for the places. */
+/**
+ * `<kind>:session`: kept in this tab only. `<kind>:device-opt-in`: also kept on the device, but only
+ * after the student turned it on with a switch (decision 15).
+ */
+export type StorageDeclaration = `${string}:session` | `${string}:device-opt-in`;
 
 export interface GameManifest {
   id: string;
@@ -83,7 +87,7 @@ export function validateManifest(m: GameManifest): string[] {
     errors.push('age must be whole years between 5 and 19, min ≤ max');
   }
   if (!m.languages.includes('de') || !m.languages.includes('en')) errors.push('languages must include de and en');
-  for (const s of m.privacy.stores) if (!/^[a-z-]+:session$/.test(s)) errors.push(`invalid storage declaration: ${s}`);
+  for (const s of m.privacy.stores) if (!/^[a-z-]+:(session|device-opt-in)$/.test(s)) errors.push(`invalid storage declaration: ${s}`);
   if (!(m.estimatedMinutes > 0)) errors.push('estimatedMinutes must be positive');
   return errors;
 }

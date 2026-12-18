@@ -31,6 +31,10 @@ export interface Ctx {
   lng: Locale;
   progress(): Progress;
   saveProgress(p: Progress): void;
+  /** True when the student chose to keep progress on this device (localStorage). */
+  rememberOnDevice(): boolean;
+  /** Turn keeping progress on the device on (writes it) or off (deletes it from the device). */
+  setRememberOnDevice(on: boolean): void;
   settings(): Settings;
   saveSettings(s: Settings): void;
   customSets(): StoredSet[];

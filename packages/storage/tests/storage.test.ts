@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createMemoryBackend, createStore } from '../src/index.ts';
+import { createMemoryBackend, createStore, deviceBackend } from '../src/index.ts';
 
 const isNumber = (v: unknown): v is number => typeof v === 'number';
 
@@ -44,5 +44,13 @@ describe('createStore', () => {
     };
     const store = createStore('demo', { version: 1, backend });
     expect(() => store.set('a', 1)).not.toThrow();
+  });
+});
+
+describe('deviceBackend', () => {
+  it('falls back to memory when localStorage is not available (Node)', () => {
+    const store = createStore('demo', { version: 1, backend: deviceBackend() });
+    store.set('a', 1);
+    expect(store.get('a', isNumber)).toBe(1);
   });
 });

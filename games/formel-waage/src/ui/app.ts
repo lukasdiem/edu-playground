@@ -1,9 +1,10 @@
 /** Screen switching, session state and the language switch. */
 import { createI18n, type I18n, type Locale } from '@edu/i18n';
-import { createStore, type Store } from '@edu/storage';
+import { createStore, deviceBackend, type Store } from '@edu/storage';
 import manifest from '../../game.manifest.ts';
 import de from '../i18n/de.json';
 import en from '../i18n/en.json';
+import { mergeProgress } from '../logic/progress-code.ts';
 import { DEFAULT_SETTINGS, EMPTY_PROGRESS, isProgress, isSettings, isStoredSets, upsertSet } from '../logic/progress.ts';
 import { renderChrome } from './chrome.ts';
 import type { Ctx, Notice, Screen, View } from './context.ts';
@@ -20,11 +21,18 @@ export interface AppOptions {
   sharedSetId?: string | null;
   notice?: Notice;
   store?: Store;
+  /** Progress kept on the device; only used after the student turned on "Auf diesem Gerät merken". */
+  deviceStore?: Store;
 }
 
 export async function startApp(o: AppOptions): Promise<{ ctx: Ctx; i18n: I18n }> {
   const i18n = await createI18n({ de, en }, { lng: o.lng });
   const store = o.store ?? createStore(manifest.id, { version: 1 });
+  const device = o.deviceStore ?? createStore(manifest.id, { version: 1, backend: deviceBackend() });
+  // The opt-in is the saved progress itself: if it is on the device, the student turned it on.
+  const onDevice = (): boolean => device.get('progress', isProgress) !== undefined;
+  const saved = device.get('progress', isProgress);
+  if (saved) store.set('progress', mergeProgress(store.get('progress', isProgress) ?? EMPTY_PROGRESS, saved));
 
   const header = h('div');
   const main = h('main', { class: 'main', attrs: { id: 'main', tabindex: -1 } });
@@ -39,7 +47,15 @@ export async function startApp(o: AppOptions): Promise<{ ctx: Ctx; i18n: I18n }>
     t: i18n.t.bind(i18n),
     lng: o.lng,
     progress: () => store.get('progress', isProgress) ?? EMPTY_PROGRESS,
-    saveProgress: (p) => store.set('progress', p),
+    saveProgress(p) {
+      store.set('progress', p);
+      if (onDevice()) device.set('progress', p);
+    },
+    rememberOnDevice: onDevice,
+    setRememberOnDevice(on) {
+      if (on) device.set('progress', ctx.progress());
+      else device.clear();
+    },
     settings: () => store.get('settings', isSettings) ?? DEFAULT_SETTINGS,
     saveSettings: (v) => store.set('settings', v),
     customSets: () => store.get('teacher-sets', isStoredSets) ?? [],

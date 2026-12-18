@@ -87,7 +87,8 @@
     "offlineNo": "No, needs the internet",
     "stores": "Stored",
     "storesNone": "Nothing",
-    "storesTab": "Only in this tab: {{list}}"
+    "storesTab": "Only in this tab: {{list}}",
+    "storesDevice": "On request also on this device: {{list}}"
   },
   "apps": {
     "title": "Apps",
@@ -114,6 +115,8 @@
       "progress": "Progress",
       "settings": "Settings",
       "teacher-sets": "Tasks from teachers"
-    }
+    },
+    "device": "Some games have a switch “Remember progress on this device”. Only if you turn it on yourself are your stars kept in this browser’s storage (localStorage), also after closing it. Only game progress is kept, no name and nothing about you, and nothing is sent. Turning it off deletes the progress from the device. Because this only happens when you ask for it, there is no cookie banner.",
+    "storedDevice": "on request also on the device: {{list}}"
   }
 }
