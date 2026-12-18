@@ -11,6 +11,7 @@
 - [ ] No new data stored, or `privacy.stores` in the manifest is updated
 - [ ] No requests to other origins, no cookies, no analytics
 - [ ] Uses design tokens; no raw colors or magic numbers
+- [ ] New screens or states are covered by `expectAccessibleScreen`; `docs/accessibility/<id>.md` is up to date
 
 ## Changed tests
 

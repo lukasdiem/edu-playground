@@ -385,7 +385,9 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
   function onKey(e: KeyboardEvent): void {
     const target = e.target as HTMLElement | null;
     if (target?.closest('input, textarea, select')) return;
-    if (e.key === 'p' || e.key === 'P') {
+    // A single-letter shortcut only works while the focus is inside the game (WCAG 2.1.4), so
+    // speech input or a stray key elsewhere on the page never pauses by accident.
+    if ((e.key === 'p' || e.key === 'P') && target && el.contains(target)) {
       e.preventDefault();
       togglePause();
       return;

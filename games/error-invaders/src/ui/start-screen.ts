@@ -1,5 +1,5 @@
 /** Title screen: pitch, tempo, starter levels, the student's loaded sets and the teacher entry. */
-import type { Tempo } from '../logic/engine.ts';
+import { TEMPOS, type Tempo } from '../logic/engine.ts';
 import { STARTER_LEVELS } from '../logic/levels.ts';
 import type { StoredSet } from '../logic/progress.ts';
 import { parseSetJson, setFromFile, type SentenceSet } from '../logic/sets.ts';
@@ -88,8 +88,12 @@ export function renderStart(ctx: Ctx, screen: Extract<Screen, { name: 'start' }>
   }
 
   // Tempo: a radio group styled as a segmented control.
-  const tempos: Tempo[] = ['calm', 'normal', 'fast'];
-  const tempoLabels: Record<Tempo, string> = { calm: t('start.tempoCalm'), normal: t('start.tempoNormal'), fast: t('start.tempoFast') };
+  const tempoLabels: Record<Tempo, string> = {
+    untimed: t('start.tempoUntimed'),
+    calm: t('start.tempoCalm'),
+    normal: t('start.tempoNormal'),
+    fast: t('start.tempoFast'),
+  };
   const tempo = h(
     'fieldset',
     { class: 'tempo' },
@@ -97,7 +101,7 @@ export function renderStart(ctx: Ctx, screen: Extract<Screen, { name: 'start' }>
     h(
       'div',
       { class: 'seg seg--radio' },
-      ...tempos.map((value) => {
+      ...TEMPOS.map((value) => {
         const input = h('input', {
           attrs: { type: 'radio', name: 'tempo', value, id: `tempo-${value}`, checked: value === ctx.tempo },
           on: { change: () => ctx.setTempo(value) },

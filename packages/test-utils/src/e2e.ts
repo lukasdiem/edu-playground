@@ -1,5 +1,5 @@
 /** Shared Playwright helpers. Import from `@edu/test-utils/e2e`. */
-import AxeBuilder from '@axe-core/playwright';
+export { expectAccessibleScreen, expectCalmMotion, expectKeyboardOperable, expectNoA11yViolations, expectReflow, settle } from './a11y.ts';
 import { expect, type BrowserContext, type Page } from '@playwright/test';
 
 /** Records every request that leaves the page's origin. Call before navigating. */
@@ -24,15 +24,6 @@ export async function expectOnlyDeclaredStorage(page: Page, context: BrowserCont
   for (const key of session) {
     expect(allowedPrefixes.some((p) => key.startsWith(p)), `undeclared sessionStorage key: ${key}`).toBe(true);
   }
-}
-
-/** Runs axe with WCAG 2.0–2.2 A and AA rules and fails on any violation. */
-export async function expectNoA11yViolations(page: Page): Promise<void> {
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    .analyze();
-  const summary = results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
-  expect(summary).toEqual([]);
 }
 
 /** Waits until a service worker controls the page, so a reload can work offline. */

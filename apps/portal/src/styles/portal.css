@@ -21,7 +21,7 @@ main:focus { outline: none; }
 [hidden] { display: none !important; }
 p { hyphens: auto; }
 h1, h2, h3, p, ul, dl { margin: 0; }
-h1, h2 { text-wrap: balance; }
+h1, h2 { text-wrap: balance; overflow-wrap: break-word; hyphens: auto; } /* long German words must not run off a 320 px screen (WCAG 1.4.10) */
 a { color: var(--kr-primary); }
 :focus-visible { outline: 3px solid var(--kr-focus-ring); outline-offset: 2px; border-radius: var(--kr-shape-sm); }
 .skip { position: absolute; left: -999px; top: var(--kr-space-2); }

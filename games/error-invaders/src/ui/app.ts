@@ -4,7 +4,7 @@ import { createStore, type Store } from '@edu/storage';
 import manifest from '../../game.manifest.ts';
 import de from '../i18n/de.json';
 import en from '../i18n/en.json';
-import type { Summary, Tempo } from '../logic/engine.ts';
+import { TEMPOS, type Summary, type Tempo } from '../logic/engine.ts';
 import { isProgressMap, isStoredSets, recordResult, upsertSet, type ProgressMap, type StoredSet } from '../logic/progress.ts';
 import { renderChrome } from './chrome.ts';
 import type { Ctx, Notice, Screen, View } from './context.ts';
@@ -14,7 +14,7 @@ import { renderPlay } from './play-screen.ts';
 import { renderResults } from './results-screen.ts';
 import { renderStart } from './start-screen.ts';
 
-const isTempo = (v: unknown): v is Tempo => v === 'calm' || v === 'normal' || v === 'fast';
+const isTempo = (v: unknown): v is Tempo => (TEMPOS as readonly unknown[]).includes(v);
 
 export interface AppOptions {
   root: HTMLElement;

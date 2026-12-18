@@ -40,7 +40,8 @@ the school's data protection officer.
 - **Datenschutz** – plain-language explanation for students, teachers and parents: what is stored
   (generated from manifests), where (only this browser tab), for how long (until the tab is closed),
   and that nothing is sent to us or anyone else.
-- **Barrierefreiheitserklärung** (accessibility statement) once the first games are stable.
+- **Barrierefreiheitserklärung** (accessibility statement) once the first games are stable. Its source
+  is the per-game statements in [`accessibility/`](accessibility/README.md).
 
 ## Future: teacher dashboard
 

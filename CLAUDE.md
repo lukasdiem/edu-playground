@@ -79,6 +79,9 @@ onto a game. Fun, fairness and a sense of progress come first; there are no dark
 - The look must feel intentional and crafted, not like a generic template. The style guide lists the
   patterns to avoid.
 - Accessibility target is **WCAG 2.2 AA**. Color is never the only carrier of meaning.
+- Every game and app has a statement in `docs/accessibility/<id>.md` covering every WCAG 2.2 A/AA
+  criterion; anything not met needs a written reason. Automated checks run on every screen and fail on
+  any finding the statement does not accept (see `docs/TESTING.md`).
 
 ### Deployment
 - The site is deployed as static files to **GitHub Pages** from `main` by a GitHub Actions workflow,

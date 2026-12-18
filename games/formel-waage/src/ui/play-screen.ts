@@ -337,6 +337,8 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
   const onKey = (e: KeyboardEvent): void => {
     const inField = e.target instanceof HTMLInputElement;
     if (inField || e.altKey || e.metaKey || task().solved) return;
+    // Single-character shortcuts only work while the focus is inside the game (WCAG 2.1.4).
+    if (!(e.target instanceof Node && el.contains(e.target))) return;
     const k = KEYS[e.key];
     if (k && !e.ctrlKey) {
       e.preventDefault();
