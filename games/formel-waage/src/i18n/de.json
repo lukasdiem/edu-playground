@@ -3,7 +3,15 @@
     "back": "Alle Spiele",
     "language": "Sprache",
     "fullscreenOn": "Vollbild",
-    "fullscreenOff": "Vollbild beenden"
+    "fullscreenOff": "Vollbild beenden",
+    "colorMode": "Farbmodus",
+    "colorModeButton": "Farbmodus: {{mode}}",
+    "colorModes": {
+      "auto": "Wie am Gerät",
+      "light": "Hell",
+      "dark": "Dunkel",
+      "contrast": "Hoher Kontrast"
+    }
   },
   "start": {
     "title": "Formel-Waage",

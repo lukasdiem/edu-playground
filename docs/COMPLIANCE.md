@@ -21,6 +21,8 @@ the school's data protection officer.
 1. **No personal data.** No names, e-mail, age, class, photos, voice or free-text that could identify a
    student. If a game asks for a nickname for fun, keep it in memory or `sessionStorage` only.
 2. **`sessionStorage` only**, through `packages/storage`. Store the minimum: progress and settings.
+   The site-wide color mode (`packages/theme`) is such a setting: one value, only when the user picks
+   something other than "Wie am Gerät", named on the Datenschutz page.
 3. **No third-party requests at runtime.** A Playwright test fails the build if any request leaves the
    site's origin.
 4. **No analytics, tracking pixels, fingerprinting or error reporting services.**

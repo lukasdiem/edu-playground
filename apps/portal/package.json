@@ -18,7 +18,8 @@
     "@edu/i18n": "workspace:*",
     "@edu/pwa": "workspace:*",
     "astro": "7.4.14",
-    "@edu/share": "workspace:*"
+    "@edu/share": "workspace:*",
+    "@edu/theme": "workspace:*"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

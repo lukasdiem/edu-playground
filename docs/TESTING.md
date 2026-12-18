@@ -36,7 +36,7 @@ Students with disabilities use these games, and schools may only use accessible 
   but `met` (for example "falling sentences are a time limit and the core mechanic; mitigated by …").
   `pnpm test` fails if it is missing or incomplete.
 - `tests/e2e/wcag.spec.ts` calls `expectAccessibleScreen(page)` once for each state of the game. It runs
-  axe (light and dark mode), a Tab walk (every control reached, no keyboard trap, visible focus with
+  axe (light, dark and high-contrast mode), a Tab walk (every control reached, no keyboard trap, visible focus with
   ≥ 3:1 contrast, focus not covered), reflow at 320 CSS px, WCAG text spacing and reduced motion.
 - **A finding fails the test unless the statement accepts it** in "Accepted findings", with a selector,
   a criterion marked `partial` or `not met`, and a reason. Fix first; accept only what the concept

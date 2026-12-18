@@ -1,0 +1,25 @@
+/* Color-mode switch (see switch.ts). The trigger uses the app's own icon-button style. */
+.theme-switch { position: relative; display: inline-flex; flex: none; }
+.theme-switch .ico { width: var(--kr-space-6); height: var(--kr-space-6); fill: currentColor; }
+.theme-switch__button[aria-expanded='true'] { background: var(--kr-secondary-container); color: var(--kr-on-secondary-container); }
+
+.theme-switch__panel {
+  position: absolute; top: calc(100% + var(--kr-space-1)); inset-inline-end: 0; z-index: 20;
+  display: grid; gap: var(--kr-space-1); min-width: max-content; padding: var(--kr-space-2);
+  border-radius: var(--kr-shape-md); border: 1px solid var(--kr-outline-variant);
+  background: var(--kr-surface-container-lowest); color: var(--kr-on-surface); box-shadow: var(--kr-elevation-2);
+}
+.theme-switch__panel[hidden] { display: none; }
+
+.theme-switch__option {
+  display: flex; align-items: center; gap: var(--kr-space-3); min-height: var(--kr-target); padding: 0 var(--kr-space-3);
+  border: 0; border-radius: var(--kr-shape-sm); background: transparent; color: var(--kr-on-surface);
+  font: var(--kr-label-lg); text-align: start; cursor: pointer;
+}
+.theme-switch__option span { flex: 1; }
+.theme-switch__option:hover { background: var(--kr-surface-container-high); }
+.theme-switch__option:focus-visible { outline: 3px solid var(--kr-focus-ring); outline-offset: -3px; }
+/* Selected: tonal fill plus a check mark, so color is not the only signal. */
+.theme-switch__option[aria-pressed='true'] { background: var(--kr-secondary-container); color: var(--kr-on-secondary-container); }
+.theme-switch__check { visibility: hidden; }
+.theme-switch__option[aria-pressed='true'] .theme-switch__check { visibility: visible; }

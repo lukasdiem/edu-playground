@@ -21,7 +21,11 @@
    plugins, put a picture of the game as `share-art.png` next to the manifest (optional, about
    440×480, transparent corners) and run `node scripts/share-cards.mjs`. It writes
    `public/share-card.png`; commit it. Without a picture the card shows the logo.
-10. `pnpm verify` must pass locally. Open a pull request and fill in the template.
+10. Color mode: add `eduTheme()` from `@edu/theme/vite` to the Vite plugins, import
+    `@edu/theme/switch.css`, and put `createThemeSwitch(…).el` from `@edu/theme/switch` into the top bar
+    (texts from the game's i18n resources). Add `expectColorModeSwitch(page)` to the e2e tests. Only a
+    game that draws everything itself in fixed colors may leave the switch out; say why in its README.
+11. `pnpm verify` must pass locally. Open a pull request and fill in the template.
 
 The portal picks the game up automatically from its manifest; you do not edit portal code. The
 deploy picks it up too: build to `games/<id>/dist/` with relative asset URLs (Vite `base: './'`) and it

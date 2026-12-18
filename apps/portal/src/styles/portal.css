@@ -270,3 +270,6 @@ a { color: var(--kr-primary); }
 }
 .footer p { flex: 1 1 24ch; color: var(--kr-on-surface-variant); font: var(--kr-label-md); font-weight: 400; }
 .footer a:not(.brand) { font: var(--kr-label-lg); display: inline-flex; align-items: center; min-height: var(--kr-target); }
+
+/* Placeholder for the color-mode switch until the script builds it, so the top bar does not shift. */
+.theme-slot { width: var(--kr-target); height: var(--kr-target); flex: none; }

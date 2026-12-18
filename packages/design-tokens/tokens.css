@@ -3,8 +3,8 @@
  * Values mirror STYLE_GUIDE.md. Components use the role tokens (--kr-primary, --kr-surface, …),
  * never palette tones or raw hex values.
  *
- * Theme: follows prefers-color-scheme. Force with data-theme="light" | "dark" on <html>.
- * Uses CSS light-dark(), supported by all evergreen browsers since 2024.
+ * Theme: follows prefers-color-scheme. Force with data-theme="light" | "dark" | "contrast" on <html>
+ * (set by @edu/theme). Uses CSS light-dark(), supported by all evergreen browsers since 2024.
  */
 
 :root {
@@ -143,6 +143,58 @@
 
 :root[data-theme='light'] { color-scheme: light; }
 :root[data-theme='dark'] { color-scheme: dark; }
+
+/* ---------- High contrast: light base, pure white surfaces, near-black ink, tone 30 for colored text
+   and lines. Every text pair reaches WCAG AAA (7:1); the tests in tests/contrast.test.js check it. ---------- */
+:root[data-theme='contrast'] {
+  color-scheme: light;
+
+  --kr-primary: var(--kr-donau-30);
+  --kr-on-primary: var(--kr-n-100);
+  --kr-primary-container: var(--kr-donau-95);
+  --kr-on-primary-container: var(--kr-donau-10);
+  --kr-secondary: var(--kr-tafel-30);
+  --kr-on-secondary: var(--kr-n-100);
+  --kr-secondary-container: var(--kr-tafel-95);
+  --kr-on-secondary-container: var(--kr-tafel-10);
+  --kr-accent: var(--kr-marille-70);
+  --kr-on-accent: var(--kr-marille-10);
+  --kr-accent-strong: var(--kr-marille-30);
+  --kr-accent-container: var(--kr-marille-95);
+  --kr-on-accent-container: var(--kr-marille-10);
+
+  --kr-success: var(--kr-klee-30);
+  --kr-success-container: var(--kr-klee-90);
+  --kr-on-success-container: var(--kr-klee-10);
+  --kr-warning: var(--kr-honig-30);
+  --kr-warning-container: var(--kr-honig-90);
+  --kr-on-warning-container: var(--kr-honig-10);
+  --kr-error: var(--kr-ziegel-30);
+  --kr-error-container: var(--kr-ziegel-90);
+  --kr-on-error-container: var(--kr-ziegel-10);
+  --kr-info: var(--kr-himmel-30);
+  --kr-info-container: var(--kr-himmel-90);
+  --kr-on-info-container: var(--kr-himmel-10);
+
+  --kr-surface: var(--kr-n-100);
+  --kr-surface-container-lowest: var(--kr-n-100);
+  --kr-surface-container-low: var(--kr-n-98);
+  --kr-surface-container: var(--kr-n-96);
+  --kr-surface-container-high: var(--kr-n-94);
+  --kr-surface-container-highest: var(--kr-n-92);
+  --kr-on-surface: var(--kr-n-4);
+  --kr-on-surface-variant: var(--kr-n-10);
+  --kr-outline: var(--kr-n-10);
+  --kr-outline-variant: var(--kr-nv-30);
+  --kr-focus-ring: var(--kr-marille-30);
+
+  --kr-math-strong: #404178;
+  --kr-language-strong: #723338;
+  --kr-science-strong: #2b4f1e;
+  --kr-society-strong: #624000;
+  --kr-arts-strong: #633664;
+  --kr-logic-strong: #00504f;
+}
 
 /* Window size classes: compact < 600, medium 600–839, expanded 840–1199, large 1200–1599, xl ≥ 1600 */
 @media (min-width: 600px) { :root { --kr-margin: 24px; } }
