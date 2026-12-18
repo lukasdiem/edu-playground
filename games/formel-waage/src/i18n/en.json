@@ -26,15 +26,13 @@
     "sharedLoaded": "“{{title}}” is loaded.",
     "endlessTitle": "Endless practice",
     "endlessText": "New tasks forever. When it goes well it gets harder; when it doesn't, easier again.",
-    "endlessBest_one": "Your record in this tab: {{count}} task solved",
-    "endlessBest_other": "Your record in this tab: {{count}} tasks solved",
     "endlessEquations": "Start with equations",
     "endlessFormulas": "Start with formulas",
     "customTitle": "Tasks from teachers",
     "customEmpty": "None yet. Open a link from your teacher or create tasks yourself.",
     "create": "Create tasks",
     "teacherHint": "For teachers: enter your own equations or formulas and share them as a link. The link contains the tasks themselves; nothing is uploaded to a server.",
-    "sessionNote": "Progress and tasks are kept only in this browser tab. When you close it, everything is gone. There are no accounts and no names.",
+    "sessionNote": "Progress and tasks are kept only in this browser tab. When you close it, everything is gone; your progress code brings your stars back. There are no accounts and no names.",
     "huntTitle": "Spot the mistake",
     "huntText": "Someone solved these and made exactly one typical mistake. Find the first wrong line and set it right.",
     "huntItems_one": "{{count}} worked solution",
@@ -110,7 +108,8 @@
     "detour": "Allowed – but now the equation is more complicated. Undo the step or carry on.",
     "solved": "Done! {{target}} stands alone on one side.",
     "undone": "Step undone.",
-    "badNumber": "That is not a number. Write e.g. 6, −2, 3/4 or 0.5."
+    "badNumber": "That is not a number. Write e.g. 6, −2, 3/4 or 0.5.",
+    "reset": "Back to the original formula. “Undo” brings your way back."
   },
   "why": {
     "add": "Adding the same on both sides keeps the balance level.",
@@ -132,6 +131,14 @@
     "divVariable": "Dividing by {{target}} is not allowed here: {{target}} could be 0, and you may not divide by 0. A solution could get lost.",
     "tooBig": "The numbers get too big. Try a different step.",
     "notApplicable": "This step does not fit here."
+  },
+  "refusedMove": {
+    "combine": "There is nothing to combine here: no side has like terms, such as 2x and 3x or two numbers.",
+    "expand": "There is no bracket to expand here.",
+    "factor": "You cannot factor out here: {{target}} would have to appear in at least two terms on one side.",
+    "sqrt": "Taking the root does not fit here: {{target}} could also be negative. Taking roots is for formulas in which every quantity is positive.",
+    "square": "Squaring does not fit here: it could add a wrong solution. Squaring is for formulas in which every quantity is positive.",
+    "swap": "You cannot swap sides here."
   },
   "hint": {
     "none": "I can't find a short way from here. Undo a step.",
@@ -172,7 +179,7 @@
     "operator": "Operation",
     "operand": "Use what?",
     "operandFor": "What to {{op}}?",
-    "moves": "More steps",
+    "moves": "Rearranging moves",
     "ownNumber": "Your own number",
     "ownNumberShort": "Number",
     "useNumber": "Use your own number",
@@ -186,7 +193,10 @@
     "done": "Solved! Next time try fewer steps or hints.",
     "next": "Next task",
     "toResults": "See results",
-    "simpleSteps": "Show simple in-between steps"
+    "simpleSteps": "Show simple in-between steps",
+    "reset": "Start over",
+    "resetTitle": "Back to the original formula",
+    "calcTitle": "Calculate on both sides"
   },
   "results": {
     "stamp": "Done!",
@@ -325,5 +335,29 @@
     "divideNotMultiply": "Dividing by a means a goes into the denominator. 2A = a·h becomes 2A/a = h, not 2A·a.",
     "fractionBracket": "The fraction bar covers the whole side: (s − s₀)/v. Without a common fraction bar or brackets only s₀ would be divided.",
     "rootSum": "The root of a sum is not the sum of the roots: √(a² + b²) is not a + b. Check: √(9 + 16) = 5, but 3 + 4 = 7."
+  },
+  "progress": {
+    "title": "Your progress",
+    "empty": "No stars yet. Play a level and you get a progress code.",
+    "summary": "{{stars}} of {{max}} stars · {{done}} of {{levels}} levels played",
+    "endless_one": "Endless mode record: {{count}} task solved",
+    "endless_other": "Endless mode record: {{count}} tasks solved",
+    "codeLabel": "Your progress code",
+    "codeSpoken": "Progress code: {{code}}",
+    "codeHelp": "Write the code in your exercise book or take a photo. Next time, type it in here and keep playing, even on another device. The code holds only your stars, no name.",
+    "copy": "Copy code",
+    "copied": "Copied.",
+    "copyFailed": "Copying did not work. Write the code down.",
+    "loadFirst": "Played before? Type in your progress code:",
+    "load": "Type in a code from another time:",
+    "loadButton": "Load",
+    "loaded": "Progress loaded: {{stars}} of {{max}} stars.",
+    "errors": {
+      "empty": "Type in a code first.",
+      "length": "A progress code has 12 characters, for example 1A2B-3C4D-5E6F.",
+      "symbol": "The code has a character that progress codes never use. Check it again.",
+      "check": "This code is not right. Maybe two characters are swapped or one was copied wrong.",
+      "version": "This code is from another version of Formula Balance and does not fit here."
+    }
   }
 }

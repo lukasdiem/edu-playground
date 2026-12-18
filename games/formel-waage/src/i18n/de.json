@@ -26,15 +26,13 @@
     "sharedLoaded": "„{{title}}“ ist geladen.",
     "endlessTitle": "Endlos üben",
     "endlessText": "Immer neue Aufgaben. Läuft es gut, wird es schwieriger; wenn nicht, wieder leichter.",
-    "endlessBest_one": "Dein Rekord in diesem Tab: {{count}} gelöste Aufgabe",
-    "endlessBest_other": "Dein Rekord in diesem Tab: {{count}} gelöste Aufgaben",
     "endlessEquations": "Mit Gleichungen starten",
     "endlessFormulas": "Mit Formeln starten",
     "customTitle": "Aufgaben von Lehrkräften",
     "customEmpty": "Noch keine. Öffne einen Link von deiner Lehrkraft oder erstelle selbst Aufgaben.",
     "create": "Aufgaben erstellen",
     "teacherHint": "Für Lehrkräfte: Gib eigene Gleichungen oder Formeln ein und teile sie als Link. Der Link enthält die Aufgaben selbst; nichts wird auf einen Server geladen.",
-    "sessionNote": "Fortschritt und Aufgaben bleiben nur in diesem Browser-Tab gespeichert. Schließt du ihn, ist alles weg. Es gibt keine Konten und keine Namen.",
+    "sessionNote": "Fortschritt und Aufgaben bleiben nur in diesem Browser-Tab gespeichert. Schließt du ihn, ist alles weg; mit deinem Fortschrittscode holst du deine Sterne zurück. Es gibt keine Konten und keine Namen.",
     "huntTitle": "Fehler finden",
     "huntText": "Hier hat jemand gerechnet und dabei genau einen typischen Fehler gemacht. Finde die erste falsche Zeile und stelle sie richtig.",
     "huntItems_one": "{{count}} Rechenweg",
@@ -110,7 +108,8 @@
     "detour": "Erlaubt – aber jetzt ist die Gleichung komplizierter. Mach den Schritt rückgängig oder rechne weiter.",
     "solved": "Geschafft! {{target}} steht allein auf einer Seite.",
     "undone": "Schritt rückgängig gemacht.",
-    "badNumber": "Das ist keine Zahl. Schreib z. B. 6, −2, 3/4 oder 0,5."
+    "badNumber": "Das ist keine Zahl. Schreib z. B. 6, −2, 3/4 oder 0,5.",
+    "reset": "Zurück zur Ausgangsformel. Mit „Rückgängig“ holst du deinen Weg wieder zurück."
   },
   "why": {
     "add": "Auf beiden Seiten dasselbe addieren hält die Waage im Gleichgewicht.",
@@ -132,6 +131,14 @@
     "divVariable": "Durch {{target}} dividieren ist hier nicht erlaubt: {{target}} könnte 0 sein, und durch 0 darf man nicht dividieren. Dabei kann eine Lösung verloren gehen.",
     "tooBig": "Die Zahlen werden zu groß. Mach den Schritt anders.",
     "notApplicable": "Dieser Schritt passt hier nicht."
+  },
+  "refusedMove": {
+    "combine": "Hier gibt es nichts zusammenzufassen: Auf keiner Seite stehen gleichartige Glieder, etwa 2x und 3x oder zwei Zahlen.",
+    "expand": "Hier gibt es keine Klammer, die man auflösen kann.",
+    "factor": "Herausheben geht hier nicht: {{target}} müsste auf einer Seite in mindestens zwei Gliedern stehen.",
+    "sqrt": "Wurzel ziehen passt hier nicht: {{target}} könnte auch negativ sein. Wurzel ziehen gibt es bei Formeln, in denen alle Größen positiv sind.",
+    "square": "Quadrieren passt hier nicht: Dabei könnte eine falsche Lösung dazukommen. Quadrieren gibt es bei Formeln, in denen alle Größen positiv sind.",
+    "swap": "Seiten tauschen geht hier nicht."
   },
   "hint": {
     "none": "Hier finde ich gerade keinen kurzen Weg. Mach einen Schritt rückgängig.",
@@ -172,7 +179,7 @@
     "operator": "Rechenart",
     "operand": "Womit rechnen?",
     "operandFor": "Womit {{op}}?",
-    "moves": "Weitere Umformungen",
+    "moves": "Umformungen",
     "ownNumber": "Eigene Zahl",
     "ownNumberShort": "Zahl",
     "useNumber": "Eigene Zahl verwenden",
@@ -186,7 +193,10 @@
     "done": "Gelöst! Versuch es beim nächsten Mal mit weniger Schritten oder Tipps.",
     "next": "Nächste Aufgabe",
     "toResults": "Zum Ergebnis",
-    "simpleSteps": "Einfache Zwischenschritte zeigen"
+    "simpleSteps": "Einfache Zwischenschritte zeigen",
+    "reset": "Zurücksetzen",
+    "resetTitle": "Zurück zur Ausgangsformel",
+    "calcTitle": "Auf beiden Seiten rechnen"
   },
   "results": {
     "stamp": "Geschafft!",
@@ -325,5 +335,29 @@
     "divideNotMultiply": "Durch a dividieren heißt: a kommt in den Nenner. Aus 2A = a·h wird 2A/a = h, nicht 2A·a.",
     "fractionBracket": "Der Bruchstrich gilt für die ganze Seite: (s − s₀)/v. Ohne gemeinsamen Bruchstrich oder Klammer würde nur s₀ dividiert.",
     "rootSum": "Die Wurzel aus einer Summe ist nicht die Summe der Wurzeln: √(a² + b²) ist nicht a + b. Probe: √(9 + 16) = 5, aber 3 + 4 = 7."
+  },
+  "progress": {
+    "title": "Dein Fortschritt",
+    "empty": "Noch keine Sterne. Spiel ein Level, dann bekommst du einen Fortschrittscode.",
+    "summary": "{{stars}} von {{max}} Sternen · {{done}} von {{levels}} Levels gespielt",
+    "endless_one": "Rekord im Endlos-Modus: {{count}} gelöste Aufgabe",
+    "endless_other": "Rekord im Endlos-Modus: {{count}} gelöste Aufgaben",
+    "codeLabel": "Dein Fortschrittscode",
+    "codeSpoken": "Fortschrittscode: {{code}}",
+    "codeHelp": "Schreib dir den Code ins Heft oder mach ein Foto. Beim nächsten Mal gibst du ihn hier ein und spielst weiter, auch auf einem anderen Gerät. Der Code enthält nur deine Sterne, keinen Namen.",
+    "copy": "Code kopieren",
+    "copied": "Kopiert.",
+    "copyFailed": "Kopieren ging nicht. Schreib den Code ab.",
+    "loadFirst": "Schon einmal gespielt? Gib deinen Fortschrittscode ein:",
+    "load": "Code von einem anderen Mal eingeben:",
+    "loadButton": "Laden",
+    "loaded": "Fortschritt geladen: {{stars}} von {{max}} Sternen.",
+    "errors": {
+      "empty": "Gib zuerst einen Code ein.",
+      "length": "Ein Fortschrittscode hat 12 Zeichen, zum Beispiel 1A2B-3C4D-5E6F.",
+      "symbol": "In dem Code ist ein Zeichen, das es in Fortschrittscodes nicht gibt. Prüf ihn noch einmal.",
+      "check": "Der Code stimmt nicht. Vielleicht ist ein Zeichen vertauscht oder falsch abgeschrieben.",
+      "version": "Dieser Code ist aus einer anderen Version der Formel-Waage und passt hier nicht."
+    }
   }
 }

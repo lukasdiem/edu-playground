@@ -29,6 +29,19 @@ The game applies each move to both sides, writes the line underneath in Austrian
   fraction, such as K/(1 + p/100) = K0, the game expands it with the common denominator, multiplies
   out, cancels and writes the clean result 100K/(100 + p) = K0 as the last line (no step).
 
+- **Controls in two fixed panels:** "Auf beiden Seiten rechnen" (+ − · : and the operand) and
+  "Umformungen" (Zusammenfassen, Klammer auflösen, Herausheben, Wurzel ziehen, Quadrieren, Seiten
+  tauschen). The moves are always shown in the same place, also where they do not fit: then Waagi
+  explains why (e.g. "x müsste auf einer Seite in mindestens zwei Gliedern stehen"). Such a try costs
+  no star. Students have to decide themselves when Herausheben is the right move.
+- **Zurücksetzen** brings back the original equation (steps start at 0; mistakes and hints stay
+  counted). "Rückgängig" right after it brings the old way back.
+- **Progress code (`src/logic/progress-code.ts`):** progress lives in `sessionStorage` only, so the
+  start screen and every result screen show a code like `3Y80-0000-1G08` with the best stars of every
+  level and the endless record. Typed in next time (also on another device), it merges with the tab's
+  progress. 12 symbols in Crockford base 32 with a check symbol; the level order is fixed and versioned
+  so old codes keep working. See decision 14 in `docs/ARCHITECTURE.md`.
+
 ## Levels and the AHS curriculum
 
 | Level | Content | AHS |

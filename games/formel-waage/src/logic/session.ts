@@ -31,6 +31,8 @@ export interface TaskState {
   /** Fewest moves needed from the start. */
   par: number;
   solved: boolean;
+  /** The lines before "start over", so that undo can bring them back. Cleared by the next move. */
+  resetFrom?: Line[];
 }
 
 export type Progress = 'closer' | 'same' | 'detour';
@@ -75,15 +77,35 @@ export function move(s: TaskState, op: Op): { state: TaskState; feedback: Feedba
   const d0 = distance(before, s.ctx);
   const d1 = solved ? 0 : distance(r.value, s.ctx);
   const progress: Progress = op.kind === 'swap' ? 'same' : d1 < d0 ? 'closer' : d1 === d0 ? 'same' : 'detour';
-  return { state: { ...s, lines, solved }, feedback: { kind: 'moved', op, progress, solved } };
+  const { resetFrom: _dropped, ...rest } = s;
+  return { state: { ...rest, lines, solved }, feedback: { kind: 'moved', op, progress, solved } };
 }
 
 export function undo(s: TaskState): TaskState {
-  if (s.lines.length < 2 || s.solved) return s;
+  if (s.solved) return s;
+  if (s.lines.length < 2) {
+    if (!s.resetFrom) return s;
+    const { resetFrom, ...rest } = s;
+    return { ...rest, lines: resetFrom };
+  }
   const lines = s.lines.slice(0, -1);
   const last = lines[lines.length - 1] as Line;
   lines[lines.length - 1] = { eq: last.eq };
   return { ...s, lines };
+}
+
+export function canUndo(s: TaskState): boolean {
+  return !s.solved && (s.lines.length > 1 || s.resetFrom !== undefined);
+}
+
+/**
+ * Start over from the original equation. Mistakes and hints stay counted (they belong to the task);
+ * the steps start from zero. Undo right after brings the old way back.
+ */
+export function reset(s: TaskState): TaskState {
+  if (s.lines.length < 2 || s.solved) return s;
+  const first = s.lines[0] as Line;
+  return { ...s, lines: [{ eq: first.eq }], resetFrom: s.lines };
 }
 
 /** The next move of a shortest way from here, or null if none is found. */
