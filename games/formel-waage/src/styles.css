@@ -199,6 +199,7 @@ h1:focus, h2:focus, main:focus, .board:focus { outline: none; }
   flex: 1 1 12rem; min-height: var(--kr-target); padding: 0 var(--kr-space-3); border: 0; border-radius: var(--kr-shape-sm);
   background: var(--kr-surface-container-lowest); color: var(--kr-on-surface); box-shadow: inset 0 0 0 1px var(--kr-outline); font: var(--kr-body-lg); font-family: var(--kr-font-mono); text-transform: uppercase;
 }
+.pcode__device { display: grid; gap: var(--kr-space-1); justify-items: start; padding-top: var(--kr-space-3); border-top: 1px solid var(--kr-outline-variant); }
 .pcode__input[aria-invalid='true'] { box-shadow: inset 0 0 0 2px var(--kr-error); }
 
 /* ---------- Waagi ---------- */

@@ -32,7 +32,7 @@
     "customEmpty": "None yet. Open a link from your teacher or create tasks yourself.",
     "create": "Create tasks",
     "teacherHint": "For teachers: enter your own equations or formulas and share them as a link. The link contains the tasks themselves; nothing is uploaded to a server.",
-    "sessionNote": "Progress and tasks are kept only in this browser tab. When you close it, everything is gone; your progress code brings your stars back. There are no accounts and no names.",
+    "sessionNote": "Progress and tasks are kept only in this browser tab, unless you turn on “Remember progress on this device”. Otherwise everything is gone when you close the tab; your progress code brings your stars back. There are no accounts and no names.",
     "huntTitle": "Spot the mistake",
     "huntText": "Someone solved these and made exactly one typical mistake. Find the first wrong line and set it right.",
     "huntItems_one": "{{count}} worked solution",
@@ -358,6 +358,11 @@
       "symbol": "The code has a character that progress codes never use. Check it again.",
       "check": "This code is not right. Maybe two characters are swapped or one was copied wrong.",
       "version": "This code is from another version of Formula Balance and does not fit here."
-    }
+    },
+    "device": "Remember progress on this device",
+    "deviceHelp": "Only turn this on if nobody else uses this device. Only your stars are kept, no name, and nothing is sent. Turning it off deletes them from this device.",
+    "deviceDelete": "Delete from this device",
+    "deviceOn": "Your progress is now remembered on this device.",
+    "deviceOff": "Your progress is deleted from this device. It stays in this tab until you close it."
   }
 }

@@ -32,7 +32,7 @@
     "customEmpty": "Noch keine. Öffne einen Link von deiner Lehrkraft oder erstelle selbst Aufgaben.",
     "create": "Aufgaben erstellen",
     "teacherHint": "Für Lehrkräfte: Gib eigene Gleichungen oder Formeln ein und teile sie als Link. Der Link enthält die Aufgaben selbst; nichts wird auf einen Server geladen.",
-    "sessionNote": "Fortschritt und Aufgaben bleiben nur in diesem Browser-Tab gespeichert. Schließt du ihn, ist alles weg; mit deinem Fortschrittscode holst du deine Sterne zurück. Es gibt keine Konten und keine Namen.",
+    "sessionNote": "Fortschritt und Aufgaben bleiben nur in diesem Browser-Tab gespeichert, außer du schaltest „Fortschritt auf diesem Gerät merken“ ein. Schließt du den Tab, ist sonst alles weg; mit deinem Fortschrittscode holst du deine Sterne zurück. Es gibt keine Konten und keine Namen.",
     "huntTitle": "Fehler finden",
     "huntText": "Hier hat jemand gerechnet und dabei genau einen typischen Fehler gemacht. Finde die erste falsche Zeile und stelle sie richtig.",
     "huntItems_one": "{{count}} Rechenweg",
@@ -358,6 +358,11 @@
       "symbol": "In dem Code ist ein Zeichen, das es in Fortschrittscodes nicht gibt. Prüf ihn noch einmal.",
       "check": "Der Code stimmt nicht. Vielleicht ist ein Zeichen vertauscht oder falsch abgeschrieben.",
       "version": "Dieser Code ist aus einer anderen Version der Formel-Waage und passt hier nicht."
-    }
+    },
+    "device": "Fortschritt auf diesem Gerät merken",
+    "deviceHelp": "Nur einschalten, wenn du dieses Gerät allein benutzt. Gespeichert werden nur deine Sterne, kein Name, und nichts wird verschickt. Ausschalten löscht sie wieder von diesem Gerät.",
+    "deviceDelete": "Von diesem Gerät löschen",
+    "deviceOn": "Dein Fortschritt wird jetzt auf diesem Gerät gemerkt.",
+    "deviceOff": "Dein Fortschritt ist von diesem Gerät gelöscht. In diesem Tab bleibt er, bis du ihn schließt."
   }
 }

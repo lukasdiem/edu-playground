@@ -45,6 +45,29 @@ export function progressCard(ctx: Ctx, o: ProgressCardOptions): HTMLElement {
         h('p', { class: 'muted small', text: t('progress.codeHelp') }),
       );
 
+  let remember: HTMLElement | null = null;
+  if (o.input) {
+    const switchId = `${o.headingId}-device`;
+    const on = ctx.rememberOnDevice();
+    const set = (value: boolean): void => {
+      ctx.setRememberOnDevice(value);
+      ctx.go({ name: 'start', notice: { kind: value ? 'success' : 'info', text: t(value ? 'progress.deviceOn' : 'progress.deviceOff') } });
+      document.getElementById(switchId)?.focus();
+    };
+    const box = h('input', {
+      class: 'switch__input',
+      attrs: { id: switchId, type: 'checkbox', role: 'switch', checked: on, 'aria-describedby': `${switchId}-help` },
+      on: { change: () => set(box.checked) },
+    });
+    remember = h(
+      'div',
+      { class: 'pcode__device' },
+      h('label', { class: 'switch' }, box, h('span', { text: t('progress.device') })),
+      h('p', { class: 'muted small', attrs: { id: `${switchId}-help` }, text: t('progress.deviceHelp') }),
+      on ? button({ variant: 'text', label: t('progress.deviceDelete'), icon: 'delete', onClick: () => set(false) }) : null,
+    );
+  }
+
   let form: HTMLElement | null = null;
   if (o.input) {
     const inputId = `${o.headingId}-input`;
@@ -96,5 +119,6 @@ export function progressCard(ctx: Ctx, o: ProgressCardOptions): HTMLElement {
     !empty && progress.endlessBest > 0 ? h('p', { class: 'muted', text: t('progress.endless', { count: progress.endlessBest }) }) : null,
     codeBlock,
     form,
+    remember,
   );
 }

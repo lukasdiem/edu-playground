@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { expectNoA11yViolations } from '@edu/test-utils/e2e';
-import { next, openLevel, step } from './helpers.ts';
+import { STORAGE_PREFIX, next, openLevel, step } from './helpers.ts';
 
 async function playPlusMinus(page: Page): Promise<void> {
   await openLevel(page, 'Plus und Minus');
@@ -65,6 +65,31 @@ test('a progress code brings the stars back in a new tab', async ({ page, browse
   await expect(fresh.locator('[data-level="plus-minus"]').getByRole('img', { name: /3 von 3 Sternen/ })).toBeVisible();
   await expect(fresh.locator('.pcode__value code')).toHaveText(code);
   await other.close();
+});
+
+test('"Fortschritt auf diesem Gerät merken" is off by default, keeps only progress, and deletes it when turned off', async ({ page, context }) => {
+  await page.goto('./');
+  const remember = page.getByRole('switch', { name: 'Fortschritt auf diesem Gerät merken' });
+  await expect(remember).not.toBeChecked();
+  await playPlusMinus(page);
+  expect(await page.evaluate(() => Object.keys(localStorage))).toEqual([]);
+
+  await page.getByRole('button', { name: 'Zu den Levels' }).click();
+  await remember.check();
+  await expect(page.getByRole('status').filter({ hasText: 'auf diesem Gerät gemerkt' })).toBeVisible();
+  await expect(remember).toBeFocused();
+  expect(await page.evaluate(() => Object.keys(localStorage))).toEqual([`${STORAGE_PREFIX}progress`]);
+  await expectNoA11yViolations(page);
+
+  // A new tab has an empty sessionStorage but the same device storage.
+  const tab = await context.newPage();
+  await tab.goto(page.url());
+  await expect(tab.locator('[data-level="plus-minus"]').getByRole('img', { name: /3 von 3 Sternen/ })).toBeVisible();
+  await expect(tab.getByRole('switch', { name: 'Fortschritt auf diesem Gerät merken' })).toBeChecked();
+  await tab.getByRole('button', { name: 'Von diesem Gerät löschen' }).click();
+  await expect(tab.getByRole('switch', { name: 'Fortschritt auf diesem Gerät merken' })).not.toBeChecked();
+  expect(await tab.evaluate(() => Object.keys(localStorage))).toEqual([]);
+  await tab.close();
 });
 
 test('a wrong progress code is explained', async ({ page }) => {

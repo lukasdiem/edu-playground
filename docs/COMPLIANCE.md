@@ -10,7 +10,7 @@ the school's data protection officer.
 |---|---|---|
 | Data protection | DSGVO (EU GDPR) + Datenschutzgesetz (DSG) | Data minimisation (Art. 5), privacy by design and by default (Art. 25). Best: process no personal data at all. |
 | Children's consent | § 4 Abs. 4 DSG | Consent-based processing for under-14s needs a guardian's consent. We avoid the problem by not processing personal data. |
-| Storage on the device | § 165 Abs. 3 TKG 2021 (ePrivacy) | Writing to the browser (`sessionStorage`, cookies, …) is allowed without consent only when strictly necessary for a service the user asked for. Game state during play qualifies; analytics would not. |
+| Storage on the device | § 165 Abs. 3 TKG 2021 (ePrivacy) | Writing to the browser (`sessionStorage`, cookies, …) is allowed without consent only when strictly necessary for a service the user asked for. Game state during play qualifies, and so does progress on the device after the student turned on a switch for it; analytics would not. |
 | Imprint | § 5 ECG, § 25 MedienG | The portal needs an Impressum / Offenlegung page. |
 | Third-party resources | DSGVO, Austrian warning-letter wave 2022 on remote Google Fonts | Loading fonts, scripts or images from other servers sends the visitor's IP address there. All assets are self-hosted. |
 | Accessibility | Web-Zugänglichkeits-Gesetz (public bodies), Barrierefreiheitsgesetz, EN 301 549 | Schools may only use accessible tools. We target WCAG 2.2 AA. |
@@ -21,6 +21,8 @@ the school's data protection officer.
 1. **No personal data.** No names, e-mail, age, class, photos, voice or free-text that could identify a
    student. If a game asks for a nickname for fun, keep it in memory or `sessionStorage` only.
 2. **`sessionStorage` only**, through `packages/storage`. Store the minimum: progress and settings.
+   The one exception is progress kept on the device after an opt-in switch (see "Progress on the
+   device" below).
 3. **No third-party requests at runtime.** A Playwright test fails the build if any request leaves the
    site's origin.
 4. **No analytics, tracking pixels, fingerprinting or error reporting services.**
@@ -62,6 +64,27 @@ game that has progress (levels, stars, records) therefore offers a **progress co
 
 The code is not stored anywhere by us, nothing is sent, and it works on shared school devices, where
 storage on the device would mix up students' results.
+
+## Progress on the device (opt-in)
+
+Students who use their own device may want progress to survive closing the browser. A game may offer
+this, like `formel-waage` (decision 15):
+
+- **A switch, off by default:** "Fortschritt auf diesem Gerät merken" / "Remember progress on this
+  device", with a short text: turn it on only if nobody else uses the device; only stars are kept, no
+  name; nothing is sent; turning it off deletes them. A "Von diesem Gerät löschen" button while it is on.
+- **Only game progress** (the same data as the progress code) in `localStorage` through
+  `deviceBackend()` from `packages/storage`, under the game's prefix. Never settings that identify
+  anyone, free text, ids or time stamps. The saved progress itself is the opt-in flag, so turning it
+  off leaves nothing behind.
+- **Declared** as `progress:device-opt-in` in the manifest; the portal's Datenschutz page and info
+  sheet show it automatically.
+- **Why no cookie banner:** § 165 Abs. 3 TKG 2021 (Art. 5(3) ePrivacy) covers every kind of storage on
+  the device, `localStorage` included (EDPB Guidelines 2/2023), but allows it without consent when it is
+  strictly necessary for a service the user explicitly asked for. Turning on the switch is that request.
+  There are no analytics, ads or tracking, so nothing else would need consent.
+- **Tests:** off by default and `localStorage` stays empty; on writes only the declared key; a new tab
+  reads it; turning it off deletes it.
 
 ## Pages the portal must have
 
