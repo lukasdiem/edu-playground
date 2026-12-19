@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { expectLinkPreview, expectNoA11yViolations, expectOnlyDeclaredStorage, trackForeignRequests, waitForServiceWorker } from '@edu/test-utils/e2e';
+import { expectColorModeSwitch, expectLinkPreview, expectNoA11yViolations, expectOnlyDeclaredStorage, trackForeignRequests, waitForServiceWorker } from '@edu/test-utils/e2e';
 
 const card = (page: Page, id: string) => page.locator(`[data-entry="${id}"]`);
 
@@ -114,6 +114,16 @@ test.describe('portal', () => {
     await page.goto('./?lang=en');
     await expect(page).toHaveURL(/\/edu-playground\/en\/\?lang=en$/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pick a game.');
+  });
+
+  test('the color mode switch offers system, light, dark and high contrast, kept for the tab', async ({ page }) => {
+    await page.goto('./');
+    await expectColorModeSwitch(page);
+  });
+
+  test('the color mode switch is in English on the English page', async ({ page }) => {
+    await page.goto('./en/');
+    await expectColorModeSwitch(page, { button: /^Colour mode/, light: 'Light', dark: 'Dark', contrast: 'High contrast', auto: 'Same as device' });
   });
 
   test('privacy page lists what each game stores, generated from the manifests', async ({ page }) => {

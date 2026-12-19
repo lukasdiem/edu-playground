@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { expectColorModeSwitch } from '@edu/test-utils/e2e';
 import { activeCard, playLevel, solveNext, wrongIndex } from './helpers.ts';
 
 test.describe('start screen', () => {
@@ -137,4 +138,17 @@ test.describe('keyboard', () => {
     await page.keyboard.press('p');
     await expect(page.getByRole('heading', { name: 'Pause' })).toBeHidden();
   });
+});
+
+test('the color mode switch offers system, light, dark and high contrast, kept for the tab', async ({ page }) => {
+  await page.goto('./');
+  await expectColorModeSwitch(page);
+});
+
+test('a color mode chosen in the catalog applies in the game from the first paint', async ({ page }) => {
+  // The catalog and the games share the tab's sessionStorage (same origin), see @edu/theme.
+  await page.addInitScript(() => sessionStorage.setItem('edu:ui:v1:theme', '"contrast"'));
+  await page.goto('./');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'contrast');
+  await expect(page.getByRole('button', { name: 'Farbmodus: Hoher Kontrast' })).toBeVisible();
 });

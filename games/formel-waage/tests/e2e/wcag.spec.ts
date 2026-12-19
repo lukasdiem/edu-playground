@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { expectAccessibleScreen } from '@edu/test-utils/e2e';
 import { next, openLevel, step } from './helpers.ts';
 
-// Every screen of the game against WCAG 2.2 AA: axe (light and dark), keyboard, reflow, text spacing
+// Every screen of the game against WCAG 2.2 AA: axe (light, dark and high contrast), keyboard, reflow, text spacing
 // and reduced motion. Findings fail unless docs/accessibility/formel-waage.md accepts them.
 
 async function openEditor(page: Page): Promise<void> {

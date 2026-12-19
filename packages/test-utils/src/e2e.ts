@@ -1,5 +1,6 @@
 /** Shared Playwright helpers. Import from `@edu/test-utils/e2e`. */
 export { expectAccessibleScreen, expectCalmMotion, expectKeyboardOperable, expectNoA11yViolations, expectReflow, settle } from './a11y.ts';
+export { expectColorModeSwitch, GERMAN_COLOR_MODES, type ColorModeNames } from './theme.ts';
 import { expect, type BrowserContext, type Page } from '@playwright/test';
 
 /** Records every request that leaves the page's origin. Call before navigating. */

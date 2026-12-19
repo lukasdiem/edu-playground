@@ -203,7 +203,7 @@ export async function settle(page: Page): Promise<void> {
 }
 
 /**
- * Every automated WCAG check on the current screen: axe in light and dark mode, keyboard, reflow and
+ * Every automated WCAG check on the current screen: axe in light, dark and high-contrast mode, keyboard, reflow and
  * text spacing, reduced motion. Use it once for each state of a game (menu, dialog, play, results, …).
  */
 export async function expectAccessibleScreen(page: Page, options: { keyboard?: boolean; reflow?: boolean } = {}): Promise<void> {
@@ -214,6 +214,21 @@ export async function expectAccessibleScreen(page: Page, options: { keyboard?: b
     await expectNoA11yViolations(page);
   }
   await page.emulateMedia({ colorScheme: null });
+  // High-contrast mode (data-theme="contrast", set by @edu/theme's switch), then back to what it was.
+  const before = await page.evaluate(() => {
+    const was = document.documentElement.dataset['theme'] ?? null;
+    document.documentElement.dataset['theme'] = 'contrast';
+    return was;
+  });
+  try {
+    await settle(page);
+    await expectNoA11yViolations(page);
+  } finally {
+    await page.evaluate((was) => {
+      if (was === null) delete document.documentElement.dataset['theme'];
+      else document.documentElement.dataset['theme'] = was;
+    }, before);
+  }
   await expectCalmMotion(page);
   if (options.keyboard !== false) await expectKeyboardOperable(page);
   if (options.reflow !== false) await expectReflow(page);

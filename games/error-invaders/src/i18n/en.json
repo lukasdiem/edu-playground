@@ -7,7 +7,15 @@
     "back": "All games",
     "language": "Language",
     "fullscreenOn": "Fullscreen",
-    "fullscreenOff": "Exit fullscreen"
+    "fullscreenOff": "Exit fullscreen",
+    "colorMode": "Colour mode",
+    "colorModeButton": "Colour mode: {{mode}}",
+    "colorModes": {
+      "auto": "Same as device",
+      "light": "Light",
+      "dark": "Dark",
+      "contrast": "High contrast"
+    }
   },
   "start": {
     "eyebrow": "Spanish · Spot the mistake",

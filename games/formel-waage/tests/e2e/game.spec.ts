@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { expectColorModeSwitch } from '@edu/test-utils/e2e';
 import { next, openLevel, step } from './helpers.ts';
 
 test('start screen shows the levels, endless mode and the teacher entry', async ({ page }) => {
@@ -187,4 +188,17 @@ test('a double fraction at the end is resolved in its own lines, even with simpl
   await expect(page.locator('.line--interim')).toHaveCount(2);
   await expect(page.locator('.line--current .m-eq')).toHaveAttribute('aria-label', 'Bruch: 100 mal K durch (100 plus p) ist gleich K 0');
   await expect(page.getByText('2 Schritte gemacht')).toBeVisible();
+});
+
+test('the color mode switch offers system, light, dark and high contrast, kept for the tab', async ({ page }) => {
+  await page.goto('./');
+  await expectColorModeSwitch(page);
+});
+
+test('a color mode chosen in the catalog applies in the game from the first paint', async ({ page }) => {
+  // The catalog and the games share the tab's sessionStorage (same origin), see @edu/theme.
+  await page.addInitScript(() => sessionStorage.setItem('edu:ui:v1:theme', '"contrast"'));
+  await page.goto('./');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'contrast');
+  await expect(page.getByRole('button', { name: 'Farbmodus: Hoher Kontrast' })).toBeVisible();
 });

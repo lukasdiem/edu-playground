@@ -19,6 +19,7 @@
     "@edu/pwa": "workspace:*",
     "@edu/share": "workspace:*",
     "@edu/storage": "workspace:*",
+    "@edu/theme": "workspace:*",
     "i18next": "27.2.11"
   },
   "devDependencies": {

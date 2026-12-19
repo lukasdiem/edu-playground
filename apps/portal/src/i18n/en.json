@@ -18,6 +18,16 @@
   "lang": {
     "label": "Language"
   },
+  "theme": {
+    "label": "Colour mode",
+    "button": "Colour mode: {{mode}}",
+    "modes": {
+      "auto": "Same as device",
+      "light": "Light",
+      "dark": "Dark",
+      "contrast": "High contrast"
+    }
+  },
   "hero": {
     "kicker": "Learning games from primary to upper secondary",
     "title": "Pick a game.",
@@ -107,6 +117,7 @@
     "storedTitle": "What is kept in the browser",
     "stored": "Some games remember your progress so it survives a reload. It lives only in this browser tab's session storage and is gone as soon as you close the tab. The list below is generated from what the games themselves declare.",
     "storedNothing": "stores nothing",
+    "colorMode": "If you pick a colour mode at the top (light, dark or high contrast), the same session storage keeps that choice too, so it applies in the games. It is also gone as soon as you close the tab.",
     "offlineTitle": "Playing offline",
     "offline": "So that games also run without the internet, the browser keeps the program files (pages, images, fonts) in a cache. It never contains results or anything you typed. You can clear it in your browser settings under \"site data\".",
     "teacherTitle": "Tasks from teachers",

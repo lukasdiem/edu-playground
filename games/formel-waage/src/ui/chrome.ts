@@ -1,6 +1,7 @@
-/** Top app bar: back to the catalog, title, DE/EN switch, fullscreen toggle. */
+/** Top app bar: back to the catalog, title, DE/EN switch, color mode, fullscreen toggle. */
 import { canFullscreen, isFullscreen, onFullscreenChange, toggleFullscreen } from '@edu/game-sdk';
 import { LOCALES, type Locale } from '@edu/i18n';
+import { createThemeSwitch } from '@edu/theme/switch';
 import type { TFunction } from 'i18next';
 import { h, icon } from './dom.ts';
 
@@ -37,6 +38,14 @@ export function renderChrome(o: ChromeOptions): { el: HTMLElement; destroy(): vo
     fsButton.setAttribute('title', fsLabel());
   });
 
+  const theme = createThemeSwitch({
+    texts: {
+      label: t('chrome.colorMode'),
+      button: t('chrome.colorModeButton', { mode: '{mode}' }),
+      modes: { auto: t('chrome.colorModes.auto'), light: t('chrome.colorModes.light'), dark: t('chrome.colorModes.dark'), contrast: t('chrome.colorModes.contrast') },
+    },
+  });
+
   const el = h(
     'header',
     { class: 'topbar' },
@@ -46,8 +55,14 @@ export function renderChrome(o: ChromeOptions): { el: HTMLElement; destroy(): vo
       // The catalog lives two levels up (dist/games/<id>/ → dist/). Relative, so the Pages base path works.
       h('a', { class: 'topbar__back', attrs: { href: `../../?lang=${o.lng}` } }, icon('arrow_back'), h('span', { text: t('chrome.back') })),
       h('span', { class: 'topbar__title', text: t('start.title') }),
-      h('div', { class: 'topbar__actions' }, langs, canFullscreen() ? fsButton : null),
+      h('div', { class: 'topbar__actions' }, langs, theme.el, canFullscreen() ? fsButton : null),
     ),
   );
-  return { el, destroy: stop };
+  return {
+    el,
+    destroy: () => {
+      stop();
+      theme.destroy();
+    },
+  };
 }

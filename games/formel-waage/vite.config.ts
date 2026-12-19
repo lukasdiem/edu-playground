@@ -1,6 +1,7 @@
 import { eduPwa } from '@edu/pwa/vite';
 import { manifestShareMeta } from '@edu/share/meta';
 import { eduShareMeta } from '@edu/share/vite';
+import { eduTheme } from '@edu/theme/vite';
 import manifest from './game.manifest.ts';
 import { defineConfig, type Plugin } from 'vitest/config';
 
@@ -25,6 +26,7 @@ export default defineConfig({
     katexWoff2Only(),
     eduPwa({ id: 'formel-waage' }),
     eduShareMeta(manifestShareMeta(manifest)),
+    eduTheme(),
   ],
   test: { include: ['tests/unit/**/*.test.ts'] },
 });

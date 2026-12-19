@@ -7,7 +7,7 @@ const parsed = parseSentence('Yo [soy|estoy] cansado.');
 if (!parsed.ok) throw new Error('test sentence');
 const mine = [parsed.value];
 
-// Every screen of the game against WCAG 2.2 AA: axe (light and dark), keyboard, reflow, text spacing
+// Every screen of the game against WCAG 2.2 AA: axe (light, dark and high contrast), keyboard, reflow, text spacing
 // and reduced motion. Findings fail unless docs/accessibility/error-invaders.md accepts them.
 
 async function openEditor(page: Page): Promise<void> {
