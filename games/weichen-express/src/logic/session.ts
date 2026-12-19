@@ -58,6 +58,8 @@ export interface SessionOptions {
   seed: number;
   /** Picks one of the networks for this number of stations (e.g. the count of timetables played). */
   variant: number;
+  /** Forms that needed practice last time; they come back in this timetable. */
+  carry?: readonly Group[];
 }
 
 export function createSession(o: SessionOptions): Session {
@@ -79,7 +81,7 @@ export function createSession(o: SessionOptions): Session {
     region: regionFor(o.skill.lang),
     layout,
     engine: createEngine(layout, switches),
-    tt: createTimetable(topic, stations),
+    tt: createTimetable(topic, stations, undefined, o.carry),
     rng,
     labels: [],
     pending: [],

@@ -29,10 +29,30 @@ export interface Timetable {
   deliveries: Delivery[];
   recentFamilies: string[];
   recentKeys: string[];
+  /** Forms that needed practice in the timetable before ("Freie Fahrt"): mixed in between new groups. */
+  carry: Group[];
 }
 
-export function createTimetable(topic: Topic, stations: number, planned = TIMETABLE_TRAINS): Timetable {
-  return { topic, stations: Math.min(stations, topic.maxStations), planned, groups: [], repeats: [], deliveries: [], recentFamilies: [], recentKeys: [] };
+/** At most this many forms come back from the timetable before. */
+export const MAX_CARRY = 3;
+
+export function createTimetable(topic: Topic, stations: number, planned = TIMETABLE_TRAINS, carry: readonly Group[] = []): Timetable {
+  const n = Math.min(stations, topic.maxStations);
+  const fitting = carry.flatMap((g) => fitLabels(g, n)).slice(0, MAX_CARRY);
+  return { topic, stations: n, planned, groups: [], repeats: [], deliveries: [], recentFamilies: [], recentKeys: [], carry: fitting };
+}
+
+/**
+ * A carried group keeps its signs if the network has as many stations; with fewer stations some wrong
+ * signs are left out (never the answers). With more stations it cannot be asked fairly and is dropped.
+ */
+function fitLabels(g: Group, stations: number): Group[] {
+  if (g.labels.length === stations) return [g];
+  if (g.labels.length < stations) return [];
+  const answers = new Set(g.tasks.map((t) => t.answer));
+  if (answers.size > stations) return [];
+  const keep = new Set([...answers, ...g.labels.filter((l) => !answers.has(l)).slice(0, stations - answers.size)]);
+  return [{ ...g, labels: g.labels.filter((l) => keep.has(l)) }];
 }
 
 export function tasksHandedOut(tt: Timetable): number {
@@ -42,6 +62,14 @@ export function tasksHandedOut(tt: Timetable): number {
 /** The next group, or null when the timetable is complete. */
 export function nextGroup(tt: Timetable, level: number, rng: Rng): Group | null {
   const left = tt.planned - tasksHandedOut(tt);
+  // Every second group is a form from last time, while there are any.
+  if (left > 0 && tt.carry.length > 0 && tt.groups.length % 2 === 1) {
+    const carried = tt.carry.shift() as Group;
+    const group: Group = { ...carried, tasks: carried.tasks.slice(0, left) };
+    tt.groups.push(group);
+    tt.recentKeys.push(...group.tasks.map((t) => t.key));
+    return group;
+  }
   if (left > 0) {
     const avoid = new Set([...tt.recentFamilies.slice(-3), ...tt.recentKeys.slice(-12)]);
     const g = tt.topic.group(level, tt.stations, rng, avoid);
@@ -75,6 +103,8 @@ export interface Summary {
   solid: Task[];
   /** Forms that needed a second try or were missed at least once. */
   practise: Task[];
+  /** The practise forms with the signs they were asked with, to come back in the next timetable. */
+  again: Group[];
 }
 
 export function summarize(tt: Timetable): Summary {
@@ -89,5 +119,11 @@ export function summarize(tt: Timetable): Summary {
     firstTry: tt.deliveries.filter((d) => d.result === 'first').length,
     solid: entries.filter((e) => e.ok).map((e) => e.task),
     practise: entries.filter((e) => !e.ok).map((e) => e.task),
+    again: entries
+      .filter((e) => !e.ok)
+      .flatMap((e) => {
+        const d = tt.deliveries.find((x) => x.task.key === e.task.key);
+        return d ? [{ family: `again:${e.task.key}`, labels: d.labels, tasks: [e.task] }] : [];
+      }),
   };
 }

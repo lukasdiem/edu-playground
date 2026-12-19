@@ -1,13 +1,13 @@
 import type { Locale } from '@edu/i18n';
 import type { TFunction } from 'i18next';
-import type { TopicId } from '../logic/content/index.ts';
+import type { Group, TopicId } from '../logic/content/index.ts';
 import type { ProgressMap, Settings, TopicProgress } from '../logic/progress.ts';
 import type { Summary } from '../logic/timetable.ts';
 import type { Session } from '../logic/session.ts';
 
 export type Screen =
   | { name: 'start'; notice?: string }
-  | { name: 'play'; topic: TopicId; session?: Session }
+  | { name: 'play'; topic: TopicId; session?: Session; carry?: readonly Group[] }
   | { name: 'results'; topic: TopicId; summary: Summary; progress: TopicProgress };
 
 export interface Ctx {

@@ -42,7 +42,7 @@ export function renderResults(ctx: Ctx, screen: Extract<Screen, { name: 'results
       h(
         'div',
         { class: 'row' },
-        button({ variant: 'play', label: t('results.continue'), icon: 'arrow_forward', onClick: () => ctx.go({ name: 'play', topic }) }),
+        button({ variant: 'play', label: t('results.continue'), icon: 'arrow_forward', onClick: () => ctx.go({ name: 'play', topic, carry: summary.again }) }),
         button({ variant: 'text', label: t('results.leave'), icon: 'arrow_back', onClick: () => ctx.go({ name: 'start' }) }),
       ),
       h('p', { class: 'muted small', text: t('results.note') }),

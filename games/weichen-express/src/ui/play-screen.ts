@@ -55,6 +55,7 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
       orientation: currentOrientation(),
       seed: newSeed(),
       variant: progress?.timetables ?? 0,
+      ...(screen.carry ? { carry: screen.carry } : {}),
     });
   }
   const s: Session = screen.session;
