@@ -1,15 +1,22 @@
 import { articulos } from './articulos.ts';
 import { presente } from './presente.ts';
+import { satzbau } from './satzbau.ts';
 import { serEstarHay } from './ser-estar-hay.ts';
 import type { Topic, TopicId } from './types.ts';
 
+/** Topics played by routing trains to stations. */
 export const TOPICS: readonly Topic[] = [presente, serEstarHay, articulos];
-export const TOPIC_IDS: readonly TopicId[] = TOPICS.map((t) => t.id);
+/** Every topic on the start screen; "satzbau" is played by coupling wagons (see logic/coupling.ts). */
+export const TOPIC_IDS: readonly TopicId[] = [...TOPICS.map((t) => t.id), satzbau.id];
 
 export function topicById(id: TopicId): Topic {
-  const t = TOPICS.find((x) => x.id === id);
+  const t = [...TOPICS, satzbau].find((x) => x.id === id);
   if (!t) throw new Error(`unknown topic ${id}`);
   return t;
+}
+
+export function isCouplingTopic(id: TopicId): boolean {
+  return id === satzbau.id;
 }
 
 export * from './types.ts';

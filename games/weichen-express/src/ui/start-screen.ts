@@ -1,6 +1,6 @@
 /** Title screen: pitch, a picture of the line, the three topics and the two settings. */
 import { regionFor } from '../logic/adaptive.ts';
-import { TOPIC_IDS, type TopicId } from '../logic/content/index.ts';
+import { isCouplingTopic, TOPIC_IDS, type TopicId } from '../logic/content/index.ts';
 import { addTrain, createEngine, step } from '../logic/engine.ts';
 import { layoutsWith } from '../logic/layouts.ts';
 import { START_LEVELS } from '../logic/progress.ts';
@@ -28,6 +28,8 @@ export function renderStart(ctx: Ctx, notice?: string): View {
     const p = progress[id];
     const level = p?.lang ?? ctx.settings.startLevel;
     const title = t(`topic.${id}.title`);
+    // Coupling wagons (word order) unlocks from level 3, as planned in the concept.
+    const locked = isCouplingTopic(id) && !p && ctx.settings.startLevel < 3 && !Object.values(progress).some((x) => (x?.lang ?? 0) >= 3);
     return h(
       'li',
       { class: 'topic heft', attrs: { 'data-topic': id } },
@@ -37,10 +39,19 @@ export function renderStart(ctx: Ctx, notice?: string): View {
       h(
         'p',
         { class: 'topic__meta' },
-        h('span', { class: 'badge', text: t('start.level', { level }) }),
+        h('span', { class: 'badge', text: locked ? t('coupling.lockedBadge') : t('start.level', { level }) }),
         p ? h('span', { class: 'muted small', text: t('start.timetables', { count: p.timetables }) }) : null,
       ),
-      button({ variant: 'play', label: t('start.play'), icon: 'play_arrow', onClick: () => play(id), attrs: { 'aria-label': t('start.playTopic', { title }) } }),
+      locked
+        ? h('p', { class: 'topic__locked muted small', attrs: { id: `locked-${id}` } }, icon('lock'), h('span', { text: t('coupling.locked') }))
+        : null,
+      button({
+        variant: 'play',
+        label: t('start.play'),
+        icon: 'play_arrow',
+        onClick: () => play(id),
+        attrs: { 'aria-label': t('start.playTopic', { title }), disabled: locked, ...(locked ? { 'aria-describedby': `locked-${id}` } : {}) },
+      }),
     );
   };
 

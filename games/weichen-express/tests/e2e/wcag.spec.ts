@@ -42,6 +42,17 @@ test('in game, line with a crossing, a train held', async ({ page }) => {
   await expectAccessibleScreen(page);
 });
 
+test('shunting yard, two wagons coupled', async ({ page }) => {
+  await page.goto('./');
+  await page.getByText('Kenne die Basics').click();
+  await page.getByRole('button', { name: /Satzbau.*losfahren/ }).click();
+  const wagons = page.locator('button.wagon:not(.is-coupled)');
+  await wagons.first().click();
+  await wagons.first().click();
+  await page.waitForTimeout(600);
+  await expectAccessibleScreen(page);
+});
+
 test('pause dialog', async ({ page }) => {
   await page.goto('./');
   await playCalm(page);

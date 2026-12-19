@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createSkill } from '../../src/logic/adaptive.ts';
-import { TOPIC_IDS, topicById } from '../../src/logic/content/index.ts';
+import { TOPICS, topicById } from '../../src/logic/content/index.ts';
 import { poseAt } from '../../src/logic/geometry.ts';
 import { LAYOUTS } from '../../src/logic/layouts.ts';
 import { settingFor, switchesOf, type SwitchStates } from '../../src/logic/network.ts';
@@ -11,7 +11,8 @@ import { createSession, departNow, stationFor, tick, toggleSwitch, waitingTrain 
 // switch positions may let a student get trains right without reading them.
 
 describe('no patterns in the order of the answers', () => {
-  for (const id of TOPIC_IDS) {
+  // Only the routing topics: in the shunting yard (satzbau) every sentence is a train of its own.
+  for (const id of TOPICS.map((t) => t.id)) {
     it(`${id}: with two stations the same sign also comes twice in a row`, () => {
       const topic = topicById(id);
       const rng = createRng(11);

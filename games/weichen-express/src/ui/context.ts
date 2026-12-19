@@ -4,10 +4,11 @@ import type { Group, TopicId } from '../logic/content/index.ts';
 import type { ProgressMap, Settings, TopicProgress } from '../logic/progress.ts';
 import type { Summary } from '../logic/timetable.ts';
 import type { Session } from '../logic/session.ts';
+import type { CouplingSession } from '../logic/coupling.ts';
 
 export type Screen =
   | { name: 'start'; notice?: string }
-  | { name: 'play'; topic: TopicId; session?: Session; carry?: readonly Group[] }
+  | { name: 'play'; topic: TopicId; session?: Session; yard?: CouplingSession; carry?: readonly Group[] }
   | { name: 'results'; topic: TopicId; summary: Summary; progress: TopicProgress };
 
 export interface Ctx {

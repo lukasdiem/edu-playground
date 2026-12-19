@@ -51,6 +51,10 @@
     "articulos": {
       "title": "Articles: el, la, los, las",
       "example": "___ problema → el"
+    },
+    "satzbau": {
+      "title": "Word order: couple the wagons",
+      "example": "mañana · voy · a Madrid → Mañana voy a Madrid."
     }
   },
   "region": {
@@ -85,7 +89,8 @@
     "hold": "Stop train {{n}}",
     "go": "Let train {{n}} go on",
     "holding": "Train {{n}} is stopped.",
-    "going": "Train {{n}} goes on."
+    "going": "Train {{n}} goes on.",
+    "next": "Next"
   },
   "person": {
     "yo": "I",
@@ -142,6 +147,18 @@
       "exception-fem": "An exception to remember: la {{noun}}",
       "exception-masc": "An exception to remember: el {{noun}}",
       "ending-e": "No rule for -e, learn the word with its article: {{article}} {{noun}}"
+    },
+    "order": {
+      "svo": "Usually first who does something, then the verb, then the rest: {{sentence}}",
+      "adjective": "Colours and most adjectives come after the noun: {{sentence}}",
+      "negation": "no comes right before the verb: {{sentence}}",
+      "question": "The question word comes first, then the verb: {{sentence}}",
+      "irA": "ir a + infinitive: first the form of ir, then a, then the infinitive: {{sentence}}",
+      "time": "Time phrases go at the start or at the end of the sentence: {{sentence}}",
+      "gustar": "With gustar the pronoun comes before the verb; what is liked comes after it: {{sentence}}",
+      "pronoun": "Object pronouns (lo, la, me, te …) come before the conjugated verb, no comes before them: {{sentence}}",
+      "reflexive": "The reflexive pronoun (me, te, se …) comes before the verb: {{sentence}}",
+      "double": "Two pronouns: first the indirect, then the direct one, both before the verb; le + lo becomes se lo: {{sentence}}"
     }
   },
   "results": {
@@ -180,5 +197,66 @@
   "festival": {
     "navidad": "Navidad",
     "muertos": "Día de Muertos"
+  },
+  "satzbau": {
+    "ana-manzana": "Ana is eating an apple.",
+    "hermano-perro": "My brother has a dog.",
+    "ella-libro": "She is reading a book.",
+    "vivimos-madrid": "We live in Madrid.",
+    "casa-blanca": "I have a white house.",
+    "coche-rojo": "It is a red car.",
+    "gato-negro": "Luis has a black cat.",
+    "no-frances": "I do not speak French.",
+    "no-carne": "Pablo does not eat meat.",
+    "no-tele": "My parents do not watch TV.",
+    "donde-vives": "Where do you live?",
+    "que-haces": "What are you doing today?",
+    "cuando-empieza": "When does the lesson start?",
+    "voy-comer": "I am going to eat pizza.",
+    "vamos-pelicula": "We are going to watch a film.",
+    "manana-madrid": "Tomorrow I am going to Madrid.",
+    "sabados-futbol": "On Saturdays I play football.",
+    "verano-playa": "In summer we go to the beach.",
+    "gusta-chocolate": "I like chocolate.",
+    "gustan-flores": "My mother likes the flowers.",
+    "gustan-perros": "We like dogs.",
+    "no-gusta-cafe": "I do not like coffee.",
+    "lo-compro": "I will buy it tomorrow.",
+    "la-veo": "I see her at school.",
+    "no-lo-se": "I do not know.",
+    "te-llamo": "I will call you this afternoon.",
+    "me-levanto": "I get up at seven.",
+    "se-ducha": "My sister showers in the evening.",
+    "como-te-llamas": "What is your name?",
+    "se-lo-doy": "I give it to Marta.",
+    "no-se-lo-digo": "I do not tell anyone.",
+    "me-lo-prestas": "Will you lend it to me tomorrow?",
+    "abuela-explica": "My grandma always explains it to me.",
+    "ayer-no-la-vi": "Yesterday I did not see her in class.",
+    "nos-lo-cuenta": "The teacher tells us again."
+  },
+  "coupling": {
+    "title": "Shunting yard",
+    "yard": "Sidings: tap to couple",
+    "train": "Your train: tap to uncouple",
+    "engine": "Engine",
+    "task": "Build the sentence:",
+    "status": "Sentence {{n}} of {{total}}",
+    "depart": "Depart",
+    "couple": "Couple {{word}}",
+    "uncouple": "Uncouple {{word}}",
+    "ready": "Tap the wagons in the right order. The engine pushes them from left to right. Then “Depart”.",
+    "needed_one": "Couple {{count}} more wagon.",
+    "needed_other": "Couple {{count}} more wagons.",
+    "coupled": "{{word}} coupled. Train: {{train}}",
+    "uncoupled": "{{word}} uncoupled.",
+    "correct": "Built right!",
+    "correctSecond": "Done on the second try!",
+    "wrong": "The order is not right yet. From the marked wagon on, everything is back on the sidings.",
+    "missed": "This is how it goes:",
+    "decoy": "One wagon does not belong in this sentence.",
+    "locked": "Unlocks as soon as you reach level 3 in a topic, or choose a higher starting point above.",
+    "lockedBadge": "from level 3",
+    "readyPortrait": "Tap the wagons in the right order. The engine pushes them from top to bottom. Then “Depart”."
   }
 }

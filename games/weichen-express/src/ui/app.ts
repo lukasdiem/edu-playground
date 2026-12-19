@@ -9,6 +9,9 @@ import { renderChrome } from './chrome.ts';
 import type { Ctx, Screen, View } from './context.ts';
 import { h } from './dom.ts';
 import { renderPlay } from './play-screen.ts';
+import { renderCoupling } from './coupling-screen.ts';
+import { isCouplingTopic, type Group } from '../logic/content/index.ts';
+import type { CouplingSession } from '../logic/coupling.ts';
 import { renderResults } from './results-screen.ts';
 import { renderStart } from './start-screen.ts';
 
@@ -73,6 +76,13 @@ export async function startApp(o: AppOptions): Promise<{ ctx: Ctx; i18n: I18n }>
       case 'start':
         return renderStart(ctx, screen.notice);
       case 'play':
+        if (isCouplingTopic(screen.topic)) {
+          // The yard keeps its session on the screen object, so a language switch rebuilds around it.
+          const holder: { session?: CouplingSession; carry?: readonly Group[] } = { ...(screen.yard ? { session: screen.yard } : {}), ...(screen.carry ? { carry: screen.carry } : {}) };
+          const view = renderCoupling(ctx, holder);
+          if (holder.session) screen.yard = holder.session;
+          return view;
+        }
         return renderPlay(ctx, screen);
       case 'results':
         return renderResults(ctx, screen);

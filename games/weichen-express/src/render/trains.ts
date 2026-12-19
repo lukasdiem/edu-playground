@@ -10,7 +10,7 @@ import type { Scenery } from '../logic/scenery.ts';
 import { AZULEJO } from './palette.ts';
 import { Pix } from './pixels.ts';
 
-interface Sprite {
+export interface Sprite {
   canvas: HTMLCanvasElement;
   /** Pixel of the sprite that sits on the track centre line. */
   ax: number;
@@ -231,7 +231,7 @@ function cargo(px: Pix, region: Region, x: number, y: number, w: number): void {
   }
 }
 
-function buildSprites(region: Region, vertical: boolean): Record<'loco' | 'tender' | 'wagon', Sprite> {
+export function buildSprites(region: Region, vertical: boolean): Record<'loco' | 'tender' | 'wagon', Sprite> {
   if (!vertical) {
     return {
       loco: {

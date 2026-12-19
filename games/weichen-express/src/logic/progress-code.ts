@@ -18,7 +18,7 @@ const TOPIC_BITS = 10;
 export const TIMETABLES_MAX = 31;
 
 /** Fixed order of the topics in a code. Never reorder or remove; new topics go at the end. */
-export const CODE_TOPIC_IDS: readonly TopicId[] = ['presente', 'ser-estar-hay', 'articulos'];
+export const CODE_TOPIC_IDS: readonly TopicId[] = ['presente', 'ser-estar-hay', 'articulos', 'satzbau'];
 
 export function encodeProgress(p: ProgressMap): string {
   let bits = bitsOf(VERSION, VERSION_BITS);

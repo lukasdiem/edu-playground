@@ -48,7 +48,7 @@ describe('progress code', () => {
   });
 
   it('knows every topic and when nothing was played', () => {
-    expect(CODE_TOPIC_IDS).toHaveLength(3);
+    expect(CODE_TOPIC_IDS).toEqual(['presente', 'ser-estar-hay', 'articulos', 'satzbau']);
     expect(isEmptyProgress({})).toBe(true);
     expect(isEmptyProgress(sample)).toBe(false);
   });

@@ -51,6 +51,10 @@
     "articulos": {
       "title": "Artikel: el, la, los, las",
       "example": "___ problema → el"
+    },
+    "satzbau": {
+      "title": "Satzbau: Waggons koppeln",
+      "example": "mañana · voy · a Madrid → Mañana voy a Madrid."
     }
   },
   "region": {
@@ -85,7 +89,8 @@
     "hold": "Zug {{n}} anhalten",
     "go": "Zug {{n}} weiterfahren lassen",
     "holding": "Zug {{n}} hält.",
-    "going": "Zug {{n}} fährt weiter."
+    "going": "Zug {{n}} fährt weiter.",
+    "next": "Weiter"
   },
   "person": {
     "yo": "ich",
@@ -142,6 +147,18 @@
       "exception-fem": "Ausnahme, das musst du dir merken: la {{noun}}",
       "exception-masc": "Ausnahme, das musst du dir merken: el {{noun}}",
       "ending-e": "Bei -e hilft keine Regel, lern das Wort mit Artikel: {{article}} {{noun}}"
+    },
+    "order": {
+      "svo": "Meist steht zuerst, wer etwas tut, dann das Verb, dann der Rest: {{sentence}}",
+      "adjective": "Farben und die meisten Adjektive stehen nach dem Nomen: {{sentence}}",
+      "negation": "no steht direkt vor dem Verb: {{sentence}}",
+      "question": "Das Fragewort kommt zuerst, dann das Verb: {{sentence}}",
+      "irA": "ir a + Infinitiv: zuerst die Form von ir, dann a, dann der Infinitiv: {{sentence}}",
+      "time": "Zeitangaben stehen am Anfang oder am Ende des Satzes: {{sentence}}",
+      "gustar": "Bei gustar steht das Pronomen vor dem Verb, was gefällt, kommt danach: {{sentence}}",
+      "pronoun": "Objektpronomen (lo, la, me, te …) stehen vor dem konjugierten Verb, no noch davor: {{sentence}}",
+      "reflexive": "Das Reflexivpronomen (me, te, se …) steht vor dem Verb: {{sentence}}",
+      "double": "Zwei Pronomen: zuerst das indirekte, dann das direkte, beide vor dem Verb; le + lo wird zu se lo: {{sentence}}"
     }
   },
   "results": {
@@ -180,5 +197,66 @@
   "festival": {
     "navidad": "Navidad",
     "muertos": "Día de Muertos"
+  },
+  "satzbau": {
+    "ana-manzana": "Ana isst einen Apfel.",
+    "hermano-perro": "Mein Bruder hat einen Hund.",
+    "ella-libro": "Sie liest ein Buch.",
+    "vivimos-madrid": "Wir wohnen in Madrid.",
+    "casa-blanca": "Ich habe ein weißes Haus.",
+    "coche-rojo": "Es ist ein rotes Auto.",
+    "gato-negro": "Luis hat eine schwarze Katze.",
+    "no-frances": "Ich spreche kein Französisch.",
+    "no-carne": "Pablo isst kein Fleisch.",
+    "no-tele": "Meine Eltern schauen nicht fern.",
+    "donde-vives": "Wo wohnst du?",
+    "que-haces": "Was machst du heute?",
+    "cuando-empieza": "Wann beginnt der Unterricht?",
+    "voy-comer": "Ich werde Pizza essen.",
+    "vamos-pelicula": "Wir werden einen Film anschauen.",
+    "manana-madrid": "Morgen fahre ich nach Madrid.",
+    "sabados-futbol": "Samstags spiele ich Fußball.",
+    "verano-playa": "Im Sommer fahren wir an den Strand.",
+    "gusta-chocolate": "Ich mag Schokolade.",
+    "gustan-flores": "Meiner Mutter gefallen die Blumen.",
+    "gustan-perros": "Wir mögen Hunde.",
+    "no-gusta-cafe": "Ich mag keinen Kaffee.",
+    "lo-compro": "Ich kaufe es morgen.",
+    "la-veo": "Ich sehe sie in der Schule.",
+    "no-lo-se": "Ich weiß es nicht.",
+    "te-llamo": "Ich rufe dich heute Nachmittag an.",
+    "me-levanto": "Ich stehe um sieben Uhr auf.",
+    "se-ducha": "Meine Schwester duscht am Abend.",
+    "como-te-llamas": "Wie heißt du?",
+    "se-lo-doy": "Ich gebe es Marta.",
+    "no-se-lo-digo": "Ich sage es niemandem.",
+    "me-lo-prestas": "Leihst du es mir morgen?",
+    "abuela-explica": "Meine Oma erklärt es mir immer.",
+    "ayer-no-la-vi": "Gestern habe ich sie im Unterricht nicht gesehen.",
+    "nos-lo-cuenta": "Der Lehrer erzählt es uns noch einmal."
+  },
+  "coupling": {
+    "title": "Rangierbahnhof",
+    "yard": "Abstellgleise: antippen zum Ankoppeln",
+    "train": "Dein Zug: antippen zum Abkoppeln",
+    "engine": "Lok",
+    "task": "Bau den Satz:",
+    "status": "Satz {{n}} von {{total}}",
+    "depart": "Abfahrt",
+    "couple": "{{word}} ankoppeln",
+    "uncouple": "{{word}} abkoppeln",
+    "ready": "Tippe die Waggons in der richtigen Reihenfolge an. Die Lok schiebt sie von links nach rechts. Dann „Abfahrt“.",
+    "needed_one": "Noch {{count}} Waggon ankoppeln.",
+    "needed_other": "Noch {{count}} Waggons ankoppeln.",
+    "coupled": "{{word}} angekoppelt. Zug: {{train}}",
+    "uncoupled": "{{word}} abgekoppelt.",
+    "correct": "Richtig gebaut!",
+    "correctSecond": "Beim zweiten Versuch geschafft!",
+    "wrong": "Die Reihenfolge stimmt noch nicht. Ab dem markierten Waggon ist alles wieder auf den Abstellgleisen.",
+    "missed": "So geht es:",
+    "decoy": "Ein Waggon gehört nicht in diesen Satz.",
+    "locked": "Schaltet sich frei, sobald du in einem Thema Stufe 3 erreichst oder oben einen höheren Einstieg wählst.",
+    "lockedBadge": "ab Stufe 3",
+    "readyPortrait": "Tippe die Waggons in der richtigen Reihenfolge an. Die Lok schiebt sie von oben nach unten. Dann „Abfahrt“."
   }
 }

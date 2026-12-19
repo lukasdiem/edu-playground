@@ -5,6 +5,7 @@ export type Person = 'yo' | 'tu' | 'el' | 'nosotros' | 'vosotros' | 'ellos';
 export const PERSONS: readonly Person[] = ['yo', 'tu', 'el', 'nosotros', 'vosotros', 'ellos'];
 
 export type SerEstarCategory = 'identity' | 'origin' | 'trait' | 'time' | 'event' | 'location' | 'state' | 'existence';
+export type OrderCategory = 'svo' | 'adjective' | 'negation' | 'question' | 'irA' | 'time' | 'gustar' | 'pronoun' | 'reflexive' | 'double';
 export type ArticleCategory = 'masc-o' | 'fem-a' | 'plural-m' | 'plural-f' | 'fem-suffix' | 'masc-ma' | 'exception-fem' | 'exception-masc' | 'ending-e';
 
 /** Why an answer is right; the UI turns it into a sentence in the UI language. */
@@ -13,7 +14,8 @@ export type Rule =
   | { kind: 'stem'; person: Person; infinitive: string; change: string; form: string }
   | { kind: 'irregular'; person: Person; infinitive: string; form: string }
   | { kind: 'serEstar'; category: SerEstarCategory; form: string }
-  | { kind: 'article'; category: ArticleCategory; noun: string; article: string };
+  | { kind: 'article'; category: ArticleCategory; noun: string; article: string }
+  | { kind: 'order'; category: OrderCategory; sentence: string };
 
 /** A scaffold shown on easy levels only. */
 export type Hint = { kind: 'person'; person: Person } | { kind: 'number'; plural: boolean };
@@ -37,7 +39,7 @@ export interface Group {
   tasks: Task[];
 }
 
-export type TopicId = 'presente' | 'ser-estar-hay' | 'articulos';
+export type TopicId = 'presente' | 'ser-estar-hay' | 'articulos' | 'satzbau';
 
 export interface Topic {
   id: TopicId;

@@ -259,6 +259,22 @@ h1:focus, h2:focus, main:focus, .board:focus { outline: none; }
 .bubble.is-focus { opacity: 1; box-shadow: 0 0 0 2px var(--kr-honig-80), var(--kr-elevation-2); }
 .bubble.is-arrived { opacity: 0; transition: opacity var(--kr-duration-long-1) linear; }
 .bubble__halt { display: none; }
+
+/* ---------- Shunting yard ---------- */
+.wagons { position: absolute; inset: 0; pointer-events: none; }
+.wagon {
+  position: absolute; z-index: 1; pointer-events: auto; translate: -50% calc(-100% - var(--s, 3) * 9px);
+  display: inline-flex; align-items: center; justify-content: center; min-height: var(--kr-target); min-width: var(--kr-target);
+  padding: 0 0.6em; border: 0; border-radius: var(--kr-shape-sm); cursor: pointer;
+  background: var(--kr-n-98); color: var(--kr-n-10); box-shadow: 0 0 0 2px var(--kr-donau-40), var(--kr-elevation-1);
+  font: var(--kr-title-md); font-size: clamp(0.8125rem, calc(var(--s) * 0.22rem + 0.2rem), 1.125rem); white-space: nowrap;
+}
+.wagon.is-coupled { background: var(--kr-honig-90); box-shadow: 0 0 0 2px var(--kr-honig-40), var(--kr-elevation-2); }
+.wagon.is-wrong { box-shadow: 0 0 0 3px var(--kr-ziegel-40), var(--kr-elevation-2); }
+.wagon:disabled { cursor: default; }
+.stage--portrait .wagon { translate: -50% -50%; max-width: calc(var(--s, 3) * 56px); white-space: normal; text-align: center; line-height: 1.15; padding: 0.2em 0.4em; }
+.topic__locked { display: flex; gap: var(--kr-space-2); align-items: flex-start; }
+.game__task { color: var(--kr-n-90); font: var(--kr-label-lg); }
 .bubble--button { pointer-events: auto; cursor: pointer; border: 0; text-align: start; min-height: var(--kr-target); align-items: center; opacity: 0.95; }
 .bubble--button:disabled { cursor: default; }
 .bubble.is-held { opacity: 1; box-shadow: 0 0 0 3px var(--kr-ziegel-40), var(--kr-elevation-2); }

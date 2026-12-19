@@ -1,18 +1,18 @@
 import { expect, test } from '@playwright/test';
 import { expectColorModeSwitch } from '@edu/test-utils/e2e';
 import { encodeProgress } from '../../src/logic/progress-code.ts';
-import { answer, deliver, playCalm, playCrossing, routeTo, solveNext, station, wrongLabel } from './helpers.ts';
+import { answer, coupleWagons, deliver, playCalm, playCrossing, routeTo, solveNext, station, wrongLabel, yardAnswer } from './helpers.ts';
 
 test.beforeEach(async ({ page }) => {
   await page.clock.install();
 });
 
 test.describe('start screen', () => {
-  test('renders in German by default with three topics', async ({ page }) => {
+  test('renders in German by default with four topics', async ({ page }) => {
     await page.goto('./');
     await expect(page.locator('html')).toHaveAttribute('lang', 'de');
     await expect(page.getByRole('heading', { level: 1, name: 'Weichen-Express' })).toBeVisible();
-    await expect(page.locator('.topic')).toHaveCount(3);
+    await expect(page.locator('.topic')).toHaveCount(4);
     await expect(page.getByRole('button', { name: 'Präsens: losfahren' })).toBeVisible();
   });
 
@@ -162,5 +162,55 @@ test.describe('playing', () => {
     await expect(page.getByRole('button', { name: 'Abfahrt' })).toBeEnabled();
     await page.clock.runFor(8_000);
     await expect(page.getByRole('button', { name: 'Abfahrt' })).toBeDisabled();
+  });
+});
+
+test.describe('shunting yard (word order)', () => {
+  test('is locked for beginners and opens with a higher start', async ({ page }) => {
+    await page.goto('./');
+    const card = page.locator('[data-topic="satzbau"]');
+    await expect(card.getByRole('button', { name: /Satzbau/ })).toBeDisabled();
+    await expect(card).toContainText('Schaltet sich frei');
+    await page.getByText('Kenne die Basics').click();
+    await expect(page.locator('[data-topic="satzbau"]').getByRole('button', { name: /Satzbau/ })).toBeEnabled();
+  });
+
+  test('coupling the wagons in the right order builds the sentence', async ({ page }) => {
+    await page.goto('./');
+    await page.getByText('Kenne die Basics').click();
+    await page.getByRole('button', { name: /Satzbau.*losfahren/ }).click();
+    await expect(page.getByRole('button', { name: 'Abfahrt' })).toBeDisabled();
+    const words = await yardAnswer(page);
+    await coupleWagons(page, words);
+    await expect(page.locator('button.wagon.is-coupled')).toHaveCount(words.length);
+    await page.getByRole('button', { name: 'Abfahrt' }).click();
+    await expect(page.locator('.feedback')).toContainText('Richtig gebaut!');
+    await expect(page.locator('.game__status')).toContainText('Satz 2 von 8');
+  });
+
+  test('a wrong order sends the wagons from the first wrong one back, with a second try', async ({ page }) => {
+    await page.goto('./');
+    await page.getByText('Kenne die Basics').click();
+    await page.getByRole('button', { name: /Satzbau.*losfahren/ }).click();
+    const words = await yardAnswer(page);
+    await coupleWagons(page, [...words].reverse());
+    await page.getByRole('button', { name: 'Abfahrt' }).click();
+    await expect(page.locator('.feedback')).toContainText('Die Reihenfolge stimmt noch nicht');
+    await expect(page.locator('.game__status')).toContainText('zweiter Versuch');
+    await expect(page.locator('button.wagon.is-coupled')).toHaveCount(0);
+    await coupleWagons(page, words);
+    await page.getByRole('button', { name: 'Abfahrt' }).click();
+    await expect(page.locator('.feedback')).toContainText('Beim zweiten Versuch geschafft!');
+  });
+
+  test('a coupled wagon can be tapped to uncouple it and the ones behind it', async ({ page }) => {
+    await page.goto('./');
+    await page.getByText('Kenne die Basics').click();
+    await page.getByRole('button', { name: /Satzbau.*losfahren/ }).click();
+    const words = await yardAnswer(page);
+    await coupleWagons(page, words);
+    await page.locator(`button.wagon[data-word="${words[0]}"]`).focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('button.wagon.is-coupled')).toHaveCount(0);
   });
 });

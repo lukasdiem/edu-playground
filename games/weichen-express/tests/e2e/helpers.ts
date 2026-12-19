@@ -69,3 +69,17 @@ export async function playCrossing(page: Page): Promise<void> {
   await page.getByRole('button', { name: /Artikel: el, la, los, las: losfahren/ }).click();
   await expect(page.locator('.feedback')).toContainText('Achtung, Kreuzung!');
 }
+
+/** The right wagons, in order, for the sentence whose German meaning is shown in the yard. */
+export async function yardAnswer(page: Page): Promise<string[]> {
+  const { SENTENCES } = await import('../../src/logic/content/satzbau.ts');
+  const de = (await import('../../src/i18n/de.json', { with: { type: 'json' } })).default as { satzbau: Record<string, string> };
+  const meaning = ((await page.locator('.game__cue span').last().textContent()) ?? '').trim();
+  const hit = SENTENCES.find((x) => de.satzbau[x.id] === meaning);
+  if (!hit) throw new Error(`unknown sentence: ${meaning}`);
+  return [...hit.words];
+}
+
+export async function coupleWagons(page: Page, words: readonly string[]): Promise<void> {
+  for (const w of words) await page.locator(`button.wagon[data-word="${w}"]`).click();
+}

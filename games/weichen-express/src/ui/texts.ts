@@ -17,6 +17,8 @@ export function ruleText(t: TFunction, rule: Rule): string {
       return t(`rule.serEstar.${rule.category}`);
     case 'article':
       return t(`rule.article.${rule.category}`, { noun: rule.noun, article: rule.article });
+    case 'order':
+      return t(`rule.order.${rule.category}`, { sentence: rule.sentence });
   }
 }
 
