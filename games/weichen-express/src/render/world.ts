@@ -187,10 +187,10 @@ function building(px: Pix, layout: Layout, s: StationSpot, pal: Palette): void {
 
 // ---------- Props ----------
 
-const ORANGE = ['#24572c', '#2c6e33', '#3b8a3e', '#4ea24c', '#6cbf5e'];
-const OLIVE = ['#4b5a3c', '#5d6d48', '#73845a', '#8a9a6e', '#a9b88c'];
-const OAK = ['#1f4424', '#285530', '#336638', '#3f7843', '#4f8a50'];
-const PINE = ['#163a26', '#1d4a30', '#265c3a', '#307045', '#3d8352'];
+export const ORANGE = ['#24572c', '#2c6e33', '#3b8a3e', '#4ea24c', '#6cbf5e'];
+export const OLIVE = ['#4b5a3c', '#5d6d48', '#73845a', '#8a9a6e', '#a9b88c'];
+export const OAK = ['#1f4424', '#285530', '#336638', '#3f7843', '#4f8a50'];
+export const PINE = ['#163a26', '#1d4a30', '#265c3a', '#307045', '#3d8352'];
 
 function crown(px: Pix, a: number, cy: number, r: number, pal: string[]): void {
   for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) {

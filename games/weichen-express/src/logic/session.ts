@@ -124,6 +124,10 @@ export function departNow(s: Session): Train | null {
   return t;
 }
 
+function scramble(s: Session): void {
+  for (const sw of switchesOf(s.layout)) s.engine.switches[sw.id] = s.rng() < 0.5 ? 0 : 1;
+}
+
 function startGroup(s: Session, g: Group): void {
   s.labels = [...g.labels];
   s.pending = g.tasks.map((task) => ({ task, attempt: 1 as const, number: ++s.started }));
@@ -188,6 +192,9 @@ export function tick(s: Session, dt: number): SessionEvent[] {
   const next = s.pending[0];
   if (next && !waiting && running < settings.onLine) {
     s.pending.shift();
+    // With no other train on its way, every new train finds the switches in a random position, so
+    // "flip it once" never works by itself: the route has to be read each time.
+    if (running === 0) scramble(s);
     const train = addTrain(s.engine, next.number, Number.isFinite(settings.wait) ? settings.wait : null);
     s.cargo.set(train.id, next);
     events.push({ type: 'train', train, cargo: next });

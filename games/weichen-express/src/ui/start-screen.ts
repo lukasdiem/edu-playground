@@ -5,15 +5,18 @@ import { addTrain, createEngine, step } from '../logic/engine.ts';
 import { layoutsWith } from '../logic/layouts.ts';
 import { START_LEVELS } from '../logic/progress.ts';
 import { buildScenery } from '../logic/scenery.ts';
+import { createAmbient } from '../render/ambient.ts';
+import { PALETTES } from '../render/palette.ts';
 import { createTrainView } from '../render/trains.ts';
 import { renderWorld } from '../render/world.ts';
 import type { Ctx, View } from './context.ts';
-import { button, h, icon } from './dom.ts';
+import { button, h, icon, prefersReducedMotion } from './dom.ts';
 
 export function renderStart(ctx: Ctx): View {
   const { t } = ctx;
   const progress = ctx.progress();
 
+  const hero = heroPicture();
   const play = (topic: TopicId): void => ctx.go({ name: 'play', topic });
 
   const topicCard = (id: TopicId): HTMLElement => {
@@ -81,7 +84,7 @@ export function renderStart(ctx: Ctx): View {
         h('p', { class: 'lead', text: t('start.pitch') }),
         h('p', { class: 'how' }, icon('keyboard'), h('span', { text: t('start.how') })),
       ),
-      heroPicture(),
+      hero.el,
     ),
     h(
       'section',
@@ -104,26 +107,39 @@ export function renderStart(ctx: Ctx): View {
     h('p', { class: 'muted small session-note', text: t('start.sessionNote') }),
   );
 
-  return { el, title: t('start.title') };
+  return { el, title: t('start.title'), destroy: hero.stop };
 }
 
 /** A still from the game: the fork near Sevilla with a train about to reach the switch. */
-function heroPicture(): HTMLElement {
+function heroPicture(): { el: HTMLElement; stop(): void } {
   const layout = layoutsWith(3)[0];
   const wrap = h('div', { class: 'hero__art', attrs: { 'aria-hidden': 'true' } });
-  if (!layout) return wrap;
+  let raf = 0;
+  const result = { el: wrap, stop: () => cancelAnimationFrame(raf) };
+  if (!layout) return result;
   const scenery = buildScenery(layout, 'andalucia', 7);
   const world = h('canvas', { class: 'pixel' });
+  const ambientCanvas = h('canvas', { class: 'pixel' });
   const trains = h('canvas', { class: 'pixel' });
-  wrap.append(world, trains);
+  wrap.append(world, ambientCanvas, trains);
   try {
     renderWorld(layout, scenery, world);
     const engine = createEngine(layout, {});
     addTrain(engine, 0, 0);
-    for (let i = 0; i < 40; i++) step(engine, 0.1, 30);
+    for (let i = 0; i < 20; i++) step(engine, 0.1, 30);
     createTrainView(trains, layout, scenery).draw(engine, { highlight: engine.trains[0] ?? null, reducedMotion: true, dt: 0, locked: new Set() });
+    if (!prefersReducedMotion()) {
+      const ambient = createAmbient(world, ambientCanvas, PALETTES.andalucia);
+      let last = 0;
+      const loop = (now: number): void => {
+        ambient.draw(last === 0 ? 0 : Math.min(0.1, (now - last) / 1000));
+        last = now;
+        raf = requestAnimationFrame(loop);
+      };
+      raf = requestAnimationFrame(loop);
+    }
   } catch {
     // Canvas not available (e.g. a very old browser): the picture is decoration only.
   }
-  return wrap;
+  return result;
 }

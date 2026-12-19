@@ -1,5 +1,6 @@
 /** ser, estar or hay: identity and traits, place and state, or that something exists. */
 import { pick, shuffle, type Rng } from '../rng.ts';
+import { drawByAnswer } from './draw.ts';
 import type { Group, SerEstarCategory, Task, Topic } from './types.ts';
 
 interface Item {
@@ -78,8 +79,7 @@ export const serEstarHay: Topic = {
     const sets = labelSets(stations, maxTier).filter((set) => SER_ESTAR_ITEMS.filter((i) => set.includes(i.answer) && tiers.includes(i.tier)).length >= 2);
     const labels = pick(rng, sets.length > 0 ? sets : labelSets(stations, 3));
     const pool = SER_ESTAR_ITEMS.filter((i) => labels.includes(i.answer) && (tiers.includes(i.tier) || sets.length === 0));
-    const fresh = pool.filter((i) => !avoid.has(`ser-estar-hay:${i.text}`));
-    const chosen = shuffle(rng, fresh.length >= 2 ? fresh : pool).slice(0, 3);
+    const chosen = drawByAnswer(rng, pool, (i) => i.answer, 3, (i) => avoid.has(`ser-estar-hay:${i.text}`));
     const tasks: Task[] = chosen.map((i) => ({
       key: `ser-estar-hay:${i.text}`,
       cue: i.text,

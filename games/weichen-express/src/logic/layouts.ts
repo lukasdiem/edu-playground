@@ -16,7 +16,12 @@ function landscape(id: string, root: TrackNode): Layout {
   return { id, width: WORLD_LONG, height: WORLD_SHORT, orientation: 'landscape', root };
 }
 
-const p = (x: number, y: number): Pt => [x, y];
+/**
+ * Track points are drawn on a 0–262 grid and then pushed towards the stations, so the switches sit in
+ * the right part of the picture and the student has a long approach to read the cargo and think.
+ */
+const PULL = 0.68;
+const p = (x: number, y: number): Pt => [x === IN || x === E ? x : Math.round(E - (E - x) * PULL), y];
 
 export const LAYOUTS: readonly Layout[] = [
   // ---- 2 stations ----

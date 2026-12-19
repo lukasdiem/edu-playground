@@ -1,5 +1,6 @@
 /** Definite articles: el, la, los, las – with the endings that tell, and the exceptions that do not. */
 import { pick, shuffle, type Rng } from '../rng.ts';
+import { drawByAnswer } from './draw.ts';
 import type { ArticleCategory, Group, Hint, Task, Topic } from './types.ts';
 
 interface Noun {
@@ -44,8 +45,7 @@ export const articulos: Topic = {
     const sets = labelSets(stations, tiers).filter((set) => NOUNS.filter((x) => set.includes(x.article) && tiers.includes(x.tier)).length >= 2);
     const labels = pick(rng, sets.length > 0 ? sets : [['el', 'la']]);
     const pool = NOUNS.filter((x) => labels.includes(x.article) && tiers.includes(x.tier));
-    const fresh = pool.filter((x) => !avoid.has(`articulos:${x.noun}`));
-    const chosen = shuffle(rng, fresh.length >= 2 ? fresh : pool).slice(0, 3);
+    const chosen = drawByAnswer(rng, pool, (x) => x.article, 3, (x) => avoid.has(`articulos:${x.noun}`));
     const hints = level <= 2;
     const tasks: Task[] = chosen.map((x) => {
       const hint: Hint | null = hints ? { kind: 'number', plural: x.category.startsWith('plural') } : null;

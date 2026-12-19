@@ -104,9 +104,11 @@ function plan(level: number): LevelPlan {
   }
 }
 
-function cueFor(rng: Rng, verb: Verb, person: Person, sentence: boolean): string {
-  if (!sentence) return `${PRONOUN[person]} · ${verb.infinitive}`;
-  return `${pick(rng, SUBJECTS[person])} ___ ${verb.rest} (${verb.infinitive})`;
+/** Every way to ask for one person: the pronoun, other subjects, and (on higher levels) a sentence. */
+function cuesFor(verb: Verb, person: Person, sentence: boolean): string[] {
+  if (sentence) return SUBJECTS[person].map((subject) => `${subject} ___ ${verb.rest} (${verb.infinitive})`);
+  const subjects = SUBJECTS[person].filter((x) => x.toLowerCase() !== PRONOUN[person]);
+  return [`${PRONOUN[person]} · ${verb.infinitive}`, ...subjects.map((subject) => `${subject} · ${verb.infinitive}`)];
 }
 
 export const presente: Topic = {
@@ -119,17 +121,29 @@ export const presente: Topic = {
     const forms = formsOf(verb);
     // The signs show forms of one verb, so the person decides, not the verb.
     const persons = shuffle(rng, p.persons).slice(0, Math.min(stations, p.persons.length));
-    const trains = shuffle(rng, persons).slice(0, Math.min(3, Math.max(2, persons.length - 1)));
-    const tasks: Task[] = trains.map((person) => {
-      const hint: Hint | null = p.hint ? { kind: 'person', person } : null;
-      return {
+    // Each train picks its person at random, so the same sign can come twice and the order shows no
+    // rhythm. A person comes again only with a cue that was not used yet (another subject or sentence).
+    const count = Math.min(3, Math.max(2, persons.length - 1));
+    const used = new Set<string>();
+    const tasks: Task[] = [];
+    for (let i = 0; i < count; i++) {
+      const sentence = rng() < p.sentences;
+      const options = persons.flatMap((person) => {
+        const cues = cuesFor(verb, person, sentence).filter((c) => !used.has(c));
+        return cues.length > 0 ? [{ person, cues }] : [];
+      });
+      if (options.length === 0) break;
+      const { person, cues } = pick(rng, options);
+      const cue = pick(rng, cues);
+      used.add(cue);
+      tasks.push({
         key: `presente:${verb.infinitive}:${person}`,
-        cue: cueFor(rng, verb, person, rng() < p.sentences),
+        cue,
         answer: forms[person],
         rule: ruleFor(verb, person),
-        hint,
-      };
-    });
+        hint: p.hint ? { kind: 'person', person } : null,
+      });
+    }
     const labels = shuffle(rng, persons.map((x) => forms[x]));
     return { family: `presente:${verb.infinitive}`, labels, tasks } satisfies Group;
   },

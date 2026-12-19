@@ -8,6 +8,8 @@ import { isLocked, poseOf, headingTo, type Train } from '../logic/engine.ts';
 import { branchSide, stationsOf, switchesOf, type Orientation } from '../logic/network.ts';
 import { buildScenery, type Scenery } from '../logic/scenery.ts';
 import { createSession, departNow, labelOf, tick, toggleSwitch, totalTrains, type Cargo, type Session, type SessionEvent } from '../logic/session.ts';
+import { createAmbient } from '../render/ambient.ts';
+import { PALETTES } from '../render/palette.ts';
 import { createTrainView, type TrainView } from '../render/trains.ts';
 import { renderWorld } from '../render/world.ts';
 import type { Ctx, Screen, View } from './context.ts';
@@ -73,8 +75,11 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
 
   // ---------- Stage ----------
   const worldCanvas = h('canvas', { class: 'pixel stage__layer' });
+  const ambientCanvas = h('canvas', { class: 'pixel stage__layer' });
   const trainCanvas = h('canvas', { class: 'pixel stage__layer' });
   renderWorld(layout, scenery, worldCanvas);
+  // Water and wind by colour cycling; still with reduced motion.
+  const ambient = reduced ? null : createAmbient(worldCanvas, ambientCanvas, PALETTES[s.region]);
   const trainView: TrainView = createTrainView(trainCanvas, layout, scenery);
   const pos = (x: number, y: number): Record<string, string> => ({ left: `${(x / layout.width) * 100}%`, top: `${(y / layout.height) * 100}%` });
 
@@ -116,6 +121,7 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
     'div',
     { class: `stage stage--${layout.orientation} region-${s.region}`, attrs: { 'data-orientation': layout.orientation } },
     worldCanvas,
+    ambientCanvas,
     trainCanvas,
     h('div', { class: 'overlay' }, plaqueList, bubbleLayer, switchesEl),
   );
@@ -254,7 +260,11 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
         bubbleLayer.append(b);
       }
       const p = poseOf(train, 30);
-      Object.assign(b.style, pos(p.x, p.y));
+      // Keep the bubble inside the picture while the train comes out of the tunnel.
+      const k = stage.clientWidth / layout.width || 1;
+      const half = vertical ? 0 : b.offsetWidth / 2 / k;
+      const x = half > 0 ? Math.min(Math.max(p.x, half + 2), layout.width - half - 2) : p.x;
+      Object.assign(b.style, pos(x, p.y));
       b.classList.toggle('is-focus', train === current);
       b.classList.toggle('is-arrived', train.state === 'arrived');
     }
@@ -339,6 +349,7 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
     updateSwitches();
     updateConsole();
     updateBubbles();
+    ambient?.draw(paused ? 0 : dt);
     trainView.draw(s.engine, { highlight: current, reducedMotion: reduced, dt: paused ? 0 : dt, locked: lockedNow });
     flush();
     raf = requestAnimationFrame(frame);
