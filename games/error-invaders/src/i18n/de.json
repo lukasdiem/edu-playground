@@ -8,6 +8,9 @@
     "language": "Sprache",
     "fullscreenOn": "Vollbild",
     "fullscreenOff": "Vollbild beenden",
+    "legal": "Rechtliches",
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
     "colorMode": "Farbmodus",
     "colorModeButton": "Farbmodus: {{mode}}",
     "colorModes": {

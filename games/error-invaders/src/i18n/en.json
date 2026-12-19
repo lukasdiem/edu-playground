@@ -8,6 +8,9 @@
     "language": "Language",
     "fullscreenOn": "Fullscreen",
     "fullscreenOff": "Exit fullscreen",
+    "legal": "Legal",
+    "imprint": "Imprint",
+    "privacy": "Privacy",
     "colorMode": "Colour mode",
     "colorModeButton": "Colour mode: {{mode}}",
     "colorModes": {

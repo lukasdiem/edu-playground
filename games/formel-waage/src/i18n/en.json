@@ -11,7 +11,10 @@
       "light": "Light",
       "dark": "Dark",
       "contrast": "High contrast"
-    }
+    },
+    "legal": "Legal",
+    "imprint": "Imprint",
+    "privacy": "Privacy"
   },
   "start": {
     "title": "Formula Balance",

@@ -98,3 +98,15 @@ test('link preview: title, text and a 1200×630 card for chats and Moodle', asyn
   await page.goto('./');
   await expectLinkPreview(page, 'Formel-Waage');
 });
+
+test('links the Impressum and Datenschutz pages of the site, in the chosen language', async ({ page }) => {
+  await page.goto('./');
+  const legal = page.getByRole('navigation', { name: 'Rechtliches' });
+  // Relative to the game's folder (games/<id>/), so the Pages base path is never hard-coded.
+  await expect(legal.getByRole('link', { name: 'Impressum' })).toHaveAttribute('href', '../../impressum/');
+  await expect(legal.getByRole('link', { name: 'Datenschutz' })).toHaveAttribute('href', '../../datenschutz/');
+  await page.getByRole('button', { name: /EN/ }).click();
+  const en = page.getByRole('navigation', { name: 'Legal' });
+  await expect(en.getByRole('link', { name: 'Imprint' })).toHaveAttribute('href', '../../en/imprint/');
+  await expect(en.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '../../en/privacy/');
+});

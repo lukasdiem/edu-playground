@@ -27,7 +27,9 @@
     `@edu/theme/switch.css`, and put `createThemeSwitch(…).el` from `@edu/theme/switch` into the top bar
     (texts from the game's i18n resources). Add `expectColorModeSwitch(page)` to the e2e tests. Only a
     game that draws everything itself in fixed colors may leave the switch out; say why in its README.
-12. `pnpm verify` must pass locally. Open a pull request and fill in the template.
+12. Link the site's Impressum and Datenschutz pages from the start screen with `sitePageHref()` from
+    `@edu/game-sdk` (relative, so the Pages base path keeps working), in the current language.
+13. `pnpm verify` must pass locally. Open a pull request and fill in the template.
 
 The portal picks the game up automatically from its manifest; you do not edit portal code. The
 deploy picks it up too: build to `games/<id>/dist/` with relative asset URLs (Vite `base: './'`) and it

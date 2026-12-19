@@ -1,4 +1,5 @@
 /** Title screen: Waagi, the levels, endless mode, and teacher sets. */
+import { createLegalLinks } from '@edu/game-sdk';
 import { STARTER_LEVELS, localize, type Level } from '../logic/levels.ts';
 import { HUNT_LEVELS, startHunt, type HuntLevel } from '../logic/mistakes.ts';
 import { eq } from '../logic/parse.ts';
@@ -160,6 +161,8 @@ export function renderStart(ctx: Ctx, screen: Extract<Screen, { name: 'start' }>
       h('p', { class: 'muted small', text: t('start.teacherHint') }),
     ),
     h('p', { class: 'muted small session-note', text: t('start.sessionNote') }),
+    // Impressum and Datenschutz live on the portal, two folders up (dist/games/<id>/ → dist/).
+    createLegalLinks({ lng: ctx.lng, depth: 2, labels: { nav: t('chrome.legal'), imprint: t('chrome.imprint'), privacy: t('chrome.privacy') } }),
   );
 
   return { el, title: t('start.title') };

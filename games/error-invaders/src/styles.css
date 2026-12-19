@@ -171,6 +171,8 @@ h1:focus, h2:focus, main:focus, .board:focus { outline: none; }
 .shared { display: grid; gap: var(--kr-space-2); justify-items: start; padding: var(--kr-space-4) var(--kr-space-10) var(--kr-space-4) var(--kr-space-4); background: var(--kr-accent-container); color: var(--kr-on-accent-container); }
 .shared h2 { font: var(--kr-title-lg); }
 .session-note { max-width: 70ch; }
+.legal { display: flex; flex-wrap: wrap; gap: 0 var(--kr-space-4); }
+.legal a { display: inline-flex; align-items: center; min-height: var(--kr-target); font: var(--kr-label-md); color: var(--kr-on-surface-variant); }
 
 /* ---------- Play ---------- */
 .main:has(.play) { padding-bottom: var(--kr-space-4); }

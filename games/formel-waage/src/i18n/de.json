@@ -11,7 +11,10 @@
       "light": "Hell",
       "dark": "Dunkel",
       "contrast": "Hoher Kontrast"
-    }
+    },
+    "legal": "Rechtliches",
+    "imprint": "Impressum",
+    "privacy": "Datenschutz"
   },
   "start": {
     "title": "Formel-Waage",
