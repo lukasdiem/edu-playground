@@ -44,14 +44,15 @@ export function renderStart(ctx: Ctx, notice?: string): View {
         p ? h('span', { class: 'muted small', text: t('start.timetables', { count: p.timetables }) }) : null,
       ),
       locked
-        ? h('p', { class: 'topic__locked muted small', attrs: { id: `locked-${id}` } }, icon('lock'), h('span', { text: t('coupling.locked') }))
+        ? h('p', { class: 'topic__locked muted small', attrs: { id: `locked-${id}` } }, icon('info'), h('span', { text: t('coupling.locked') }))
         : null,
       button({
         variant: 'play',
-        label: t('start.play'),
+        label: locked ? t('coupling.tryAnyway') : t('start.play'),
         icon: 'play_arrow',
+        // Recommended from level 3, but never blocked: a student who is curious may always try it.
         onClick: () => play(id),
-        attrs: { 'aria-label': t('start.playTopic', { title }), disabled: locked, ...(locked ? { 'aria-describedby': `locked-${id}` } : {}) },
+        attrs: { 'aria-label': locked ? t('coupling.tryTopic', { title }) : t('start.playTopic', { title }), ...(locked ? { 'aria-describedby': `locked-${id}` } : {}) },
       }),
     );
   };

@@ -257,7 +257,9 @@
     "wrong": "The order is not right yet. From the marked wagon on, everything is back on the sidings.",
     "missed": "This is how it goes:",
     "decoy": "One wagon does not belong in this sentence.",
-    "locked": "Unlocks as soon as you reach level 3 in a topic, or choose a higher starting point above.",
+    "locked": "Recommended from level 3. You can try it any time, though.",
+    "tryAnyway": "Try it",
+    "tryTopic": "{{title}}: try it",
     "lockedBadge": "from level 3",
     "readyPortrait": "Tap the wagons in the right order. The engine pushes them from top to bottom. Then “Depart”."
   }

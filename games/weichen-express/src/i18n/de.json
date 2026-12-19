@@ -257,7 +257,9 @@
     "wrong": "Die Reihenfolge stimmt noch nicht. Ab dem markierten Waggon ist alles wieder auf den Abstellgleisen.",
     "missed": "So geht es:",
     "decoy": "Ein Waggon gehört nicht in diesen Satz.",
-    "locked": "Schaltet sich frei, sobald du in einem Thema Stufe 3 erreichst oder oben einen höheren Einstieg wählst.",
+    "locked": "Empfohlen ab Stufe 3. Du kannst es aber jederzeit ausprobieren.",
+    "tryAnyway": "Ausprobieren",
+    "tryTopic": "{{title}}: ausprobieren",
     "lockedBadge": "ab Stufe 3",
     "readyPortrait": "Tippe die Waggons in der richtigen Reihenfolge an. Die Lok schiebt sie von oben nach unten. Dann „Abfahrt“."
   }

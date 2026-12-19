@@ -179,13 +179,15 @@ test.describe('playing', () => {
 });
 
 test.describe('shunting yard (word order)', () => {
-  test('is locked for beginners and opens with a higher start', async ({ page }) => {
+  test('is recommended from level 3, and beginners can still try it', async ({ page }) => {
     await page.goto('./');
     const card = page.locator('[data-topic="satzbau"]');
-    await expect(card.getByRole('button', { name: /Satzbau/ })).toBeDisabled();
-    await expect(card).toContainText('Schaltet sich frei');
+    await expect(card).toContainText('Empfohlen ab Stufe 3');
     await page.getByText('Kenne die Basics').click();
-    await expect(page.locator('[data-topic="satzbau"]').getByRole('button', { name: /Satzbau/ })).toBeEnabled();
+    await expect(page.locator('[data-topic="satzbau"]').getByRole('button', { name: 'Satzbau: Waggons koppeln: losfahren' })).toBeVisible();
+    await page.getByText('Neu dabei').click();
+    await page.locator('[data-topic="satzbau"]').getByRole('button', { name: 'Satzbau: Waggons koppeln: ausprobieren' }).click();
+    await expect(page.locator('button.wagon').first()).toBeVisible();
   });
 
   test('coupling the wagons in the right order builds the sentence', async ({ page }) => {
