@@ -6,6 +6,7 @@ import { layoutsWith } from '../logic/layouts.ts';
 import { START_LEVELS } from '../logic/progress.ts';
 import { buildScenery } from '../logic/scenery.ts';
 import { createAmbient } from '../render/ambient.ts';
+import { createMotionView } from '../render/motion.ts';
 import { createHerd, stepHerd } from '../logic/critters.ts';
 import { createCritterView } from '../render/critters.ts';
 import { PALETTES } from '../render/palette.ts';
@@ -147,15 +148,18 @@ function heroPicture(): { el: HTMLElement; stop(): void } {
   const scenery = buildScenery(layout, region, 7);
   const world = h('canvas', { class: 'pixel' });
   const ambientCanvas = h('canvas', { class: 'pixel' });
+  const motionCanvas = h('canvas', { class: 'pixel' });
   const critterCanvas = h('canvas', { class: 'pixel' });
   const trains = h('canvas', { class: 'pixel' });
-  wrap.append(world, ambientCanvas, critterCanvas, trains);
+  wrap.append(world, motionCanvas, ambientCanvas, critterCanvas, trains);
   try {
     renderWorld(layout, scenery, world, season);
     const engine = createEngine(layout, {});
     addTrain(engine, 0, 0);
     for (let i = 0; i < 20; i++) step(engine, 0.1, 30);
     createTrainView(trains, layout, scenery).draw(engine, { highlight: engine.trains[0] ?? null, reducedMotion: true, dt: 0, locked: new Set() });
+    const motion = createMotionView(motionCanvas, scenery);
+    motion.draw(0, true);
     const herd = createHerd(scenery);
     const critters = createCritterView(critterCanvas, layout.width, layout.height);
     critters.draw(herd);
@@ -165,6 +169,7 @@ function heroPicture(): { el: HTMLElement; stop(): void } {
       const loop = (now: number): void => {
         const dt = last === 0 ? 0 : Math.min(0.1, (now - last) / 1000);
         ambient.draw(dt);
+        motion.draw(dt, false);
         stepHerd(herd, dt);
         critters.draw(herd);
         last = now;

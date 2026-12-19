@@ -401,14 +401,7 @@ function windmill(px: Pix, cx: number, b: number): void {
   px.p('#5a3b22', cx - 2, b - 7, 4, 7);
   px.p('#2b2b2b', cx - 6, b - 20, 12, 4);
   px.p('#444444', cx - 6, b - 20, 12, 1);
-  const cy = b - 18;
-  for (const [dx, dy] of [[1, 1], [1, -1], [-1, 1], [-1, -1]] as const) {
-    for (let k = 2; k < 12; k++) {
-      px.p('#6b4423', cx + dx * k, cy + dy * k * 0.8);
-      if (k > 4) px.p('#e9e2d0', cx + dx * k + dx, cy + dy * k * 0.8);
-    }
-  }
-  px.p('#2b2b2b', cx - 1, cy - 1, 3, 3);
+  // The sails turn: drawn by render/motion.ts.
 }
 
 function horreo(px: Pix, x: number, y: number, pal: Palette): void {

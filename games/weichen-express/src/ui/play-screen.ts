@@ -9,6 +9,7 @@ import { stationsOf, switchesOf, type Orientation } from '../logic/network.ts';
 import { buildScenery, type Scenery } from '../logic/scenery.ts';
 import { createSession, departNow, holdTrain, labelOf, routeTo, tick, totalTrains, type Cargo, type Session, type SessionEvent } from '../logic/session.ts';
 import { createAmbient } from '../render/ambient.ts';
+import { createMotionView } from '../render/motion.ts';
 import { createHerd, stepHerd, tapHerd } from '../logic/critters.ts';
 import { createCritterView } from '../render/critters.ts';
 import { PALETTES } from '../render/palette.ts';
@@ -102,9 +103,11 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
   // ---------- Stage ----------
   const worldCanvas = h('canvas', { class: 'pixel stage__layer' });
   const ambientCanvas = h('canvas', { class: 'pixel stage__layer' });
+  const motionCanvas = h('canvas', { class: 'pixel stage__layer' });
   const critterCanvas = h('canvas', { class: 'pixel stage__layer' });
   const trainCanvas = h('canvas', { class: 'pixel stage__layer' });
   renderWorld(layout, scenery, worldCanvas, s.season);
+  const motion = createMotionView(motionCanvas, scenery);
   const herd = createHerd(scenery);
   const critterView = createCritterView(critterCanvas, layout.width, layout.height);
   // Water and wind by colour cycling; still with reduced motion.
@@ -152,6 +155,7 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
     'div',
     { class: `stage stage--${layout.orientation} region-${s.region}`, attrs: { 'data-orientation': layout.orientation } },
     worldCanvas,
+    motionCanvas,
     ambientCanvas,
     critterCanvas,
     trainCanvas,
@@ -411,6 +415,7 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
     updateConsole();
     updateBubbles();
     ambient?.draw(paused ? 0 : dt);
+    motion.draw(paused ? 0 : dt, reduced);
     if (!paused) stepHerd(herd, dt, reduced);
     critterView.draw(herd);
     trainView.draw(s.engine, { highlight: current, reducedMotion: reduced, dt: paused ? 0 : dt * speed, locked: lockedNow });

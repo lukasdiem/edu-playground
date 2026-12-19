@@ -28,6 +28,7 @@ import type { Orientation } from '../logic/network.ts';
 import { buildScenery } from '../logic/scenery.ts';
 import { createHerd, stepHerd, tapHerd } from '../logic/critters.ts';
 import { createAmbient } from '../render/ambient.ts';
+import { createMotionView } from '../render/motion.ts';
 import { createCritterView } from '../render/critters.ts';
 import { PALETTES } from '../render/palette.ts';
 import { lookFor } from '../render/seasons.ts';
@@ -97,10 +98,12 @@ export function renderCoupling(ctx: Ctx, screen: CouplingScreen): View {
   const scenery = buildScenery(layout, s.region, s.seed);
   const worldCanvas = h('canvas', { class: 'pixel stage__layer' });
   const ambientCanvas = h('canvas', { class: 'pixel stage__layer' });
+  const motionCanvas = h('canvas', { class: 'pixel stage__layer' });
   const critterCanvas = h('canvas', { class: 'pixel stage__layer' });
   const yardCanvas = h('canvas', { class: 'pixel stage__layer' });
   renderWorld(layout, scenery, worldCanvas, s.season);
   const ambient = reduced ? null : createAmbient(worldCanvas, ambientCanvas, PALETTES[s.region], lookFor(s.season, s.region).fall);
+  const motion = createMotionView(motionCanvas, scenery);
   const herd = createHerd(scenery);
   const critterView = createCritterView(critterCanvas, layout.width, layout.height);
   const yardView = createYardView(yardCanvas, layout, s.region);
@@ -110,6 +113,7 @@ export function renderCoupling(ctx: Ctx, screen: CouplingScreen): View {
     'div',
     { class: `stage stage--${layout.orientation} stage--yard region-${s.region}`, attrs: { 'data-orientation': layout.orientation } },
     worldCanvas,
+    motionCanvas,
     ambientCanvas,
     critterCanvas,
     yardCanvas,
@@ -320,6 +324,7 @@ export function renderCoupling(ctx: Ctx, screen: CouplingScreen): View {
     if (y) for (const w of y.wagons) items.push({ kind: 'wagon', pose: currentPose(w), wrong: y.wrongAt === w.id });
     yardView.draw(items);
     ambient?.draw(paused ? 0 : dt);
+    motion.draw(paused ? 0 : dt, reduced);
     if (!paused) stepHerd(herd, dt, reduced);
     critterView.draw(herd);
     raf = requestAnimationFrame(frame);
