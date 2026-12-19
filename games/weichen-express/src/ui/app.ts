@@ -44,6 +44,9 @@ export async function startApp(o: AppOptions): Promise<{ ctx: Ctx; i18n: I18n }>
       const next: ProgressMap = { ...ctx.progress(), [topic]: p };
       store.set('progress', next);
     },
+    replaceProgress(p) {
+      store.set('progress', p);
+    },
     go(screen) {
       const sameScreen = screen.name === current.name;
       view?.destroy?.();
@@ -68,7 +71,7 @@ export async function startApp(o: AppOptions): Promise<{ ctx: Ctx; i18n: I18n }>
   function render(screen: Screen): View {
     switch (screen.name) {
       case 'start':
-        return renderStart(ctx);
+        return renderStart(ctx, screen.notice);
       case 'play':
         return renderPlay(ctx, screen);
       case 'results':

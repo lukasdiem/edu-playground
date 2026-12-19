@@ -13,8 +13,9 @@ import { createTrainView } from '../render/trains.ts';
 import { renderWorld } from '../render/world.ts';
 import type { Ctx, View } from './context.ts';
 import { button, h, icon, prefersReducedMotion } from './dom.ts';
+import { progressCard } from './progress-card.ts';
 
-export function renderStart(ctx: Ctx): View {
+export function renderStart(ctx: Ctx, notice?: string): View {
   const { t } = ctx;
   const progress = ctx.progress();
 
@@ -88,6 +89,7 @@ export function renderStart(ctx: Ctx): View {
       ),
       hero.el,
     ),
+    notice ? h('p', { class: 'notice', attrs: { role: 'status' } }, icon('check_circle'), h('span', { text: notice })) : null,
     // First choice: where the student starts. Easy to miss further down, so it comes before the topics.
     h(
       'section',
@@ -112,6 +114,7 @@ export function renderStart(ctx: Ctx): View {
         h('p', { class: 'muted small', text: t('start.calmHint'), attrs: { id: 'calm-hint' } }),
       ),
     ),
+    progressCard(ctx, { input: true, headingId: 'progress-title' }),
     h('p', { class: 'muted small session-note', text: t('start.sessionNote') }),
   );
 

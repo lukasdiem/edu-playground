@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { expectColorModeSwitch } from '@edu/test-utils/e2e';
+import { encodeProgress } from '../../src/logic/progress-code.ts';
 import { answer, deliver, playCalm, routeTo, solveNext, station, wrongLabel } from './helpers.ts';
 
 test.beforeEach(async ({ page }) => {
@@ -33,6 +34,21 @@ test.describe('start screen', () => {
     await page.reload();
     await expect(page.getByRole('switch', { name: 'Ruhiger Modus' })).toBeChecked();
     await expect(page.getByRole('radio', { name: 'Profi' })).toBeChecked();
+  });
+
+  test('a progress code from last time brings the levels back', async ({ page }) => {
+    const code = encodeProgress({ articulos: { lang: 4, track: 2, timetables: 3 } });
+    await page.goto('./');
+    await expect(page.getByRole('heading', { name: 'Dein Fortschritt' })).toBeVisible();
+    await page.getByLabel('Schon einmal gespielt? Gib deinen Fortschrittscode ein:').fill('1234');
+    await page.getByRole('button', { name: 'Laden' }).click();
+    await expect(page.getByRole('alert')).toContainText('12 Zeichen');
+    await page.getByLabel('Schon einmal gespielt? Gib deinen Fortschrittscode ein:').fill(code.toLowerCase());
+    await page.getByRole('button', { name: 'Laden' }).click();
+    await expect(page.locator('.notice')).toContainText('Fortschritt geladen');
+    await expect(page.locator('[data-topic="articulos"] .badge')).toHaveText('Stufe 4 von 5');
+    await expect(page.locator('[data-topic="articulos"] .topic__meta')).toContainText('3 Fahrpläne gefahren');
+    await expect(page.locator('.pcode__value code')).toHaveText(code);
   });
 
   test('color mode switch', async ({ page }) => {
@@ -91,6 +107,7 @@ test.describe('playing', () => {
     for (let i = 0; i < 10; i++) await solveNext(page);
     await expect(page.getByRole('heading', { level: 1, name: 'Fahrplan geschafft!' })).toBeVisible();
     await expect(page.locator('.results .lead')).toHaveText('10 von 10 Zügen beim ersten Versuch richtig');
+    await expect(page.locator('.results .pcode__value code')).toHaveText(/^[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}$/);
     await page.getByRole('button', { name: 'Weiterfahren' }).click();
     await expect(page.locator('.stage')).toBeVisible();
     await page.getByRole('button', { name: 'Pause' }).click();

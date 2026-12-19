@@ -34,7 +34,7 @@
       "3": "Know the basics",
       "5": "Pro"
     },
-    "sessionNote": "Your progress stays in this tab only. We store nothing about you.",
+    "sessionNote": "Your progress stays in this tab only. Your progress code brings it back. We store nothing about you.",
     "timetables_one": "{{count}} timetable done",
     "timetables_other": "{{count}} timetables done",
     "startLevelHint": "Applies to topics you have not played in this tab yet. After that the level adapts to you."
@@ -145,5 +145,27 @@
     "continue": "Keep going",
     "leave": "Get off",
     "note": "Keep going starts a new timetable on your level. You can stop any time."
+  },
+  "progress": {
+    "title": "Your progress",
+    "empty": "No timetable yet. After your first timetable you get a progress code here.",
+    "topicLevel": "{{title}}: level {{level}} of 5",
+    "codeLabel": "Your progress code",
+    "codeSpoken": "Progress code: {{code}}",
+    "codeHelp": "Write the code in your exercise book or take a photo. Next time, type it in here and carry on at your level, even on another device. The code holds only your levels, no name.",
+    "copy": "Copy code",
+    "copied": "Copied.",
+    "copyFailed": "Copying did not work. Write the code down.",
+    "loadFirst": "Played before? Enter your progress code:",
+    "load": "Enter a code from another time:",
+    "loadButton": "Load",
+    "loaded": "Progress loaded. You carry on at your levels.",
+    "errors": {
+      "empty": "Enter a code first.",
+      "length": "A progress code has 12 symbols, for example 1A2B-3C4D-5E6F.",
+      "symbol": "The code has a symbol that progress codes never use. Check it again.",
+      "check": "The code is not right. Maybe a symbol was swapped or copied wrongly.",
+      "version": "This code is from another game or version and does not fit here."
+    }
   }
 }

@@ -60,9 +60,9 @@ game that has progress (levels, stars, records) therefore offers a **progress co
 - **Errors are explained** (wrong length, typo, other version), in DE and EN, with `role="alert"`.
 - **Tests:** round trip, stable code for the same progress, every single wrong symbol rejected, merge,
   and an e2e test that loads a code in a fresh browser context.
-- **Code:** the codec lives in the game's `src/logic/progress-code.ts` for now; when a second game
-  adopts progress codes, move the generic part (bits, base 32, check symbol) into `packages/` like the
-  share codec (decision 10).
+- **Code:** the generic part (bits, base 32, check symbol, input normalising) lives in
+  `packages/progress-code`; what the bits mean is in each game's `src/logic/progress-code.ts`
+  (`formel-waage` still has its own codec, see decision 18).
 
 The code is not stored anywhere by us, nothing is sent, and it works on shared school devices, where
 storage on the device would mix up students' results.

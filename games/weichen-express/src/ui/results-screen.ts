@@ -3,6 +3,7 @@ import { regionFor } from '../logic/adaptive.ts';
 import type { Task } from '../logic/content/index.ts';
 import type { Ctx, Screen, View } from './context.ts';
 import { button, h, icon } from './dom.ts';
+import { progressCard } from './progress-card.ts';
 import { ruleText } from './texts.ts';
 
 export function renderResults(ctx: Ctx, screen: Extract<Screen, { name: 'results' }>): View {
@@ -57,6 +58,7 @@ export function renderResults(ctx: Ctx, screen: Extract<Screen, { name: 'results
       ),
       summary.solid.length > 0 ? h('div', { class: 'results__col' }, h('h2', { text: t('results.solid') }), list(summary.solid, 'solid')) : null,
     ),
+    progressCard(ctx, { input: false, headingId: 'progress-title' }),
   );
 
   return { el, title: t('results.title') };

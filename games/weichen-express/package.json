@@ -16,6 +16,7 @@
     "@edu/design-tokens": "workspace:*",
     "@edu/game-sdk": "workspace:*",
     "@edu/i18n": "workspace:*",
+    "@edu/progress-code": "workspace:*",
     "@edu/pwa": "workspace:*",
     "@edu/share": "workspace:*",
     "@edu/storage": "workspace:*",

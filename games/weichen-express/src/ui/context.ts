@@ -6,7 +6,7 @@ import type { Summary } from '../logic/timetable.ts';
 import type { Session } from '../logic/session.ts';
 
 export type Screen =
-  | { name: 'start' }
+  | { name: 'start'; notice?: string }
   | { name: 'play'; topic: TopicId; session?: Session }
   | { name: 'results'; topic: TopicId; summary: Summary; progress: TopicProgress };
 
@@ -17,6 +17,8 @@ export interface Ctx {
   saveSettings(s: Settings): void;
   progress(): ProgressMap;
   saveProgress(topic: TopicId, p: TopicProgress): void;
+  /** Replace all progress, e.g. after loading a progress code. */
+  replaceProgress(p: ProgressMap): void;
   go(screen: Screen): void;
   announce(text: string): void;
 }

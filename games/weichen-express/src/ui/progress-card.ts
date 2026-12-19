@@ -1,0 +1,94 @@
+/**
+ * "Dein Fortschritt": the levels so far, the progress code to write down, and a field to load a code
+ * from last time. The code is the only way progress survives the tab; nothing else is stored.
+ */
+import { CODE_TOPIC_IDS, decodeProgress, encodeProgress, isEmptyProgress, mergeProgress } from '../logic/progress-code.ts';
+import type { Ctx } from './context.ts';
+import { button, h } from './dom.ts';
+
+export interface ProgressCardOptions {
+  /** Show the field to load a code (start screen). */
+  input: boolean;
+  headingId: string;
+}
+
+export function progressCard(ctx: Ctx, o: ProgressCardOptions): HTMLElement {
+  const { t } = ctx;
+  const progress = ctx.progress();
+  const empty = isEmptyProgress(progress);
+  const code = encodeProgress(progress);
+
+  const copyStatus = h('span', { class: 'muted small', attrs: { role: 'status' } });
+  const copy = button({
+    variant: 'text',
+    label: t('progress.copy'),
+    icon: 'content_copy',
+    onClick: () => {
+      const done = (): void => void (copyStatus.textContent = t('progress.copied'));
+      const failed = (): void => void (copyStatus.textContent = t('progress.copyFailed'));
+      if (navigator.clipboard) navigator.clipboard.writeText(code).then(done, failed);
+      else failed();
+    },
+  });
+
+  const levels = CODE_TOPIC_IDS.flatMap((id) => {
+    const p = progress[id];
+    return p ? [h('li', { text: t('progress.topicLevel', { title: t(`topic.${id}.title`), level: p.lang }) })] : [];
+  });
+
+  const codeBlock = empty
+    ? null
+    : h(
+        'div',
+        { class: 'pcode' },
+        h('p', { class: 'pcode__label', text: t('progress.codeLabel') }),
+        // Each symbol is read out on its own; the dashes only group them visually.
+        h('p', { class: 'pcode__value', attrs: { 'aria-label': t('progress.codeSpoken', { code: [...code.replace(/-/g, '')].join(' ') }) } }, h('code', { text: code })),
+        h('div', { class: 'row' }, copy, copyStatus),
+        h('p', { class: 'muted small', text: t('progress.codeHelp') }),
+      );
+
+  let form: HTMLElement | null = null;
+  if (o.input) {
+    const inputId = `${o.headingId}-input`;
+    const errorId = `${o.headingId}-error`;
+    const error = h('p', { class: 'field__problem', attrs: { id: errorId, role: 'alert' } });
+    const input = h('input', {
+      class: 'pcode__input',
+      attrs: { id: inputId, type: 'text', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', placeholder: 'XXXX-XXXX-XXXX', maxlength: 20, 'aria-describedby': errorId },
+    });
+    form = h(
+      'form',
+      {
+        class: 'pcode__form',
+        on: {
+          submit: (e) => {
+            e.preventDefault();
+            const r = decodeProgress(input.value);
+            if (!r.ok) {
+              error.textContent = t(`progress.errors.${r.error}`);
+              input.setAttribute('aria-invalid', 'true');
+              input.focus();
+              return;
+            }
+            ctx.replaceProgress(mergeProgress(ctx.progress(), r.progress));
+            ctx.go({ name: 'start', notice: t('progress.loaded') });
+            document.getElementById(o.headingId)?.focus();
+          },
+        },
+      },
+      h('label', { attrs: { for: inputId }, text: t(empty ? 'progress.loadFirst' : 'progress.load') }),
+      h('div', { class: 'pcode__entry' }, input, button({ variant: 'tonal', label: t('progress.loadButton'), icon: 'upload', attrs: { type: 'submit' } })),
+      error,
+    );
+  }
+
+  return h(
+    'section',
+    { class: 'progress-card heft', attrs: { 'aria-labelledby': o.headingId } },
+    h('h2', { attrs: { id: o.headingId, tabindex: -1 }, text: t('progress.title') }),
+    empty ? h('p', { text: t('progress.empty') }) : h('ul', { class: 'progress-card__levels' }, ...levels),
+    codeBlock,
+    form,
+  );
+}

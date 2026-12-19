@@ -34,7 +34,7 @@
       "3": "Kenne die Basics",
       "5": "Profi"
     },
-    "sessionNote": "Dein Fortschritt bleibt nur in diesem Tab. Wir speichern nichts über dich.",
+    "sessionNote": "Dein Fortschritt bleibt nur in diesem Tab. Mit dem Fortschrittscode holst du ihn zurück. Wir speichern nichts über dich.",
     "timetables_one": "{{count}} Fahrplan gefahren",
     "timetables_other": "{{count}} Fahrpläne gefahren",
     "startLevelHint": "Gilt für Themen, die du in diesem Tab noch nicht gespielt hast. Danach passt sich die Stufe an dich an."
@@ -145,5 +145,27 @@
     "continue": "Weiterfahren",
     "leave": "Aussteigen",
     "note": "Weiterfahren startet einen neuen Fahrplan auf deiner Stufe. Du kannst jederzeit aufhören."
+  },
+  "progress": {
+    "title": "Dein Fortschritt",
+    "empty": "Noch kein Fahrplan gefahren. Nach dem ersten Fahrplan bekommst du hier einen Fortschrittscode.",
+    "topicLevel": "{{title}}: Stufe {{level}} von 5",
+    "codeLabel": "Dein Fortschrittscode",
+    "codeSpoken": "Fortschrittscode: {{code}}",
+    "codeHelp": "Schreib dir den Code ins Heft oder mach ein Foto. Beim nächsten Mal gibst du ihn hier ein und fährst auf deiner Stufe weiter, auch auf einem anderen Gerät. Der Code enthält nur deine Stufen, keinen Namen.",
+    "copy": "Code kopieren",
+    "copied": "Kopiert.",
+    "copyFailed": "Kopieren ging nicht. Schreib den Code ab.",
+    "loadFirst": "Schon einmal gespielt? Gib deinen Fortschrittscode ein:",
+    "load": "Code von einem anderen Mal eingeben:",
+    "loadButton": "Laden",
+    "loaded": "Fortschritt geladen. Du fährst auf deinen Stufen weiter.",
+    "errors": {
+      "empty": "Gib zuerst einen Code ein.",
+      "length": "Ein Fortschrittscode hat 12 Zeichen, zum Beispiel 1A2B-3C4D-5E6F.",
+      "symbol": "In dem Code ist ein Zeichen, das es in Fortschrittscodes nicht gibt. Prüf ihn noch einmal.",
+      "check": "Der Code stimmt nicht. Vielleicht ist ein Zeichen vertauscht oder falsch abgeschrieben.",
+      "version": "Dieser Code ist aus einem anderen Spiel oder einer anderen Version und passt hier nicht."
+    }
   }
 }
