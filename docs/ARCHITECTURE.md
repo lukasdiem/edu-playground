@@ -159,9 +159,16 @@ range all fail the build).
   root page forwards to `/en/` for `?lang=en`, or for an English browser when no `lang` is given.
 - `ci.yml` runs on every pull request: install → lint → type check → unit tests → build → e2e + a11y.
 - `deploy.yml` runs on every push to `main` (or by hand): it calls `ci.yml` as a reusable workflow,
-  which uploads `dist/` as the Pages artifact, and deploys it only if every step passed.
+  which uploads `dist/`, and only if every step passed it replaces the root of the `gh-pages` branch
+  with it (`.github/scripts/publish-pages.sh`, `scripts/pages-branch.mjs`).
+- Pull request previews: for a PR from this repository, `ci.yml` builds the site again under
+  `/edu-playground/pr-preview/pr-<n>/` after all tests passed, writes it to `gh-pages/pr-preview/pr-<n>/`
+  and comments the link on the PR. `preview-cleanup.yml` deletes it when the PR closes. Writers to
+  `gh-pages` retry from the newest tip, so main deploys and previews never overwrite each other.
+- Service worker caches are named after their scope, so a preview's worker never deletes the live
+  site's cache on the shared origin (and the other way round).
 - Live site: <https://lukasdiem.github.io/edu-playground/> (repository settings → Pages → Source:
-  GitHub Actions).
+  Deploy from a branch, `gh-pages`, `/ (root)`).
 
 ## Future: anonymous teacher dashboard (not built yet)
 
@@ -192,3 +199,4 @@ Kept in mind so today's design does not block it:
 | 15 | 2026-12-18 | Progress may also be kept in `localStorage`, **only after an opt-in switch** ("Fortschritt auf diesem Gerät merken", off by default, turning it off deletes it), and only game progress. `packages/storage` offers `deviceBackend()`; manifests declare it as `progress:device-opt-in`. No cookie banner: § 165 Abs. 3 TKG 2021 allows storage that is strictly necessary for a service the user explicitly asked for. Progress codes stay the default for shared devices | accepted (Lukas chose the opt-in switch) |
 | 14 | 2026-12-14 | Accessibility: every game and app has a WCAG 2.2 A/AA statement in `docs/accessibility/<id>.md` (kept out of the game folders). Shared Playwright checks in `@edu/test-utils` (axe in light and dark mode, Tab walk with focus visibility, contrast and obscuring, reflow at 320 px, text spacing, reduced motion) run on every screen state and fail on any finding the statement does not accept with a reason. Own checks on top of axe rather than a second engine for now (pa11y or IBM Equal Access can be added later) | accepted (Lukas asked for WCAG tests with reasons) |
 | 16 | 2026-12-18 | Color mode switch in the portal and in every game: "Wie am Gerät" (default, follows `prefers-color-scheme`), light, dark and high contrast. Lives in `packages/theme`; the choice is a UI preference kept in `sessionStorage` under `edu:ui:v1:theme` (site-wide, not per game, gone with the tab; "Wie am Gerät" stores nothing) and applied as `data-theme` on `<html>` by a tiny inline boot script before the first paint. High contrast is a light theme in `tokens.css` with every text pair at AAA (7:1); axe runs on every screen in it too. Games add `eduTheme()` to their Vite plugins and the switch to their top bar | accepted (Lukas asked for a light/dark/high-contrast switch) |
+| 17 | 2026-12-19 | Every pull request gets a preview at `/edu-playground/pr-preview/pr-<n>/` on the same GitHub Pages site. Pages serves the `gh-pages` branch instead of an Actions artifact, because one Pages site can only hold one Actions deployment; `deploy.yml` writes the root, CI writes previews into `pr-preview/` after all tests passed, `preview-cleanup.yml` removes them on close. No preview for forks. Previews share the origin (and therefore storage) with the live site; service worker caches carry their scope to stay apart. Chosen over Netlify/Cloudflare previews: no extra account, no third party, no secrets | accepted (Lukas asked for a testable URL per PR) |

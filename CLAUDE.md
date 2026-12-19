@@ -95,6 +95,9 @@ onto a game. Fun, fairness and a sense of progress come first; there are no dark
 - The site is deployed as static files to **GitHub Pages** from `main` by a GitHub Actions workflow,
   only after lint, type check, unit, end-to-end and accessibility tests pass.
 - All paths respect the Pages base path (`/edu-playground/`). Never hard-code absolute URLs.
+- **Every pull request gets a preview** at `https://lukasdiem.github.io/edu-playground/pr-preview/pr-<n>/`,
+  published by CI once all tests pass and deleted when the PR is closed (decision 17). Builds must work
+  under any base path, so they keep working there. Pull requests from forks get no preview.
 
 ## 3. Catalog: ordering games
 
@@ -111,6 +114,9 @@ Every game has a manifest that the portal reads. The portal lets students and te
 - Branch from `main`, open a pull request, keep changes focused. One game or one concern per PR.
 - Use Conventional Commits (`feat(game-fractions): …`, `fix(portal): …`, `docs: …`).
 - Fill in the pull request template, including the privacy and test checklist.
+- Put the preview link (`https://lukasdiem.github.io/edu-playground/pr-preview/pr-<n>/`) in the pull
+  request description and say what to try there. CI also posts it as a comment once the preview is up.
+  Check the change in the preview before asking for a merge.
 - Record any decision that changes these rules or the architecture in the decision log in
   `docs/ARCHITECTURE.md`.
 - Keep this file short and current. If you find yourself explaining the same thing twice, add it here

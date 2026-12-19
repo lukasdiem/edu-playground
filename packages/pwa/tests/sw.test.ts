@@ -49,3 +49,25 @@ describe('serviceWorkerSource without a page list', () => {
     expect(serviceWorkerSource('c', 'p', [])).toContain('const PAGES = null');
   });
 });
+
+describe('serviceWorkerSource on a shared origin (pull request previews)', () => {
+  const src = serviceWorkerSource('edu-portal-abc', 'edu-portal-', [], ['./']);
+
+  it('names its cache after its scope, so the live site and a preview keep separate caches', () => {
+    expect(src).toContain("const SCOPED_CACHE = CACHE + SCOPE");
+    expect(src).toContain('caches.open(SCOPED_CACHE)');
+  });
+
+  it('deletes only older caches of its own scope, and unscoped caches from before', () => {
+    const isOldCache = new Function('PREFIX', 'SCOPED_CACHE', 'SCOPE', `${/const isOldCache = [^\n]+/.exec(src)?.[0]}; return isOldCache;`)(
+      'edu-portal-',
+      'edu-portal-new@https://x.io/edu-playground/',
+      '@https://x.io/edu-playground/',
+    ) as (k: string) => boolean;
+    expect(isOldCache('edu-portal-old@https://x.io/edu-playground/')).toBe(true);
+    expect(isOldCache('edu-portal-old')).toBe(true);
+    expect(isOldCache('edu-portal-new@https://x.io/edu-playground/')).toBe(false);
+    expect(isOldCache('edu-portal-p5@https://x.io/edu-playground/pr-preview/pr-5/')).toBe(false);
+    expect(isOldCache('edu-formel-waage-old@https://x.io/edu-playground/')).toBe(false);
+  });
+});

@@ -59,6 +59,22 @@ Students with disabilities use these games, and schools may only use accessible 
 `expectTranslationsComplete(de, en)`, `expectValidManifest(manifest)`. The accessibility checks test
 themselves against pages with known problems in `packages/test-utils/tests/`.
 
+## Pull request previews
+
+Every pull request from a branch of this repository is published at
+`https://lukasdiem.github.io/edu-playground/pr-preview/pr-<n>/` (decision 17), so it can be tried on a
+real phone or projector before it is merged:
+
+- The `preview` job in `ci.yml` builds the site again with `EDU_BASE=/edu-playground/pr-preview/pr-<n>/`
+  **after** every check passed, pushes it to the `gh-pages` branch and posts the link as a PR comment
+  (updated on every push). A failing PR keeps its last good preview. Pages needs about a minute.
+- `preview-cleanup.yml` deletes the preview when the PR is merged or closed.
+- Pull requests from forks get no preview, so code nobody reviewed is never published on our origin.
+- The PR description names the preview link and what to try there.
+- Previews share the origin `lukasdiem.github.io` with the live site, so `sessionStorage` and an opted-in
+  `localStorage` progress are shared too. Test progress and storage changes in a private window.
+- A preview is a test copy: link previews (Open Graph) still point at the live site.
+
 ## Commands
 
 ```
