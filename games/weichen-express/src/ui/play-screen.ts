@@ -9,6 +9,8 @@ import { branchSide, stationsOf, switchesOf, type Orientation } from '../logic/n
 import { buildScenery, type Scenery } from '../logic/scenery.ts';
 import { createSession, departNow, labelOf, tick, toggleSwitch, totalTrains, type Cargo, type Session, type SessionEvent } from '../logic/session.ts';
 import { createAmbient } from '../render/ambient.ts';
+import { createHerd, stepHerd, tapHerd } from '../logic/critters.ts';
+import { createCritterView } from '../render/critters.ts';
 import { PALETTES } from '../render/palette.ts';
 import { createTrainView, type TrainView } from '../render/trains.ts';
 import { renderWorld } from '../render/world.ts';
@@ -103,8 +105,11 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
   // ---------- Stage ----------
   const worldCanvas = h('canvas', { class: 'pixel stage__layer' });
   const ambientCanvas = h('canvas', { class: 'pixel stage__layer' });
+  const critterCanvas = h('canvas', { class: 'pixel stage__layer' });
   const trainCanvas = h('canvas', { class: 'pixel stage__layer' });
   renderWorld(layout, scenery, worldCanvas);
+  const herd = createHerd(scenery);
+  const critterView = createCritterView(critterCanvas, layout.width, layout.height);
   // Water and wind by colour cycling; still with reduced motion.
   const ambient = reduced ? null : createAmbient(worldCanvas, ambientCanvas, PALETTES[s.region]);
   const trainView: TrainView = createTrainView(trainCanvas, layout, scenery);
@@ -149,9 +154,19 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
     { class: `stage stage--${layout.orientation} region-${s.region}`, attrs: { 'data-orientation': layout.orientation } },
     worldCanvas,
     ambientCanvas,
+    critterCanvas,
     trainCanvas,
     h('div', { class: 'overlay' }, plaqueList, bubbleLayer, switchesEl),
   );
+  // Easter eggs: tapping an animal makes it react. Buttons (switches) sit above and keep their clicks.
+  const overlayEl = stage.querySelector<HTMLElement>('.overlay');
+  overlayEl?.addEventListener('click', (e) => {
+    if (paused || (e.target as HTMLElement).closest('button')) return;
+    const r = stage.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width) * layout.width;
+    const y = ((e.clientY - r.top) / r.height) * layout.height;
+    tapHerd(herd, x, y);
+  });
   const stageWrap = h('section', { class: 'stage-wrap', attrs: { 'aria-label': t('play.board') } }, stage);
 
   // ---------- Console ----------
@@ -381,6 +396,8 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
     updateConsole();
     updateBubbles();
     ambient?.draw(paused ? 0 : dt);
+    if (!paused) stepHerd(herd, dt, reduced);
+    critterView.draw(herd);
     trainView.draw(s.engine, { highlight: current, reducedMotion: reduced, dt: paused ? 0 : dt * speed, locked: lockedNow });
     flush();
     raf = requestAnimationFrame(frame);

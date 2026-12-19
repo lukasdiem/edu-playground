@@ -267,21 +267,8 @@ function drawProp(px: Pix, p: Prop, pal: Palette): void {
       px.p(pal.rock[2], x - 3, y, 6, 1);
       return;
     case 'sheep':
-      px.shadow(x, y + 1, 3, 1);
-      px.p('#f4f1ea', x - 2, y - 3, 5, 3);
-      px.p('#dcd6cb', x - 2, y - 1, 5, 1);
-      px.p('#2b2b2b', x + 3, y - 3, 2, 2);
-      px.p('#2b2b2b', x - 1, y);
-      px.p('#2b2b2b', x + 1, y);
-      return;
     case 'cow':
-      px.shadow(x, y + 1, 5, 1);
-      px.p('#f4f1ea', x - 4, y - 5, 8, 4);
-      px.p('#3b2a20', x - 2, y - 5, 3, 2);
-      px.p('#3b2a20', x + 2, y - 3, 2, 2);
-      px.p('#c9a07a', x + 4, y - 5, 2, 3);
-      px.p('#2b2b2b', x - 3, y - 1, 1, 2);
-      px.p('#2b2b2b', x + 2, y - 1, 1, 2);
+      // Alive: drawn and moved by render/critters.ts.
       return;
     case 'crates':
       px.shadow(x + 4, y + 5, 5, 2);

@@ -6,6 +6,8 @@ import { layoutsWith } from '../logic/layouts.ts';
 import { START_LEVELS } from '../logic/progress.ts';
 import { buildScenery } from '../logic/scenery.ts';
 import { createAmbient } from '../render/ambient.ts';
+import { createHerd, stepHerd } from '../logic/critters.ts';
+import { createCritterView } from '../render/critters.ts';
 import { PALETTES } from '../render/palette.ts';
 import { createTrainView } from '../render/trains.ts';
 import { renderWorld } from '../render/world.ts';
@@ -120,19 +122,26 @@ function heroPicture(): { el: HTMLElement; stop(): void } {
   const scenery = buildScenery(layout, 'andalucia', 7);
   const world = h('canvas', { class: 'pixel' });
   const ambientCanvas = h('canvas', { class: 'pixel' });
+  const critterCanvas = h('canvas', { class: 'pixel' });
   const trains = h('canvas', { class: 'pixel' });
-  wrap.append(world, ambientCanvas, trains);
+  wrap.append(world, ambientCanvas, critterCanvas, trains);
   try {
     renderWorld(layout, scenery, world);
     const engine = createEngine(layout, {});
     addTrain(engine, 0, 0);
     for (let i = 0; i < 20; i++) step(engine, 0.1, 30);
     createTrainView(trains, layout, scenery).draw(engine, { highlight: engine.trains[0] ?? null, reducedMotion: true, dt: 0, locked: new Set() });
+    const herd = createHerd(scenery);
+    const critters = createCritterView(critterCanvas, layout.width, layout.height);
+    critters.draw(herd);
     if (!prefersReducedMotion()) {
       const ambient = createAmbient(world, ambientCanvas, PALETTES.andalucia);
       let last = 0;
       const loop = (now: number): void => {
-        ambient.draw(last === 0 ? 0 : Math.min(0.1, (now - last) / 1000));
+        const dt = last === 0 ? 0 : Math.min(0.1, (now - last) / 1000);
+        ambient.draw(dt);
+        stepHerd(herd, dt);
+        critters.draw(herd);
         last = now;
         raf = requestAnimationFrame(loop);
       };

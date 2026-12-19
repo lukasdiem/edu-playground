@@ -199,7 +199,7 @@ h1:focus, h2:focus, main:focus, .board:focus { outline: none; }
   background: var(--kr-surface-container); container-type: inline-size; touch-action: manipulation;
 }
 .stage__layer { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
-.overlay { position: absolute; inset: 0; }
+.overlay { position: absolute; inset: 0; -webkit-tap-highlight-color: transparent; }
 .overlay > * { margin: 0; padding: 0; list-style: none; }
 
 /*

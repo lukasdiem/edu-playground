@@ -31,11 +31,11 @@ overlapping on very small screens with five stations.
 | 1.4.11 | Non-text Contrast (AA) | met | The station signs have a 2 px dark-blue frame; switch buttons show the 3 px focus ring. The lever signs in the picture are decoration of the buttons, whose state is in their names. |
 | 1.4.12 | Text Spacing (AA) | met | Checked automatically with the WCAG text spacing values: no clipped text, no sideways scrolling. |
 | 1.4.13 | Content on Hover or Focus (AA) | n/a | No content appears on hover or focus (switch buttons use `title`, which repeats the visible state). |
-| 2.1.1 | Keyboard (A) | met | Tab reaches every switch, Space/Enter changes it, "Abfahrt" sends the waiting train, Esc or P pauses (covered in game.spec.ts and wcag.spec.ts). |
+| 2.1.1 | Keyboard (A) | partial | Everything the game needs works by keyboard: Tab reaches every switch, Space/Enter changes it, "Abfahrt" sends the waiting train, Esc or P pauses, the speed switch is a radio group (covered in game.spec.ts and wcag.spec.ts). Not by keyboard: the easter eggs (tapping an animal makes it react, e.g. a hen lays an egg). They are decoration without learning content or information, and a Tab stop for every animal would bury the switches. |
 | 2.1.2 | No Keyboard Trap (A) | met | Checked automatically: Tab moves on everywhere; dialogs close with Escape. |
 | 2.1.4 | Character Key Shortcuts (A) | met | "P" pauses only while the focus is inside the game; Esc works anywhere. Tested in wcag.spec.ts. |
 | 2.2.1 | Timing Adjustable (A) | met | Trains leave the signal by themselves after a few seconds; that is the game. "Ruhiger Modus" turns the time limit off: trains wait until "Abfahrt" is pressed (tested in wcag.spec.ts). Without it, the wait time grows by itself when a student is too slow, and Pause works at any time. |
-| 2.2.2 | Pause, Stop, Hide (A) | met | The moving trains are the game; Pause stops them, and the game pauses itself when the tab is hidden. Smoke puffs are off with reduced motion. |
+| 2.2.2 | Pause, Stop, Hide (A) | met | The moving trains are the game; Pause stops them and the animals, and the game pauses itself when the tab is hidden. Animals, smoke and colour cycling (water, wind) stand still with reduced motion. |
 | 2.3.1 | Three Flashes or Below Threshold (A) | met | Nothing flashes. The signal light changes at most once per train. |
 | 2.4.1 | Bypass Blocks (A) | met | `<main>` landmark and a short header; the portal also has a skip link. |
 | 2.4.2 | Page Titled (A) | met | Every screen sets a descriptive `document.title`. |
