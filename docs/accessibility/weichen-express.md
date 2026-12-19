@@ -35,7 +35,7 @@ overlapping on very small screens with five stations.
 | 2.1.2 | No Keyboard Trap (A) | met | Checked automatically: Tab moves on everywhere; dialogs close with Escape. |
 | 2.1.4 | Character Key Shortcuts (A) | met | "P" pauses only while the focus is inside the game; Esc works anywhere. Tested in wcag.spec.ts. |
 | 2.2.1 | Timing Adjustable (A) | met | Trains leave the signal by themselves after a few seconds; that is the game. "Ruhiger Modus" turns the time limit off: trains wait until "Abfahrt" is pressed (tested in wcag.spec.ts). Without it, the wait time grows by itself when a student is too slow, and Pause works at any time. |
-| 2.2.2 | Pause, Stop, Hide (A) | met | The moving trains are the game; Pause stops them and the animals, and the game pauses itself when the tab is hidden. Animals, smoke and colour cycling (water, wind) stand still with reduced motion. |
+| 2.2.2 | Pause, Stop, Hide (A) | met | The moving trains are the game; Pause stops them and the animals; and the game pauses itself when the tab is hidden. Pause also stops the colour cycling and the seasonal snowflakes, petals or leaves. Animals, smoke, colour cycling (water, wind) and the seasonal particles stand still or are left out with reduced motion. |
 | 2.3.1 | Three Flashes or Below Threshold (A) | met | Nothing flashes. The signal light changes at most once per train. |
 | 2.4.1 | Bypass Blocks (A) | met | `<main>` landmark and a short header; the portal also has a skip link. |
 | 2.4.2 | Page Titled (A) | met | Every screen sets a descriptive `document.title`. |

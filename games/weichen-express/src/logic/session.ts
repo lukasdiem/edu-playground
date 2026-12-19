@@ -8,6 +8,7 @@ import { addTrain, createEngine, depart, removeTrain, step, toggle, type EngineS
 import { layoutsWith } from './layouts.ts';
 import { orient, settingFor, stationsOf, switchesOf, type Layout, type Orientation, type SwitchStates } from './network.ts';
 import { createRng, type Rng } from './rng.ts';
+import type { Season } from './season.ts';
 import { createTimetable, nextGroup, record, summarize, type Result, type Summary, type Timetable } from './timetable.ts';
 
 /** Seconds an arrived train stays at its station. */
@@ -28,6 +29,8 @@ export interface Session {
   skill: Skill;
   readonly startSkill: Skill;
   region: Region;
+  /** Time of year for the picture only. */
+  season: Season;
   layout: Layout;
   engine: EngineState;
   tt: Timetable;
@@ -60,6 +63,7 @@ export interface SessionOptions {
   variant: number;
   /** Forms that needed practice last time; they come back in this timetable. */
   carry?: readonly Group[];
+  season?: Season;
 }
 
 export function createSession(o: SessionOptions): Session {
@@ -79,6 +83,7 @@ export function createSession(o: SessionOptions): Session {
     skill: o.skill,
     startSkill: o.skill,
     region: regionFor(o.skill.lang),
+    season: o.season ?? { name: 'summer', festival: null },
     layout,
     engine: createEngine(layout, switches),
     tt: createTimetable(topic, stations, undefined, o.carry),

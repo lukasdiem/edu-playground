@@ -43,7 +43,11 @@ function mix(a: string, b: string, t: number): string {
   return `#${((ch(16) << 16) | (ch(8) << 8) | ch(0)).toString(16).padStart(6, '0')}`;
 }
 
-export function createAmbient(world: HTMLCanvasElement, canvas: HTMLCanvasElement, pal: Palette): AmbientView {
+/**
+ * `fall` lists colours of things drifting through the air for the season (snowflakes, petals, leaves);
+ * they are only a few pixels each and never cover the station signs, which are HTML above the canvas.
+ */
+export function createAmbient(world: HTMLCanvasElement, canvas: HTMLCanvasElement, pal: Palette, fall: readonly string[] = []): AmbientView {
   const w = world.width;
   const h = world.height;
   canvas.width = w;
@@ -117,6 +121,19 @@ export function createAmbient(world: HTMLCanvasElement, canvas: HTMLCanvasElemen
       if (d > 0 && d < 40 && ((k + tick) & 1) === 0) buf[leaves.index[k] ?? 0] = leaves.to[k] ?? 0;
     }
     ctx!.putImageData(out, 0, 0);
+    drift(tick * STEP);
+  }
+
+  // Drifting particles: position is a function of time, so nothing accumulates.
+  const flakes = fall.length === 0 ? 0 : Math.round((w * h) / 900);
+  function drift(time: number): void {
+    for (let k = 0; k < flakes; k++) {
+      const speed = 6 + hash2(k, 7) * 8;
+      const y = (hash2(k, 3) * h + time * speed) % (h + 4) - 2;
+      const x = (hash2(k, 5) * w + Math.sin(time * 0.8 + k) * 3 + time * 2) % w;
+      ctx!.fillStyle = fall[k % fall.length] as string;
+      ctx!.fillRect(Math.round(x), Math.round(y), 1, 1);
+    }
   }
 
   return {

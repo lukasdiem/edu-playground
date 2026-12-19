@@ -5,17 +5,23 @@
 import { sample } from '../logic/geometry.ts';
 import { nodes, type Layout } from '../logic/network.ts';
 import type { Prop, Scenery, StationSpot } from '../logic/scenery.ts';
+import type { Season } from '../logic/season.ts';
 import { AZULEJO, PALETTES, RAIL, type Palette } from './palette.ts';
 import { hash2, noise, Pix } from './pixels.ts';
+import { lookFor, type Look } from './seasons.ts';
 
-export function renderWorld(layout: Layout, scenery: Scenery, canvas: HTMLCanvasElement): void {
+/** How the current picture looks this time of year; set at the start of each `renderWorld` call. */
+let look: Look = lookFor({ name: 'summer', festival: null }, 'andalucia');
+
+export function renderWorld(layout: Layout, scenery: Scenery, canvas: HTMLCanvasElement, season: Season = { name: 'summer', festival: null }): void {
+  look = lookFor(season, scenery.region);
   canvas.width = scenery.width;
   canvas.height = scenery.height;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   ctx.imageSmoothingEnabled = false;
   const px = new Pix(ctx);
-  const pal = PALETTES[scenery.region];
+  const pal = look.palette(PALETTES[scenery.region]);
   ground(px, scenery, pal);
   for (const f of scenery.fields) field(px, f.rect);
   for (const p of scenery.ponds) pond(px, p.x, p.y, p.rx, p.ry, pal);
@@ -27,6 +33,22 @@ export function renderWorld(layout: Layout, scenery: Scenery, canvas: HTMLCanvas
   for (const prop of scenery.props) items.push({ y: prop.footprint.y1, draw: () => drawProp(px, prop, pal) });
   for (const s of scenery.stations) items.push({ y: s.building.y1, draw: () => building(px, layout, s, pal) });
   items.sort((a, b) => a.y - b.y).forEach((i) => i.draw());
+  if (look.marigolds) for (const st of scenery.stations) marigolds(px, scenery, st);
+}
+
+/** Cempasúchil, the orange marigolds of the Día de Muertos, in front of every station. */
+function marigolds(px: Pix, s: Scenery, st: StationSpot): void {
+  const b = st.building;
+  // Along the front of the building and around it, wherever the ground is free.
+  for (let k = 0; k < 90; k++) {
+    const i = Math.round(b.x0 - 6 + hash2(k, b.x0) * (b.x1 - b.x0 + 12));
+    const j = Math.round(b.y0 - 4 + hash2(b.y1, k) * (b.y1 - b.y0 + 10));
+    if (i < 0 || j < 0 || j + 2 >= s.height || i + 1 >= s.width) continue;
+    if (s.mask[j * s.width + i] || s.mask[(j + 2) * s.width + i] || s.mask[j * s.width + i + 1]) continue;
+    px.p('#3f7a32', i, j + 2);
+    px.p(k % 3 === 0 ? '#ffb02e' : '#f27a0c', i, j, 2, 2);
+    px.p('#ffd36b', i, j);
+  }
 }
 
 function ground(px: Pix, s: Scenery, pal: Palette): void {
@@ -36,16 +58,21 @@ function ground(px: Pix, s: Scenery, pal: Palette): void {
       let col = pal.ground[Math.min(4, Math.floor(n * 5))] as string;
       const d = noise(i + 500, j + 300, 22);
       if (d > 0.72) col = d > 0.8 ? pal.dirt[0] : pal.dirt[1];
+      if (look.snow > 0) {
+        const sn = noise(i + 900, j + 40, 14) + (hash2(i, j) - 0.5) * 0.08;
+        if (sn < look.snow) col = sn < look.snow - 0.08 ? SNOW[0] : SNOW[1];
+      }
       px.p(col, i, j);
     }
   }
   // Flowers and grass tufts on free ground only.
-  for (let k = 0; k < (s.width * s.height) / 80; k++) {
+  for (let k = 0; k < ((s.width * s.height) / 80) * look.flowers; k++) {
     const i = Math.floor(hash2(k, 1) * s.width);
     const j = Math.floor(hash2(k, 2) * s.height);
     if (s.mask[j * s.width + i]) continue;
     const t = hash2(k, 3);
-    if (t < 0.25) px.p(pal.flowers[k % pal.flowers.length] as string, i, j);
+    if (look.leaves.length > 0 && t > 0.7) px.p(look.leaves[k % look.leaves.length] as string, i, j);
+    else if (t < 0.25) px.p(pal.flowers[k % pal.flowers.length] as string, i, j);
     else {
       px.p(pal.ground[0], i, j);
       px.p(pal.ground[1], i, j - 1);
@@ -57,7 +84,8 @@ function field(px: Pix, r: { x0: number; y0: number; x1: number; y1: number }): 
   for (let j = Math.ceil(r.y0); j <= r.y1; j++) {
     for (let i = Math.ceil(r.x0); i <= r.x1; i++) {
       const row = (j - Math.ceil(r.y0)) % 3;
-      px.p(row === 0 ? '#b8923a' : hash2(i, j) > 0.5 ? '#e3c25e' : '#d4ae48', i, j);
+      const [furrow, a, b] = look.field;
+      px.p(row === 0 ? furrow : hash2(i, j) > 0.5 ? a : b, i, j);
     }
   }
 }
@@ -157,7 +185,26 @@ function roof(px: Pix, x: number, y: number, w: number, h: number, pal: Palette)
     px.p((top ? pal.roofLight[j % 2] : pal.roofDark[j % 2]) as string, x + i, y + j);
   }
   px.p(pal.roofLine, x, y + Math.floor(h / 2), w, 1);
+  if (look.snow > 0) {
+    for (let i = 0; i < w; i++) {
+      const depth = 1 + (hash2(x + i, y) > 0.6 ? 1 : 0);
+      px.p(SNOW[0], x + i, y, 1, depth);
+      px.p(SNOW[1], x + i, y + depth, 1, 1);
+    }
+  }
+  if (look.lights) for (let i = 1; i < w - 1; i += 2) px.p(LIGHTS[((i >> 1) + x) % LIGHTS.length] as string, x + i, y + h);
+  if (look.papelPicado) {
+    for (let i = 0; i + 3 <= w; i += 4) {
+      const c = PICADO[((i >> 2) + x) % PICADO.length] as string;
+      px.p(c, x + i, y + h, 3, 2);
+      px.p(c, x + i + 1, y + h + 2, 1, 1);
+    }
+  }
 }
+
+const SNOW = ['#f4f7fb', '#d3dce8'] as const;
+const LIGHTS = ['#ff4d4d', '#ffd84d', '#5fd35f', '#59a8ff'];
+const PICADO = ['#e6408b', '#f2841a', '#8e44ad', '#2fbf71', '#f5d000', '#2d8fe0'];
 
 function building(px: Pix, layout: Layout, s: StationSpot, pal: Palette): void {
   const b = s.building;
@@ -192,12 +239,35 @@ export const OLIVE = ['#4b5a3c', '#5d6d48', '#73845a', '#8a9a6e', '#a9b88c'];
 export const OAK = ['#1f4424', '#285530', '#336638', '#3f7843', '#4f8a50'];
 export const PINE = ['#163a26', '#1d4a30', '#265c3a', '#307045', '#3d8352'];
 
-function crown(px: Pix, a: number, cy: number, r: number, pal: string[]): void {
+function crown(px: Pix, a: number, cy: number, r: number, base: string[], deciduous = false): void {
+  if (deciduous && look.bare) {
+    bare(px, a, cy, r);
+    return;
+  }
+  const pal = deciduous && look.autumn ? look.autumn : base;
   for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) {
     const d = Math.hypot(i, j * 1.05);
     if (d <= r + (hash2(a + i, cy + j) - 0.5) * 1.2) {
       const l = (-i - j * 1.4) / (2 * r) + (hash2(a * 3 + i, cy * 3 + j) - 0.5) * 0.5;
-      px.p((d > r - 1 ? pal[0] : l > 0.35 ? pal[4] : l > 0 ? pal[3] : l > -0.35 ? pal[2] : pal[1]) as string, a + i, cy + j);
+      let col = (d > r - 1 ? pal[0] : l > 0.35 ? pal[4] : l > 0 ? pal[3] : l > -0.35 ? pal[2] : pal[1]) as string;
+      const h = hash2(a * 5 + i, cy * 7 + j);
+      if (look.snow > 0 && l > 0.3 && j < 0) col = SNOW[h > 0.5 ? 0 : 1] as string;
+      else if (look.blossom.length > 0 && h > 0.78) col = look.blossom[Math.floor(h * 97) % look.blossom.length] as string;
+      px.p(col, a + i, cy + j);
+    }
+  }
+}
+
+/** A tree without leaves in winter: a few forked branches. */
+function bare(px: Pix, a: number, cy: number, r: number): void {
+  const wood = ['#4a3320', '#5e4430'];
+  for (let k = 0; k < 5; k++) {
+    const ang = -Math.PI / 2 + (k - 2) * 0.55;
+    for (let t = 0; t < r; t++) {
+      const x = a + Math.cos(ang) * t;
+      const y = cy + r * 0.6 + Math.sin(ang) * t * 1.1;
+      px.p(wood[t % 2] as string, x, y);
+      if (look.snow > 0 && t > r - 3) px.p(SNOW[0], x, y - 1);
     }
   }
 }
@@ -227,7 +297,7 @@ function drawProp(px: Pix, p: Prop, pal: Palette): void {
     case 'oak':
       px.shadow(x + 2, y + 1, 6, 2);
       px.p('#4a3320', x - 1, y - 6, 3, 7);
-      crown(px, x, y - 12, 6, OAK);
+      crown(px, x, y - 12, 6, OAK, true);
       return;
     case 'pine': {
       px.shadow(x + 2, y + 1, 5, 2);

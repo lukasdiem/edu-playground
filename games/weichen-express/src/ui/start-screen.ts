@@ -10,7 +10,9 @@ import { createHerd, stepHerd } from '../logic/critters.ts';
 import { createCritterView } from '../render/critters.ts';
 import { PALETTES } from '../render/palette.ts';
 import { createTrainView } from '../render/trains.ts';
+import { lookFor } from '../render/seasons.ts';
 import { renderWorld } from '../render/world.ts';
+import { currentSeason } from './season.ts';
 import type { Ctx, View } from './context.ts';
 import { button, h, icon, prefersReducedMotion } from './dom.ts';
 import { progressCard } from './progress-card.ts';
@@ -121,21 +123,24 @@ export function renderStart(ctx: Ctx, notice?: string): View {
   return { el, title: t('start.title'), destroy: hero.stop };
 }
 
-/** A still from the game: the fork near Sevilla with a train about to reach the switch. */
+/** A still from the game: a fork with a train about to reach the switch, in the colours of the season. */
 function heroPicture(): { el: HTMLElement; stop(): void } {
   const layout = layoutsWith(3)[0];
   const wrap = h('div', { class: 'hero__art', attrs: { 'aria-hidden': 'true' } });
   let raf = 0;
   const result = { el: wrap, stop: () => cancelAnimationFrame(raf) };
   if (!layout) return result;
-  const scenery = buildScenery(layout, 'andalucia', 7);
+  const season = currentSeason();
+  // In winter the hero shows the snowy meseta; the rest of the year the orange groves of Andalucía.
+  const region = season.name === 'winter' ? 'castilla' : 'andalucia';
+  const scenery = buildScenery(layout, region, 7);
   const world = h('canvas', { class: 'pixel' });
   const ambientCanvas = h('canvas', { class: 'pixel' });
   const critterCanvas = h('canvas', { class: 'pixel' });
   const trains = h('canvas', { class: 'pixel' });
   wrap.append(world, ambientCanvas, critterCanvas, trains);
   try {
-    renderWorld(layout, scenery, world);
+    renderWorld(layout, scenery, world, season);
     const engine = createEngine(layout, {});
     addTrain(engine, 0, 0);
     for (let i = 0; i < 20; i++) step(engine, 0.1, 30);
@@ -144,7 +149,7 @@ function heroPicture(): { el: HTMLElement; stop(): void } {
     const critters = createCritterView(critterCanvas, layout.width, layout.height);
     critters.draw(herd);
     if (!prefersReducedMotion()) {
-      const ambient = createAmbient(world, ambientCanvas, PALETTES.andalucia);
+      const ambient = createAmbient(world, ambientCanvas, PALETTES[region], lookFor(season, region).fall);
       let last = 0;
       const loop = (now: number): void => {
         const dt = last === 0 ? 0 : Math.min(0.1, (now - last) / 1000);

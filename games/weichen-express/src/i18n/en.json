@@ -167,5 +167,9 @@
       "check": "The code is not right. Maybe a symbol was swapped or copied wrongly.",
       "version": "This code is from another game or version and does not fit here."
     }
+  },
+  "festival": {
+    "navidad": "Navidad",
+    "muertos": "Día de Muertos"
   }
 }

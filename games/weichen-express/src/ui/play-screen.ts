@@ -13,7 +13,9 @@ import { createHerd, stepHerd, tapHerd } from '../logic/critters.ts';
 import { createCritterView } from '../render/critters.ts';
 import { PALETTES } from '../render/palette.ts';
 import { createTrainView, type TrainView } from '../render/trains.ts';
+import { lookFor } from '../render/seasons.ts';
 import { renderWorld } from '../render/world.ts';
+import { currentSeason } from './season.ts';
 import type { Ctx, Screen, View } from './context.ts';
 import { button, h, icon, prefersReducedMotion, replayClass } from './dom.ts';
 import { SPEEDS, type Speed } from '../logic/progress.ts';
@@ -56,6 +58,7 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
       seed: newSeed(),
       variant: progress?.timetables ?? 0,
       ...(screen.carry ? { carry: screen.carry } : {}),
+      season: currentSeason(),
     });
   }
   const s: Session = screen.session;
@@ -101,11 +104,11 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
   const ambientCanvas = h('canvas', { class: 'pixel stage__layer' });
   const critterCanvas = h('canvas', { class: 'pixel stage__layer' });
   const trainCanvas = h('canvas', { class: 'pixel stage__layer' });
-  renderWorld(layout, scenery, worldCanvas);
+  renderWorld(layout, scenery, worldCanvas, s.season);
   const herd = createHerd(scenery);
   const critterView = createCritterView(critterCanvas, layout.width, layout.height);
   // Water and wind by colour cycling; still with reduced motion.
-  const ambient = reduced ? null : createAmbient(worldCanvas, ambientCanvas, PALETTES[s.region]);
+  const ambient = reduced ? null : createAmbient(worldCanvas, ambientCanvas, PALETTES[s.region], lookFor(s.season, s.region).fall);
   const trainView: TrainView = createTrainView(trainCanvas, layout, scenery);
   const pct = (v: number, of: number): string => `${(v / of) * 100}%`;
 
@@ -209,6 +212,7 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
     const cargo = cargoOf(current);
     const n = cargo?.number ?? Math.max(1, Math.min(s.started, totalTrains(s)));
     const parts = [t('play.train', { n, total: totalTrains(s) }), t('play.level', { level: s.skill.lang }), t(`region.${s.region}`)];
+    if (s.season.festival) parts.push(t(`festival.${s.season.festival}`));
     if (cargo?.attempt === 2) parts.push(t('play.again'));
     statusText.textContent = parts.join(' · ');
   }
