@@ -1,8 +1,11 @@
 ---
 import '@edu/design-tokens/fonts.css';
 import '@edu/design-tokens/tokens.css';
+import '@edu/theme/switch.css';
 import '../styles/portal.css';
 import favicon from '@edu/design-tokens/brand/favicon.svg?url';
+import { shareMetaTags } from '@edu/share/meta';
+import { THEME_MODES, themeBootScript } from '@edu/theme';
 import type { Locale } from '@edu/i18n';
 import { ROUTES, type Route, type Translate } from '../i18n/index.ts';
 import Logo from './Logo.astro';
@@ -18,6 +21,15 @@ const { lng, t, route, title, description } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const home = `${base}${ROUTES.home[lng]}`;
 // Explicit ?lang= so the language switch is never overridden by the browser-language redirect.
+// Link previews (Teams, WhatsApp, Moodle): every portal page shows the portal card from the site root.
+// Absolute URLs point at the deployed site (meta.ts), also in local test builds with another base.
+const metaTags = shareMetaTags({ title, description, path: ROUTES[route][lng], cardPath: '', imageAlt: t('meta.cardAlt'), locale: lng === 'de' ? 'de_AT' : 'en_GB' });
+// Texts for the color-mode switch, which the client script below builds into the top bar.
+const themeTexts = JSON.stringify({
+  label: t('theme.label'),
+  button: t('theme.button', { mode: '{mode}' }),
+  modes: Object.fromEntries(THEME_MODES.map((m) => [m, t(`theme.modes.${m}`)])),
+});
 const langHref = (l: Locale) => `${base}${ROUTES[route][l]}${route === 'home' ? `?lang=${l}` : ''}`;
 ---
 <!doctype html>
@@ -26,8 +38,11 @@ const langHref = (l: Locale) => `${base}${ROUTES[route][l]}${route === 'home' ? 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
+    {/* Applies the stored color mode before the first paint (see @edu/theme). */}
+    <script is:inline set:html={themeBootScript()} />
     <meta name="description" content={description} />
     <link rel="icon" href={favicon} type="image/svg+xml" />
+    <Fragment set:html={metaTags} />
     <link rel="alternate" hreflang="de" href={`${base}${ROUTES[route].de}`} />
     <link rel="alternate" hreflang="en" href={`${base}${ROUTES[route].en}`} />
     {route === 'home' && (
@@ -54,6 +69,7 @@ const langHref = (l: Locale) => `${base}${ROUTES[route][l]}${route === 'home' ? 
             <a href={langHref(l)} hreflang={l} lang={l} aria-current={l === lng ? 'true' : undefined}>{l.toUpperCase()}</a>
           ))}
         </div>
+        <div class="theme-slot" data-theme-texts={themeTexts}></div>
       </div>
     </header>
     <main id="main" tabindex="-1">
@@ -71,6 +87,12 @@ const langHref = (l: Locale) => `${base}${ROUTES[route][l]}${route === 'home' ? 
     </footer>
     <script>
       import { registerServiceWorker } from '@edu/pwa/register';
+      import { createThemeSwitch, type ThemeSwitchTexts } from '@edu/theme/switch';
+      const slot = document.querySelector<HTMLElement>('.theme-slot');
+      if (slot?.dataset['themeTexts']) {
+        const texts = JSON.parse(slot.dataset['themeTexts']) as ThemeSwitchTexts;
+        slot.replaceWith(createThemeSwitch({ texts }).el);
+      }
       if (import.meta.env.PROD) registerServiceWorker(`${import.meta.env.BASE_URL}sw.js`, import.meta.env.BASE_URL);
     </script>
   </body>

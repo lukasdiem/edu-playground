@@ -9,6 +9,7 @@ export default defineGame({
     de: 'Spanische Sätze fallen herunter. Triff das falsche Wort und lerne die Regel dazu.',
     en: 'Spanish sentences fall from the sky. Hit the wrong word and learn the rule behind it.',
   },
+  tagline: { de: 'Fehler in spanischen Sätzen abschießen', en: 'Shoot down errors in Spanish sentences' },
   subjects: ['language'],
   purposes: ['practice', 'challenge'],
   age: { min: 11, max: 18 },

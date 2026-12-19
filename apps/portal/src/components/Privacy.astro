@@ -16,6 +16,7 @@ const base = import.meta.env.BASE_URL;
 const entries = sortEntries([...GAMES, ...APPS], lng).map((e) => ({
   title: e.title[lng],
   kinds: [...new Set(e.stores.map((s) => s.split(':')[0] ?? s))].map((k) => t(`privacy.kinds.${k}`)),
+  device: [...new Set(e.stores.filter((s) => s.endsWith(':device-opt-in')).map((s) => s.split(':')[0] ?? s))].map((k) => t(`privacy.kinds.${k}`)),
 }));
 ---
 <Layout lng={lng} t={t} route="privacy" title={t('meta.privacyTitle')} description={t('privacy.lead')}>
@@ -32,14 +33,16 @@ const entries = sortEntries([...GAMES, ...APPS], lng).map((e) => ({
 
     <h2>{t('privacy.storedTitle')}</h2>
     <p>{t('privacy.stored')}</p>
+    <p>{t('privacy.device')}</p>
     <dl class="stores" id="stores">
       {entries.map((e) => (
         <div>
           <dt>{e.title}</dt>
-          <dd>{e.kinds.length > 0 ? e.kinds.join(', ') : t('privacy.storedNothing')}</dd>
+          <dd>{e.kinds.length > 0 ? e.kinds.join(', ') : t('privacy.storedNothing')}{e.device.length > 0 && ` – ${t('privacy.storedDevice', { list: e.device.join(', ') })}`}</dd>
         </div>
       ))}
     </dl>
+    <p>{t('privacy.colorMode')}</p>
 
     <h2>{t('privacy.teacherTitle')}</h2>
     <p>{t('privacy.teacher')}</p>

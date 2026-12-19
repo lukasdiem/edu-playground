@@ -32,6 +32,7 @@ all tests pass.
 | [STYLE_GUIDE.md](STYLE_GUIDE.md) | "Kreide" design language: color, type, spacing, motion |
 | [apps/kreide-demo](apps/kreide-demo) | Living demo of the design language with a color tuner ([live](https://lukasdiem.github.io/edu-playground/kreide-demo/)) |
 | [games/error-invaders](games/error-invaders) | First game: shoot the wrong word in falling Spanish sentences; teachers can make their own sets |
+| [games/formel-waage](games/formel-waage) | Rearrange equations and formulas step by step (AHS 3.–5. Klasse); stacked fractions, hints, endless mode, teacher links |
 
 ## Getting started
 

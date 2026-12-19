@@ -1,0 +1,16 @@
+{
+  "name": "@edu/theme",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Color mode (system, light, dark, high contrast): the choice, kept in sessionStorage, the boot script that applies it before the first paint, and the switch for the top bar.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./switch": "./src/switch.ts",
+    "./switch.css": "./src/switch.css",
+    "./vite": "./src/vite.ts"
+  },
+  "scripts": { "test": "vitest run", "typecheck": "tsc -p tsconfig.json" },
+  "dependencies": { "@edu/storage": "workspace:*" },
+  "devDependencies": { "@types/node": "22.20.7", "typescript": "5.9.3", "vitest": "5.1.2" }
+}

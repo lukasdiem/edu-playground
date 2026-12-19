@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { defineGame, schoolLevels, validateManifest, type GameManifest } from '../src/manifest.ts';
+import { TAGLINE_MAX, defineGame, schoolLevels, validateManifest, type GameManifest } from '../src/manifest.ts';
 
 const valid: GameManifest = {
   id: 'demo-game',
@@ -24,6 +24,10 @@ describe('validateManifest', () => {
     expect(defineGame(valid)).toBe(valid);
   });
 
+  it('accepts progress kept on the device after an opt-in switch', () => {
+    expect(validateManifest({ ...valid, privacy: { stores: ['progress:session', 'progress:device-opt-in'] } })).toEqual([]);
+  });
+
   it('reports every problem', () => {
     const bad = {
       ...valid,
@@ -46,6 +50,13 @@ describe('validateManifest', () => {
       ]),
     );
     expect(() => defineGame(bad)).toThrow(/Invalid manifest/);
+  });
+
+  it('checks the optional tagline for the link-preview card', () => {
+    expect(validateManifest({ ...valid, tagline: { de: 'Kurz und klar', en: 'Short and clear' } })).toEqual([]);
+    const errors = validateManifest({ ...valid, tagline: { de: 'x'.repeat(TAGLINE_MAX + 1), en: '' } });
+    expect(errors).toContain(`tagline.de must be at most ${TAGLINE_MAX} characters`);
+    expect(errors.some((e) => e.startsWith('tagline.en'))).toBe(true);
   });
 });
 

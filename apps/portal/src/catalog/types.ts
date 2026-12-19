@@ -9,6 +9,8 @@ export interface AppManifest {
   id: string;
   title: LocalizedText;
   summary: LocalizedText;
+  /** A few words for the link preview card (see GameManifest.tagline). */
+  tagline?: LocalizedText;
   icon: IconName;
   offline: boolean;
   privacy: { stores: StorageDeclaration[] };

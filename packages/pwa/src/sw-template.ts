@@ -7,6 +7,10 @@
  * `pages` limits which navigations the worker answers. Without it, every navigation in its scope gets
  * the cached `./` (fine for a one-page game in its own folder). A worker at the site root must pass
  * its own pages, so navigations to games and apps below it still reach the network.
+ *
+ * Cache names end with the worker's scope, because pull request previews (`/pr-preview/pr-<n>/`)
+ * run the same apps on the same origin: without it, a preview's worker would delete the live site's
+ * cache when it activates, and the other way round.
  */
 export function serviceWorkerSource(
   cacheName: string,
@@ -19,15 +23,19 @@ const CACHE = ${JSON.stringify(cacheName)};
 const PREFIX = ${JSON.stringify(cachePrefix)};
 const FILES = ${JSON.stringify(['./', ...files])};
 const PAGES = ${JSON.stringify(pages ?? null)};
+const SCOPE = '@' + self.registration.scope;
+const SCOPED_CACHE = CACHE + SCOPE;
+/** Older caches of this app in this scope, and caches from before names carried a scope. */
+const isOldCache = (k) => k.startsWith(PREFIX) && k !== SCOPED_CACHE && (k.endsWith(SCOPE) || !k.includes('@'));
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(SCOPED_CACHE).then((cache) => cache.addAll(FILES)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith(PREFIX) && k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter(isOldCache).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });

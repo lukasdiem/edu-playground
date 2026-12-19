@@ -2,7 +2,8 @@
  * Versioned, namespaced key-value store over `sessionStorage`.
  *
  * Keys look like `edu:<gameId>:v<version>:<key>`. Values are JSON. Everything is gone when the tab
- * closes. If storage is unavailable (private mode, quota), the store keeps working in memory.
+ * closes. `deviceBackend()` (localStorage) is only for data a student chose to keep on the device
+ * with an explicit switch, declared as `<kind>:device-opt-in` in the manifest (decision 15). If storage is unavailable (private mode, quota), the store keeps working in memory.
  * A future backend implements the same `StorageBackend` interface, so games never change.
  */
 
@@ -48,6 +49,22 @@ export function createMemoryBackend(): StorageBackend {
 function defaultBackend(): StorageBackend {
   try {
     const s = globalThis.sessionStorage;
+    const probe = '__edu_probe__';
+    s.setItem(probe, '1');
+    s.removeItem(probe);
+    return s;
+  } catch {
+    return createMemoryBackend();
+  }
+}
+
+/**
+ * `localStorage`, or memory when that is not available. Use it only behind an opt-in switch the student
+ * turns on, for game progress, never for anything about the person (see COMPLIANCE.md).
+ */
+export function deviceBackend(): StorageBackend {
+  try {
+    const s = globalThis.localStorage;
     const probe = '__edu_probe__';
     s.setItem(probe, '1');
     s.removeItem(probe);

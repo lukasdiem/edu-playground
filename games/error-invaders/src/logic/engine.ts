@@ -9,13 +9,18 @@
  * - A sentence with an error that lands shows its fix and comes back once at the end.
  * - A streak makes sentences fall faster and, from STREAK_FOR_TWO, two can be on screen.
  *   Two misses in a row switch on a calmer pace until the next success.
+ * - Tempo "untimed" has no time limit (WCAG 2.2.1): sentences sink to HOLD_Y and wait there
+ *   until they are answered; they never land.
  */
 import type { Sentence } from './sentence.ts';
 
-export type Tempo = 'calm' | 'normal' | 'fast';
+export type Tempo = 'untimed' | 'calm' | 'normal' | 'fast';
+export const TEMPOS: readonly Tempo[] = ['untimed', 'calm', 'normal', 'fast'];
 
 /** Seconds a sentence needs to fall the whole board at the base speed. */
-export const FALL_SECONDS: Record<Tempo, number> = { calm: 24, normal: 16, fast: 11 };
+export const FALL_SECONDS: Record<Tempo, number> = { untimed: 24, calm: 24, normal: 16, fast: 11 };
+/** Without a time limit, sentences stop here, above the ledge, until they are answered. */
+export const HOLD_Y = 0.8;
 export const STREAK_SPEEDUP = 0.07;
 export const MAX_STREAK_BONUS = 10;
 export const CALM_FACTOR = 0.75;
@@ -190,8 +195,9 @@ export function step(state: GameState, dt: number): GameEvent[] {
   // Count down first, so a gap started by a landing in this step is fully kept.
   state.spawnIn -= dt;
 
+  const floor = state.tempo === 'untimed' ? HOLD_Y : 1;
   for (const invader of [...state.invaders]) {
-    invader.y = Math.min(1, invader.y + dy);
+    invader.y = Math.min(floor, invader.y + dy);
     if (invader.y < 1) continue;
     if (!hasError(state, invader.item)) {
       const points = success(state, invader);

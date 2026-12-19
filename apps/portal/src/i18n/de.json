@@ -3,7 +3,9 @@
     "title": "Edu Playground – Lernspiele für die Schule",
     "description": "Experimentelle Lernspiele für die Sekundarstufe II. Ohne Anmeldung, ohne Werbung, offline nutzbar.",
     "privacyTitle": "Datenschutz – Edu Playground",
-    "imprintTitle": "Impressum – Edu Playground"
+    "imprintTitle": "Impressum – Edu Playground",
+    "tagline": "Lernspiele für die Schule",
+    "cardAlt": "Edu Playground – Lernspiele für die Schule"
   },
   "skip": "Zum Inhalt springen",
   "brand": "Edu Playground",
@@ -17,6 +19,16 @@
   },
   "lang": {
     "label": "Sprache"
+  },
+  "theme": {
+    "label": "Farbmodus",
+    "button": "Farbmodus: {{mode}}",
+    "modes": {
+      "auto": "Wie am Gerät",
+      "light": "Hell",
+      "dark": "Dunkel",
+      "contrast": "Hoher Kontrast"
+    }
   },
   "hero": {
     "kicker": "Lernspiele für die Sekundarstufe II",
@@ -87,7 +99,8 @@
     "offlineNo": "Nein, braucht Internet",
     "stores": "Gespeichert",
     "storesNone": "Nichts",
-    "storesTab": "Nur in diesem Tab: {{list}}"
+    "storesTab": "Nur in diesem Tab: {{list}}",
+    "storesDevice": "Auf Wunsch auch auf diesem Gerät: {{list}}"
   },
   "apps": {
     "title": "Apps",
@@ -108,6 +121,7 @@
     "storedTitle": "Was im Browser gespeichert wird",
     "stored": "Manche Spiele merken sich deinen Fortschritt, damit er ein Neuladen übersteht. Das liegt nur im Sitzungsspeicher dieses Browser-Tabs und ist weg, sobald du den Tab schließt. Die Liste unten entsteht automatisch aus den Angaben der Spiele selbst.",
     "storedNothing": "speichert nichts",
+    "colorMode": "Wählst du oben einen Farbmodus (hell, dunkel oder hoher Kontrast), merkt sich derselbe Sitzungsspeicher auch diese Wahl, damit sie in den Spielen gilt. Auch sie ist weg, sobald du den Tab schließt.",
     "offlineTitle": "Offline spielen",
     "offline": "Damit Spiele auch ohne Internet laufen, legt der Browser die Programmdateien (Seiten, Bilder, Schriften) in einem Zwischenspeicher ab. Darin stehen nie Ergebnisse oder Eingaben. Du kannst ihn in den Browser-Einstellungen unter „Websitedaten“ löschen.",
     "teacherTitle": "Aufgaben von Lehrkräften",
@@ -127,7 +141,9 @@
       "progress": "Fortschritt",
       "settings": "Einstellungen",
       "teacher-sets": "Aufgaben von Lehrkräften"
-    }
+    },
+    "device": "Manche Spiele haben einen Schalter „Fortschritt auf diesem Gerät merken“. Nur wenn du ihn selbst einschaltest, bleiben deine Sterne im Speicher dieses Browsers (localStorage), auch nach dem Schließen. Gespeichert wird nur der Spielfortschritt, kein Name und nichts über dich, und nichts wird verschickt. Schaltest du ihn aus, wird der Fortschritt vom Gerät gelöscht. Weil das nur auf deinen ausdrücklichen Wunsch passiert, gibt es keinen Cookie-Banner.",
+    "storedDevice": "auf Wunsch auch auf dem Gerät: {{list}}"
   },
   "imprint": {
     "title": "Impressum",

@@ -3,6 +3,7 @@ import {
   FALL_SECONDS,
   FIRST_SPAWN_DELAY,
   GAP_AFTER_RESOLVE,
+  HOLD_Y,
   createGame,
   letPass,
   maxOnScreen,
@@ -243,5 +244,26 @@ describe('summary', () => {
     spawnNext(rough);
     step(rough, 100);
     expect(summarize(rough).stars).toBe(1);
+  });
+});
+
+describe('tempo "untimed" (WCAG 2.2.1: no time limit)', () => {
+  it('lets a sentence sink to HOLD_Y and wait there until it is answered', () => {
+    const state = createGame(sentences(WRONG, RIGHT), { tempo: 'untimed' });
+    const id = spawnNext(state);
+    const events: GameEvent[] = [];
+    for (let i = 0; i < 2000; i++) events.push(...step(state, 0.1)); // 200 s, far longer than a fall
+    expect(events.some((e) => e.type === 'landed' || e.type === 'letThrough')).toBe(false);
+    expect(state.invaders.find((i) => i.id === id)?.y).toBe(HOLD_Y);
+    expect(state.missesInRow).toBe(0);
+    expect(shoot(state, id, 1).map((e) => e.type)).toEqual(['hit']);
+  });
+
+  it('a correct sentence waits for "Passt" instead of landing', () => {
+    const state = createGame(sentences(RIGHT), { tempo: 'untimed' });
+    const id = spawnNext(state);
+    for (let i = 0; i < 1000; i++) step(state, 0.1);
+    expect(state.phase).toBe('playing');
+    expect(letPass(state, id).map((e) => e.type)).toContain('letThrough');
   });
 });

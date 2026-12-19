@@ -88,7 +88,14 @@ Neutrals are tinted toward Donau (hue 235) so greys feel cool and clean rather t
 ### 2.3 Color roles
 
 Components use **roles**, never palette tones. Light and dark themes are both first-class; the theme
-follows `prefers-color-scheme` and can be toggled (preference kept in `sessionStorage`).
+follows `prefers-color-scheme` and can be changed with the color-mode switch in every top bar
+(`packages/theme`: Wie am Gerät, Hell, Dunkel, Hoher Kontrast; the choice is kept in `sessionStorage`).
+
+**High contrast** (`data-theme="contrast"`) is a light theme for low vision and bright projectors: pure
+white surfaces, near-black ink (Neutral 4), tone 30 for colored text, lines and subject accents, tone 95
+containers, Neutral 10 outlines and Neutral-variant 30 dividers. Every text pair reaches 7:1 (AAA) and
+every UI pair 4.5:1. The accent fill stays Marille 70 with Marille 10 ink, so the play button still looks
+like ours. Components need nothing extra: the role tokens change underneath them.
 
 | Role token | Light | Dark | Use |
 |---|---|---|---|
@@ -395,4 +402,3 @@ one accent moment per screen, and real game previews on the catalog.
 - Is Donau + Marille the right core pair, or should the accent be cooler (e.g. a magenta) for older
   students?
 - Should Sekundarstufe II games use a calmer variant (fewer springs, less accent)?
-- Do we want a high-contrast theme in addition to light and dark from the start?

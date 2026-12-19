@@ -21,7 +21,7 @@ main:focus { outline: none; }
 [hidden] { display: none !important; }
 p { hyphens: auto; }
 h1, h2, h3, p, ul, dl { margin: 0; }
-h1, h2 { text-wrap: balance; }
+h1, h2 { text-wrap: balance; overflow-wrap: break-word; hyphens: auto; } /* long German words must not run off a 320 px screen (WCAG 1.4.10) */
 a { color: var(--kr-primary); }
 :focus-visible { outline: 3px solid var(--kr-focus-ring); outline-offset: 2px; border-radius: var(--kr-shape-sm); }
 .skip { position: absolute; left: -999px; top: var(--kr-space-2); }
@@ -274,3 +274,6 @@ a { color: var(--kr-primary); }
 .footer p { flex: 1 1 24ch; color: var(--kr-on-surface-variant); font: var(--kr-label-md); font-weight: 400; }
 .footer__links { display: flex; flex-wrap: wrap; gap: 0 var(--kr-space-4); }
 .footer a:not(.brand) { font: var(--kr-label-lg); display: inline-flex; align-items: center; min-height: var(--kr-target); }
+
+/* Placeholder for the color-mode switch until the script builds it, so the top bar does not shift. */
+.theme-slot { width: var(--kr-target); height: var(--kr-target); flex: none; }

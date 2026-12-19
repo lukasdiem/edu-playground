@@ -48,7 +48,7 @@ export function validateAppManifest(m: AppManifest): string[] {
   }
   if (!(m.icon in ICONS)) errors.push(`unknown icon: ${String(m.icon)}`);
   if (typeof m.offline !== 'boolean') errors.push('offline must be true or false');
-  for (const s of m.privacy?.stores ?? []) if (!/^[a-z-]+:session$/.test(s)) errors.push(`invalid storage declaration: ${s}`);
+  for (const s of m.privacy?.stores ?? []) if (!/^[a-z-]+:(session|device-opt-in)$/.test(s)) errors.push(`invalid storage declaration: ${s}`);
   return errors;
 }
 

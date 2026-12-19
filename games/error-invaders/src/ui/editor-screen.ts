@@ -3,6 +3,8 @@
  * one-line rule) or paste many lines in the text format. Share as a file or a link. Nothing leaves
  * the browser unless the teacher sends the file or link themselves.
  */
+import { shareLink } from '@edu/share';
+import { openQrDialog } from '@edu/share/qr';
 import { MAX_RULE_CHARS, markError, parseSentence, plainWords, type Line } from '../logic/sentence.ts';
 import { fileNameFor, formatSetText, parseSetText, setFromFile, toSetFile, validateSetFile, type SetFile } from '../logic/sets.ts';
 import { encodeSet, shareUrl } from '../logic/share.ts';
@@ -325,6 +327,40 @@ export function renderEditor(ctx: Ctx, screen: Extract<Screen, { name: 'editor' 
         const messages = [copied ? t('editor.linkCopied') : t('editor.linkReady')];
         if (url.length > LONG_LINK) messages.push(t('editor.linkLong'));
         setStatus({ kind: url.length > LONG_LINK ? 'info' : 'success', text: messages.join(' ') });
+      },
+    }),
+    button({
+      variant: 'outlined',
+      label: t('editor.share'),
+      icon: 'share',
+      onClick: async () => {
+        const file = currentFile();
+        if (!file) return;
+        const url = shareUrl(window.location.href, await encodeSet(file));
+        // The text says what is shared: the preview card only knows the game, not the set.
+        const text = t('editor.shareText', { title: file.title, count: file.sentences.length });
+        const result = await shareLink({ title: file.title, text, url });
+        if (result === 'shared') setStatus({ kind: 'success', text: t('editor.shared') });
+        else if (result === 'copied') setStatus({ kind: 'success', text: t('editor.shareCopied') });
+        else if (result === 'failed') setStatus({ kind: 'info', text: t('editor.shareFailed') });
+      },
+    }),
+    button({
+      variant: 'outlined',
+      label: t('editor.qr'),
+      icon: 'qr_code',
+      onClick: async () => {
+        const file = currentFile();
+        if (!file) return;
+        const url = shareUrl(window.location.href, await encodeSet(file));
+        await openQrDialog(url, {
+          title: file.title,
+          hint: t('editor.qrHint'),
+          codeLabel: t('editor.qrLabel', { title: file.title }),
+          dense: t('editor.qrDense'),
+          tooLong: t('editor.qrTooLong'),
+          close: t('editor.qrClose'),
+        });
       },
     }),
   );

@@ -8,7 +8,8 @@ again. There are no lives: a sentence that lands shows its fix and comes back on
 - **Levels:** ser/estar, gender and agreement, gustar, por/para, false friends (incl. German ones such as
   *mantel* or *gimnasio*), accents, and a mixed level with correct sentences to let through ("Passt").
 - **Input:** tap or click a word; keyboard: arrows to aim, Space/Enter to hit, P or Esc to pause.
-- **Tempo:** calm, normal or quick, chosen on the start screen (WCAG 2.2.1: timing adjustable, plus pause).
+- **Tempo:** without time limit (sentences wait above the ledge until answered), calm, normal or quick,
+  chosen on the start screen (WCAG 2.2.1: the time limit can be turned off; pause in every tempo).
 
 ## Teacher sets
 

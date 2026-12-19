@@ -13,10 +13,16 @@ importers:
       '@edu/design-tokens':
         specifier: workspace:*
         version: link:../../packages/design-tokens
+      '@edu/share':
+        specifier: workspace:*
+        version: link:../../packages/share
     devDependencies:
       '@axe-core/playwright':
         specifier: 4.14.1
         version: 4.14.1(playwright-core@1.63.0)
+      '@edu/test-utils':
+        specifier: workspace:*
+        version: link:../../packages/test-utils
       '@material/material-color-utilities':
         specifier: 0.4.0
         version: 0.4.0
@@ -41,6 +47,12 @@ importers:
       '@edu/pwa':
         specifier: workspace:*
         version: link:../../packages/pwa
+      '@edu/share':
+        specifier: workspace:*
+        version: link:../../packages/share
+      '@edu/theme':
+        specifier: workspace:*
+        version: link:../../packages/theme
       astro:
         specifier: 7.4.14
         version: 7.4.14(@types/node@22.20.7)(esbuild@0.28.2)(yaml@2.9.1)
@@ -81,12 +93,70 @@ importers:
       '@edu/pwa':
         specifier: workspace:*
         version: link:../../packages/pwa
+      '@edu/share':
+        specifier: workspace:*
+        version: link:../../packages/share
       '@edu/storage':
         specifier: workspace:*
         version: link:../../packages/storage
+      '@edu/theme':
+        specifier: workspace:*
+        version: link:../../packages/theme
       i18next:
         specifier: 27.2.11
         version: 27.2.11(typescript@5.9.3)
+    devDependencies:
+      '@axe-core/playwright':
+        specifier: 4.14.1
+        version: 4.14.1(playwright-core@1.63.0)
+      '@edu/test-utils':
+        specifier: workspace:*
+        version: link:../../packages/test-utils
+      '@playwright/test':
+        specifier: 1.63.0
+        version: 1.63.0
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+      vite:
+        specifier: 8.4.2
+        version: 8.4.2(@types/node@22.20.7)(esbuild@0.28.2)(yaml@2.9.1)
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@22.20.7)(vite@8.4.2(@types/node@22.20.7)(esbuild@0.28.2)(yaml@2.9.1))
+
+  games/formel-waage:
+    dependencies:
+      '@edu/design-tokens':
+        specifier: workspace:*
+        version: link:../../packages/design-tokens
+      '@edu/game-sdk':
+        specifier: workspace:*
+        version: link:../../packages/game-sdk
+      '@edu/i18n':
+        specifier: workspace:*
+        version: link:../../packages/i18n
+      '@edu/pwa':
+        specifier: workspace:*
+        version: link:../../packages/pwa
+      '@edu/share':
+        specifier: workspace:*
+        version: link:../../packages/share
+      '@edu/storage':
+        specifier: workspace:*
+        version: link:../../packages/storage
+      '@edu/theme':
+        specifier: workspace:*
+        version: link:../../packages/theme
+      i18next:
+        specifier: 27.2.11
+        version: 27.2.11(typescript@5.9.3)
+      katex:
+        specifier: 0.19.1
+        version: 0.19.1
     devDependencies:
       '@axe-core/playwright':
         specifier: 4.14.1
@@ -155,6 +225,22 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@types/node@22.20.7)(vite@8.4.2(@types/node@22.20.7)(esbuild@0.28.2)(yaml@2.9.1))
 
+  packages/share:
+    dependencies:
+      qrcode-generator:
+        specifier: 2.0.4
+        version: 2.0.4
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@22.20.7)(vite@8.4.2(@types/node@22.20.7)(esbuild@0.28.2)(yaml@2.9.1))
+
   packages/storage:
     devDependencies:
       '@types/node':
@@ -181,6 +267,22 @@ importers:
       typescript:
         specifier: 5.9.3
         version: 5.9.3
+
+  packages/theme:
+    dependencies:
+      '@edu/storage':
+        specifier: workspace:*
+        version: link:../storage
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@22.20.7)(vite@8.4.2(@types/node@22.20.7)(esbuild@0.28.2)(yaml@2.9.1))
 
 packages:
 
@@ -1191,6 +1293,10 @@ packages:
     resolution: {integrity: sha512-yPVavfyCcRhmorC7rWlkHn15b4wDVgVmBA7kV4QVBsF7kv/9TKJAbAXVTxvTnwP8HHKjRCJDClKbciiYS7p0DQ==}
     engines: {node: '>=16'}
 
+  commander@15.1.0:
+    resolution: {integrity: sha512-cgnQ88TRrWcC7pVq46RzJVRMktu3W2RcbnoidnfBsl1bmDCBwJS/udcIZpKoCrbAYYaCqsz1yZCVIgbIaU3ddQ==}
+    engines: {node: '>=22.12.0'}
+
   common-ancestor-path@2.0.0:
     resolution: {integrity: sha512-dnN3ibLeoRf2HNC+OlCiNc5d2zxbLJXOtiZUudNFSXZrNSydxcCsSpRzXwfu7BBWCIfHPw+xTayeBvJCP/D8Ng==}
     engines: {node: '>= 18'}
@@ -1406,6 +1512,10 @@ packages:
 
   jsonc-parser@3.3.1:
     resolution: {integrity: sha512-HUgH65KyejrUFPvHFPbqOY0rsFip3Bo5wb4ngvdi1EpCYWUQDC5V+Y7mZws+DLkr4M//zQJoanu1SP+87Dv1oQ==}
+
+  katex@0.19.1:
+    resolution: {integrity: sha512-jG8uKntjSEcm2EpQOh0XturpPuuC9r3Sq5HLHdsFdWZT27E672SF19QEi+of0/YeOy15lDgRhKvr5614uRrEfA==}
+    hasBin: true
 
   kleur@4.1.5:
     resolution: {integrity: sha512-o+NO+8WrRiQEE4/7nwRJhN1HWpVmJm511pBHUxPLtp0BUISzlBplORYSmTclCnJvQq2tKu/sgl3xVpkc7ZWuQQ==}
@@ -1627,6 +1737,9 @@ packages:
 
   property-information@7.2.0:
     resolution: {integrity: sha512-IAtzIB6sUiWaJYrX9smp3V46pBGbBeLFRGdh25kg1334VcBlD8HzhPeNIWQH9zhGmo2itIe25EHt9dQP7G5hmg==}
+
+  qrcode-generator@2.0.4:
+    resolution: {integrity: sha512-mZSiP6RnbHl4xL2Ap5HfkjLnmxfKcPWpWe/c+5XxCuetEenqmNFf1FH/ftXPCtFG5/TDobjsjz6sSNL0Sr8Z9g==}
 
   radix3@1.1.2:
     resolution: {integrity: sha512-b484I/7b8rDEdSDKckSSBA8knMpcdsXudlE/LNL639wFoHKwLbEkQFZHWEYwDC0wa0FKUcCY+GAF73Z7wxNVFA==}
@@ -3039,6 +3152,8 @@ snapshots:
 
   commander@11.1.0: {}
 
+  commander@15.1.0: {}
+
   common-ancestor-path@2.0.0: {}
 
   cookie-es@1.2.3: {}
@@ -3256,6 +3371,10 @@ snapshots:
 
   jsonc-parser@3.3.1: {}
 
+  katex@0.19.1:
+    dependencies:
+      commander: 15.1.0
+
   kleur@4.1.5: {}
 
   lightningcss-android-arm64@1.33.0:
@@ -3432,6 +3551,8 @@ snapshots:
   process-ancestry@0.1.0: {}
 
   property-information@7.2.0: {}
+
+  qrcode-generator@2.0.4: {}
 
   radix3@1.1.2: {}
 

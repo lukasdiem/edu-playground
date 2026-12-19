@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { expectNoA11yViolations, expectOnlyDeclaredStorage, trackForeignRequests, waitForServiceWorker } from '@edu/test-utils/e2e';
+import { expectLinkPreview, expectNoA11yViolations, expectOnlyDeclaredStorage, trackForeignRequests, waitForServiceWorker } from '@edu/test-utils/e2e';
 import { STORAGE_PREFIX, activeCard, playLevel, solveNext } from './helpers.ts';
 
 test.describe('accessibility (WCAG 2.2 AA)', () => {
@@ -84,4 +84,9 @@ test('links the Impressum and Datenschutz pages of the site, in the chosen langu
   const en = page.getByRole('navigation', { name: 'Legal' });
   await expect(en.getByRole('link', { name: 'Imprint' })).toHaveAttribute('href', '../../en/imprint/');
   await expect(en.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '../../en/privacy/');
+});
+
+test('link preview: title, text and a 1200×630 card for chats and Moodle', async ({ page }) => {
+  await page.goto('./');
+  await expectLinkPreview(page, 'Error Invaders');
 });

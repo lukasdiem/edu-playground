@@ -4,13 +4,22 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const css = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8');
-const vars = Object.fromEntries([...css.matchAll(/(--kr-[\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
+const declarations = (block) => Object.fromEntries([...block.matchAll(/(--kr-[\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
+const block = (selector) => {
+  const start = css.indexOf(`${selector} {`);
+  assert.ok(start >= 0, `missing block ${selector}`);
+  return css.slice(start, css.indexOf('\n}', start));
+};
+// The base block holds light and dark; the high-contrast block overrides some roles on top of it.
+const vars = declarations(block(':root'));
+const contrastVars = { ...vars, ...declarations(block(":root[data-theme='contrast']")) };
 
 function resolve(value, theme) {
   const ld = value.match(/^light-dark\((.+),\s*(.+)\)$/);
-  if (ld) return resolve(theme === 'light' ? ld[1].trim() : ld[2].trim(), theme);
+  // High contrast is built on the light scheme (color-scheme: light).
+  if (ld) return resolve(theme === 'dark' ? ld[2].trim() : ld[1].trim(), theme);
   const v = value.match(/^var\((--kr-[\w-]+)\)$/);
-  if (v) return resolve(vars[v[1]], theme);
+  if (v) return resolve((theme === 'contrast' ? contrastVars : vars)[v[1]], theme);
   assert.match(value, /^#[0-9a-f]{6}$/i, `unresolvable color ${value}`);
   return value;
 }
@@ -45,4 +54,18 @@ for (const theme of ['light', 'dark']) {
       assert.ok(r >= 3, `${r.toFixed(2)}:1`);
     });
   }
+}
+
+// High contrast: every text pair reaches AAA (7:1), every UI pair at least 4.5:1.
+for (const [bg, fg] of TEXT_PAIRS) {
+  test(`contrast: ${fg} on ${bg} ≥ 7:1`, () => {
+    const r = ratio(resolve(contrastVars[`--kr-${bg}`], 'contrast'), resolve(contrastVars[`--kr-${fg}`], 'contrast'));
+    assert.ok(r >= 7, `${r.toFixed(2)}:1`);
+  });
+}
+for (const [bg, fg] of [...UI_PAIRS, ['surface', 'outline-variant'], ...['math', 'language', 'science', 'society', 'arts', 'logic'].map((s) => ['surface', `${s}-strong`])]) {
+  test(`contrast: ${fg} on ${bg} ≥ 4.5:1 (UI)`, () => {
+    const r = ratio(resolve(contrastVars[`--kr-${bg}`], 'contrast'), resolve(contrastVars[`--kr-${fg}`], 'contrast'));
+    assert.ok(r >= 4.5, `${r.toFixed(2)}:1`);
+  });
 }

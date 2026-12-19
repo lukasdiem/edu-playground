@@ -10,7 +10,15 @@
     "fullscreenOff": "Exit fullscreen",
     "legal": "Legal",
     "imprint": "Imprint",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "colorMode": "Colour mode",
+    "colorModeButton": "Colour mode: {{mode}}",
+    "colorModes": {
+      "auto": "Same as device",
+      "light": "Light",
+      "dark": "Dark",
+      "contrast": "High contrast"
+    }
   },
   "start": {
     "eyebrow": "Spanish · Spot the mistake",
@@ -26,6 +34,7 @@
     "playLevel": "Play {{title}}",
     "best": "Best result: {{stars}} of 3 stars",
     "tempo": "Speed",
+    "tempoUntimed": "No time limit",
     "tempoCalm": "Calm",
     "tempoNormal": "Normal",
     "tempoFast": "Quick",
@@ -142,6 +151,18 @@
     "linkCopied": "Link copied. Send it to your class.",
     "linkReady": "Link for your class",
     "linkLong": "The link is very long. A file works more reliably.",
+    "share": "Share",
+    "shareText_one": "Error Invaders: “{{title}}” – {{count}} sentence with an error to shoot down",
+    "shareText_other": "Error Invaders: “{{title}}” – {{count}} sentences with errors to shoot down",
+    "shared": "Shared.",
+    "shareCopied": "Text and link are copied. Paste them into the chat or Moodle.",
+    "shareFailed": "Sharing did not work. Use “Copy link”.",
+    "qr": "QR code",
+    "qrHint": "Scan with the camera of a tablet or phone to open Error Invaders with these sentences.",
+    "qrLabel": "QR code with the link to “{{title}}”",
+    "qrDense": "The code is very fine: move closer or share fewer sentences.",
+    "qrTooLong": "The link is too long for a QR code. Share it as a link or a file.",
+    "qrClose": "Close",
     "needTitle": "Give the set a title.",
     "needSentence": "Add at least one sentence.",
     "saved": "Saved in this tab.",

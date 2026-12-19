@@ -3,7 +3,9 @@
     "title": "Edu Playground – learning games for school",
     "description": "Experimental learning games for upper secondary school. No sign-up, no ads, works offline.",
     "privacyTitle": "Privacy – Edu Playground",
-    "imprintTitle": "Imprint – Edu Playground"
+    "imprintTitle": "Imprint – Edu Playground",
+    "tagline": "Learning games for school",
+    "cardAlt": "Edu Playground – learning games for school"
   },
   "skip": "Skip to content",
   "brand": "Edu Playground",
@@ -17,6 +19,16 @@
   },
   "lang": {
     "label": "Language"
+  },
+  "theme": {
+    "label": "Colour mode",
+    "button": "Colour mode: {{mode}}",
+    "modes": {
+      "auto": "Same as device",
+      "light": "Light",
+      "dark": "Dark",
+      "contrast": "High contrast"
+    }
   },
   "hero": {
     "kicker": "Learning games for upper secondary school",
@@ -87,7 +99,8 @@
     "offlineNo": "No, needs the internet",
     "stores": "Stored",
     "storesNone": "Nothing",
-    "storesTab": "Only in this tab: {{list}}"
+    "storesTab": "Only in this tab: {{list}}",
+    "storesDevice": "On request also on this device: {{list}}"
   },
   "apps": {
     "title": "Apps",
@@ -108,6 +121,7 @@
     "storedTitle": "What is kept in the browser",
     "stored": "Some games remember your progress so it survives a reload. It lives only in this browser tab's session storage and is gone as soon as you close the tab. The list below is generated from what the games themselves declare.",
     "storedNothing": "stores nothing",
+    "colorMode": "If you pick a colour mode at the top (light, dark or high contrast), the same session storage keeps that choice too, so it applies in the games. It is also gone as soon as you close the tab.",
     "offlineTitle": "Playing offline",
     "offline": "So that games also run without the internet, the browser keeps the program files (pages, images, fonts) in a cache. It never contains results or anything you typed. You can clear it in your browser settings under \"site data\".",
     "teacherTitle": "Tasks from teachers",
@@ -127,7 +141,9 @@
       "progress": "Progress",
       "settings": "Settings",
       "teacher-sets": "Tasks from teachers"
-    }
+    },
+    "device": "Some games have a switch “Remember progress on this device”. Only if you turn it on yourself are your stars kept in this browser’s storage (localStorage), also after closing it. Only game progress is kept, no name and nothing about you, and nothing is sent. Turning it off deletes the progress from the device. Because this only happens when you ask for it, there is no cookie banner.",
+    "storedDevice": "on request also on the device: {{list}}"
   },
   "imprint": {
     "title": "Imprint",

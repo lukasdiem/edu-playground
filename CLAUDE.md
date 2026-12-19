@@ -43,6 +43,14 @@ onto a game. Fun, fairness and a sense of progress come first; there are no dark
 - Game state is stored **only in the browser session** (`sessionStorage`) through the shared storage
   package. It is gone when the tab closes. Using `localStorage`, IndexedDB or cookies for anything
   beyond pure UI preferences needs an explicit decision recorded in `docs/ARCHITECTURE.md`.
+- **Progress codes are the standard way to keep progress.** Every game with levels, stars or records
+  shows a short progress code (e.g. `3Y80-0000-1G08`) on its start and result screens and lets students
+  type it in again. The code carries only game progress, never anything about the person; students
+  write it down or take a photo. See "Progress codes" in `docs/COMPLIANCE.md` for the rules.
+- **Progress on the device only by opt-in.** A game may also keep its progress in `localStorage`, but only
+  after the student turns on a switch "Fortschritt auf diesem Gerät merken" (off by default; turning it
+  off deletes the data). Only game progress, never anything about the person; declared as
+  `progress:device-opt-in`. No cookie banner is needed for this (decision 15).
 - The service worker may cache **application assets only**, never personal or game-result data.
 - No leaderboards for now. A future anonymous teacher dashboard is planned; see `docs/COMPLIANCE.md`
   for the constraints it must meet before any data leaves the browser.
@@ -79,11 +87,17 @@ onto a game. Fun, fairness and a sense of progress come first; there are no dark
 - The look must feel intentional and crafted, not like a generic template. The style guide lists the
   patterns to avoid.
 - Accessibility target is **WCAG 2.2 AA**. Color is never the only carrier of meaning.
+- Every game and app has a statement in `docs/accessibility/<id>.md` covering every WCAG 2.2 A/AA
+  criterion; anything not met needs a written reason. Automated checks run on every screen and fail on
+  any finding the statement does not accept (see `docs/TESTING.md`).
 
 ### Deployment
 - The site is deployed as static files to **GitHub Pages** from `main` by a GitHub Actions workflow,
   only after lint, type check, unit, end-to-end and accessibility tests pass.
 - All paths respect the Pages base path (`/edu-playground/`). Never hard-code absolute URLs.
+- **Every pull request gets a preview** at `https://lukasdiem.github.io/edu-playground/pr-preview/pr-<n>/`,
+  published by CI once all tests pass and deleted when the PR is closed (decision 17). Builds must work
+  under any base path, so they keep working there. Pull requests from forks get no preview.
 
 ## 3. Catalog: ordering games
 
@@ -100,6 +114,9 @@ Every game has a manifest that the portal reads. The portal lets students and te
 - Branch from `main`, open a pull request, keep changes focused. One game or one concern per PR.
 - Use Conventional Commits (`feat(game-fractions): …`, `fix(portal): …`, `docs: …`).
 - Fill in the pull request template, including the privacy and test checklist.
+- Put the preview link (`https://lukasdiem.github.io/edu-playground/pr-preview/pr-<n>/`) in the pull
+  request description and say what to try there. CI also posts it as a comment once the preview is up.
+  Check the change in the preview before asking for a merge.
 - Record any decision that changes these rules or the architecture in the decision log in
   `docs/ARCHITECTURE.md`.
 - Keep this file short and current. If you find yourself explaining the same thing twice, add it here

@@ -20,3 +20,25 @@ export function sitePageHref(page: SitePage, lng: Lang, depth: number): string {
   if (!Number.isInteger(depth) || depth < 0) throw new RangeError(`depth must be a whole number ≥ 0, got ${depth}`);
   return `${'../'.repeat(depth)}${SITE_PAGES[page][lng]}`;
 }
+
+export interface LegalLinksOptions {
+  lng: Lang;
+  /** Folders below the site root; 2 for a game at games/<id>/. */
+  depth: number;
+  /** Texts from the game's own i18n resources. */
+  labels: { nav: string; imprint: string; privacy: string };
+}
+
+/** A small `<nav class="legal">` with the Impressum and Datenschutz links, for a game's start screen. */
+export function createLegalLinks({ lng, depth, labels }: LegalLinksOptions): HTMLElement {
+  const nav = document.createElement('nav');
+  nav.className = 'legal';
+  nav.setAttribute('aria-label', labels.nav);
+  for (const page of ['imprint', 'privacy'] as const) {
+    const a = document.createElement('a');
+    a.href = sitePageHref(page, lng, depth);
+    a.textContent = labels[page];
+    nav.append(a);
+  }
+  return nav;
+}

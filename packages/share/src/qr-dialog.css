@@ -1,0 +1,19 @@
+/* QR dialog (see qr-dialog.ts). Light in both themes on purpose: dark modules on a light ground scan
+ * best. The theme tokens are resolved at :root, so the light tones are used directly here. */
+.qr-dialog {
+  color-scheme: light;
+  box-sizing: border-box;
+  width: 100dvw; max-width: 100dvw; height: 100dvh; max-height: 100dvh; margin: 0; border: 0;
+  padding: max(var(--kr-space-6), env(safe-area-inset-top)) var(--kr-space-6) max(var(--kr-space-6), env(safe-area-inset-bottom));
+  display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; justify-items: center; gap: var(--kr-space-4);
+  background: var(--kr-n-100); color: var(--kr-n-10);
+}
+.qr-dialog:not([open]) { display: none; }
+.qr-dialog__close {
+  justify-self: end; min-height: var(--kr-target); padding: 0 var(--kr-space-5); border: 0; border-radius: var(--kr-shape-full);
+  background: var(--kr-tafel-90); color: var(--kr-tafel-10); font: var(--kr-label-lg); cursor: pointer;
+}
+.qr-dialog__title { margin: 0; font: var(--kr-headline-lg); text-align: center; overflow-wrap: anywhere; }
+.qr-dialog__code { display: grid; place-items: center; min-height: 0; width: 100%; height: 100%; }
+.qr-dialog__code svg { display: block; height: 100%; width: auto; max-width: 100%; aspect-ratio: 1; color: var(--kr-n-10); background: var(--kr-n-100); }
+.qr-dialog__hint { margin: 0; max-width: 60ch; font: var(--kr-title-md); color: var(--kr-nv-30); text-align: center; }
