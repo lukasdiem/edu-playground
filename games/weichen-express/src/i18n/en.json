@@ -19,8 +19,8 @@
   "start": {
     "title": "Switch Express",
     "eyebrow": "Spanish · grammar on rails",
-    "pitch": "Every train brings a task, every station carries a Spanish form. Set the switches so the train arrives at the right station.",
-    "how": "Tap a switch sign to change the switch. With a keyboard: Tab to the switch, Space changes it.",
+    "pitch": "Every train brings a task, every station carries a Spanish form. Tap the right station so the train arrives there.",
+    "how": "Read the train’s cargo and tap the station with the matching form. The switches then set themselves. With a keyboard: Tab to the station, Space.",
     "topicsTitle": "What do you want to practise?",
     "play": "Let's go",
     "playTopic": "{{title}}: let's go",
@@ -61,25 +61,10 @@
   "play": {
     "board": "Track plan",
     "train": "Train {{n}} of {{total}}",
-    "cargo": "Cargo",
     "heading": "Route goes to",
     "noTrain": "The next train is coming.",
     "depart": "Depart",
     "departTrain": "Depart: {{cue}}",
-    "switch": "Switch {{n}}: {{dir}}. Change",
-    "switchLocked": "Switch {{n}} is locked while a train is on it.",
-    "dir": {
-      "landscape": {
-        "minus": "up",
-        "straight": "straight on",
-        "plus": "down"
-      },
-      "portrait": {
-        "minus": "left",
-        "straight": "straight on",
-        "plus": "right"
-      }
-    },
     "stations": "Stations",
     "pause": "Pause",
     "paused": "Paused",
@@ -88,11 +73,13 @@
     "quit": "End timetable",
     "level": "Level {{level}}",
     "newTrain": "New train: {{cue}}",
-    "switches": "Switches",
     "again": "second try",
     "gap": "gap",
     "signs": "New station signs: {{labels}}.",
-    "speed": "Speed"
+    "speed": "Speed",
+    "speedButton": "Speed {{speed}}, change",
+    "routeTo": "Set the switches to {{label}}",
+    "routeLocked": "A train is crossing a switch right now. Wait a moment."
   },
   "person": {
     "yo": "I",
@@ -107,8 +94,8 @@
     "plural": "plural"
   },
   "feedback": {
-    "ready": "Read the train's cargo and set the switches to the matching station.",
-    "readyCalm": "Set the switches, then press “Depart”.",
+    "ready": "Read the cargo at the top and tap the matching station.",
+    "readyCalm": "Tap the matching station, then “Depart”.",
     "correct": "Delivered to the right station!",
     "correctSecond": "Made it on the second try!",
     "wrong": "Wrong station. The train comes back in a moment.",

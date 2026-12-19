@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { expectColorModeSwitch } from '@edu/test-utils/e2e';
-import { answer, deliver, playCalm, routeTo, solveNext, wrongLabel } from './helpers.ts';
+import { answer, deliver, playCalm, routeTo, solveNext, station, wrongLabel } from './helpers.ts';
 
 test.beforeEach(async ({ page }) => {
   await page.clock.install();
@@ -42,40 +42,39 @@ test.describe('start screen', () => {
 });
 
 test.describe('playing', () => {
-  test('a switch changes where the route leads and says so', async ({ page }) => {
+  test('tapping a station sets the route there and says so', async ({ page }) => {
     await page.goto('./');
     await playCalm(page);
-    const lever = page.locator('.lever').first();
-    const before = await page.locator('.console__heading b').textContent();
-    const name = await lever.getAttribute('aria-label');
-    await lever.click();
-    await expect(page.locator('.console__heading b')).not.toHaveText(before ?? '');
-    await expect(lever).not.toHaveAttribute('aria-label', name ?? '');
-    await expect(page.locator('.plaque.is-target')).toHaveCount(1);
+    const target = await wrongLabel(page);
+    await station(page, target).click();
+    await expect(station(page, target)).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('button.station[aria-pressed="true"]')).toHaveCount(1);
+    await page.clock.runFor(100);
+    await expect(page.locator('[aria-live="polite"]')).toHaveText(`Weg führt nach ${target}`);
   });
 
   test('right station: success, and the next train comes', async ({ page }) => {
     await page.goto('./');
     await playCalm(page);
-    await expect(page.locator('.hud__count')).toHaveText('Zug 1 von 10');
+    await expect(page.locator('.game__status')).toContainText('Zug 1 von 10');
     await solveNext(page);
     await expect(page.locator('.feedback')).toContainText('Richtig zugestellt!');
-    await expect(page.locator('.console__label')).toHaveText('Zug 2 von 10');
+    await expect(page.locator('.game__status')).toContainText('Zug 2 von 10');
   });
 
   test('wrong station: the rule, and the same train comes back once more', async ({ page }) => {
     await page.goto('./');
     await playCalm(page);
     const right = await answer(page);
-    const cue = await page.locator('.console__cue').textContent();
+    const cue = await page.locator('.game__cue').textContent();
     await deliver(page, await wrongLabel(page));
     await expect(page.locator('.feedback')).toContainText('Falscher Bahnhof');
-    await expect(page.locator('.feedback .feedback__body p').nth(1)).toContainText(right);
-    await expect(page.locator('.console__label')).toContainText('zweiter Versuch');
-    await expect(page.locator('.console__cue')).toHaveText(cue ?? '');
+    await expect(page.locator('.feedback .feedback__body span').nth(1)).toContainText(right);
+    await expect(page.locator('.game__status')).toContainText('zweiter Versuch');
+    await expect(page.locator('.game__cue')).toHaveText(cue ?? '');
   });
 
-  test('keyboard: Tab to a switch, Space sets it, Enter departs', async ({ page }) => {
+  test('keyboard: Tab to a station, Space sets the route, Enter departs', async ({ page }) => {
     await page.goto('./');
     await playCalm(page);
     await routeTo(page, await answer(page), true);
@@ -99,11 +98,17 @@ test.describe('playing', () => {
     await expect(page.locator('[data-topic="articulos"] .topic__meta')).toContainText('1 Fahrplan gefahren');
   });
 
-  test('the speed switch makes the trains faster, and the choice is kept', async ({ page }) => {
+  test('the speed button makes the trains faster, and the choice is kept', async ({ page }) => {
     await page.goto('./');
     await playCalm(page);
-    await page.getByText('4×').click();
-    await expect(page.getByRole('radio', { name: '4×' })).toBeChecked();
+    const speed = page.locator('.game-btn--speed');
+    await expect(speed).toHaveAttribute('data-speed', '1');
+    await speed.click();
+    await expect(speed).toHaveAttribute('data-speed', '1.5');
+    await speed.click();
+    await speed.click();
+    await expect(speed).toHaveAttribute('data-speed', '4');
+    await expect(speed).toHaveAccessibleName('Tempo 4×, ändern');
     await routeTo(page, await answer(page));
     await page.getByRole('button', { name: 'Abfahrt' }).click();
     // At 1× the trip takes well over 5 s; at 4× the train is there.
@@ -112,7 +117,7 @@ test.describe('playing', () => {
     await page.getByRole('button', { name: 'Pause' }).click();
     await page.getByRole('button', { name: 'Fahrplan beenden' }).click();
     await page.getByRole('button', { name: /Präsens: losfahren/ }).click();
-    await expect(page.getByRole('radio', { name: '4×' })).toBeChecked();
+    await expect(page.locator('.game-btn--speed')).toHaveAttribute('data-speed', '4');
   });
 
   test('without calm mode the train leaves the signal by itself', async ({ page }) => {

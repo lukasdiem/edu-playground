@@ -19,8 +19,8 @@
   "start": {
     "title": "Weichen-Express",
     "eyebrow": "Spanisch · Grammatik auf Schienen",
-    "pitch": "Jeder Zug bringt eine Aufgabe, jeder Bahnhof trägt eine spanische Form. Stell die Weichen so, dass der Zug beim richtigen Bahnhof ankommt.",
-    "how": "Tippe auf das Weichenschild, um eine Weiche umzustellen. Mit der Tastatur: Tab zur Weiche, Leertaste stellt um.",
+    "pitch": "Jeder Zug bringt eine Aufgabe, jeder Bahnhof trägt eine spanische Form. Tippe auf den richtigen Bahnhof, damit der Zug dort ankommt.",
+    "how": "Lies die Fracht des Zuges und tippe auf den Bahnhof mit der passenden Form. Die Weichen stellen sich dann von selbst. Mit der Tastatur: Tab zum Bahnhof, Leertaste.",
     "topicsTitle": "Was willst du üben?",
     "play": "Losfahren",
     "playTopic": "{{title}}: losfahren",
@@ -61,25 +61,10 @@
   "play": {
     "board": "Gleisplan",
     "train": "Zug {{n}} von {{total}}",
-    "cargo": "Fracht",
     "heading": "Weg führt nach",
     "noTrain": "Der nächste Zug kommt gleich.",
     "depart": "Abfahrt",
     "departTrain": "Abfahrt: {{cue}}",
-    "switch": "Weiche {{n}}: {{dir}}. Umstellen",
-    "switchLocked": "Weiche {{n}} ist gesperrt, solange ein Zug darüberfährt.",
-    "dir": {
-      "landscape": {
-        "minus": "nach oben",
-        "straight": "geradeaus",
-        "plus": "nach unten"
-      },
-      "portrait": {
-        "minus": "nach links",
-        "straight": "geradeaus",
-        "plus": "nach rechts"
-      }
-    },
     "stations": "Bahnhöfe",
     "pause": "Pause",
     "paused": "Pause",
@@ -88,11 +73,13 @@
     "quit": "Fahrplan beenden",
     "level": "Stufe {{level}}",
     "newTrain": "Neuer Zug: {{cue}}",
-    "switches": "Weichen",
     "again": "zweiter Versuch",
     "gap": "Lücke",
     "signs": "Neue Bahnhofsschilder: {{labels}}.",
-    "speed": "Tempo"
+    "speed": "Tempo",
+    "speedButton": "Tempo {{speed}}, ändern",
+    "routeTo": "Weichen nach {{label}} stellen",
+    "routeLocked": "Gerade fährt ein Zug über eine Weiche. Warte kurz."
   },
   "person": {
     "yo": "ich",
@@ -107,8 +94,8 @@
     "plural": "Mehrzahl"
   },
   "feedback": {
-    "ready": "Lies die Fracht des Zuges und stell die Weichen zum passenden Bahnhof.",
-    "readyCalm": "Stell die Weichen und drück dann „Abfahrt“.",
+    "ready": "Lies die Fracht oben und tippe auf den passenden Bahnhof.",
+    "readyCalm": "Tippe auf den passenden Bahnhof und dann auf „Abfahrt“.",
     "correct": "Richtig zugestellt!",
     "correctSecond": "Beim zweiten Versuch geschafft!",
     "wrong": "Falscher Bahnhof. Der Zug kommt gleich noch einmal.",

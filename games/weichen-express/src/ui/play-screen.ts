@@ -1,13 +1,13 @@
 /**
- * The game: the pixel-art line in two stacked canvases, with real buttons and signs laid over it.
- * Every switch is a button over its lever sign; the console below shows the waiting train's cargo,
- * where the route leads, and the departure button.
+ * The game, in one frame that fills the screen: the cargo of the waiting train on top, the pixel-art
+ * line in the middle (stacked canvases with real buttons laid over it) and feedback plus departure at
+ * the bottom. Tapping a station sets every switch on the way there.
  */
 import { createSkill, type Change } from '../logic/adaptive.ts';
 import { isLocked, poseOf, headingTo, type Train } from '../logic/engine.ts';
-import { branchSide, stationsOf, switchesOf, type Orientation } from '../logic/network.ts';
+import { stationsOf, switchesOf, type Orientation } from '../logic/network.ts';
 import { buildScenery, type Scenery } from '../logic/scenery.ts';
-import { createSession, departNow, labelOf, tick, toggleSwitch, totalTrains, type Cargo, type Session, type SessionEvent } from '../logic/session.ts';
+import { createSession, departNow, labelOf, routeTo, tick, totalTrains, type Cargo, type Session, type SessionEvent } from '../logic/session.ts';
 import { createAmbient } from '../render/ambient.ts';
 import { createHerd, stepHerd, tapHerd } from '../logic/critters.ts';
 import { createCritterView } from '../render/critters.ts';
@@ -63,44 +63,37 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
   const vertical = layout.orientation === 'portrait';
   const reduced = prefersReducedMotion();
 
-  // ---------- HUD ----------
-  const levelText = h('span', { class: 'badge' });
-  const countText = h('span', { class: 'hud__count' });
-  const pauseBtn = button({ variant: 'tonal', label: t('play.pause'), icon: 'pause', onClick: () => pause(), class: 'hud__pause' });
+  // ---------- Top bar of the game: cargo, train count, speed and pause ----------
+  const statusText = h('p', { class: 'game__status' });
+  const cueBox = h('p', { class: 'game__cue' });
+  const hintChip = h('span', { class: 'hint-chip' });
   const fmt = new Intl.NumberFormat(ctx.lng, { maximumFractionDigits: 1 });
   let speed: Speed = ctx.settings.speed;
-  const speedEl = h(
-    'fieldset',
-    { class: 'speed' },
-    h('legend', { class: 'visually-hidden', text: t('play.speed') }),
-    h('span', { class: 'speed__label', text: t('play.speed'), attrs: { 'aria-hidden': 'true' } }),
-    h(
-      'div',
-      { class: 'seg seg--radio seg--small' },
-      ...SPEEDS.map((value) => {
-        const id = `speed-${String(value).replace('.', '-')}`;
-        const input = h('input', {
-          attrs: { type: 'radio', name: 'speed', value, id, checked: value === speed },
-          on: {
-            change: () => {
-              speed = value;
-              ctx.saveSettings({ ...ctx.settings, speed: value });
-            },
-          },
-        });
-        input.checked = value === speed;
-        return h('label', { attrs: { for: id } }, input, h('span', { text: `${fmt.format(value)}×` }));
-      }),
-    ),
-  );
-  const hud = h(
+  const speedText = h('span', { class: 'game-btn__text' });
+  const speedBtn = h('button', { class: 'game-btn game-btn--speed', attrs: { type: 'button' }, on: { click: () => cycleSpeed() } }, icon('fast_forward'), speedText);
+  const pauseBtn = h('button', { class: 'game-btn', attrs: { type: 'button', 'aria-label': t('play.pause'), title: t('play.pause') }, on: { click: () => pause() } }, icon('pause'));
+  const top = h(
     'div',
-    { class: 'hud' },
-    h('h1', { class: 'hud__title', text: t(`topic.${s.topic}.title`), attrs: { tabindex: -1 } }),
-    h('p', { class: 'hud__meta' }, levelText, h('span', { class: 'muted', text: t(`region.${s.region}`) })),
-    countText,
-    h('div', { class: 'hud__controls' }, speedEl, pauseBtn),
+    { class: 'game__top' },
+    h('h1', { class: 'visually-hidden', text: t(`topic.${s.topic}.title`), attrs: { tabindex: -1 } }),
+    h('div', { class: 'game__cargo' }, statusText, h('div', { class: 'game__cueline' }, cueBox, hintChip)),
+    h('div', { class: 'game__buttons' }, speedBtn, pauseBtn),
   );
+
+  function showSpeed(): void {
+    const v = `${fmt.format(speed)}×`;
+    speedText.textContent = v;
+    speedBtn.setAttribute('aria-label', t('play.speedButton', { speed: v }));
+    speedBtn.title = t('play.speedButton', { speed: v });
+    speedBtn.dataset.speed = String(speed);
+  }
+  function cycleSpeed(): void {
+    const i = SPEEDS.indexOf(speed);
+    speed = SPEEDS[(i + 1) % SPEEDS.length] ?? 1;
+    ctx.saveSettings({ ...ctx.settings, speed });
+    showSpeed();
+  }
+  showSpeed();
 
   // ---------- Stage ----------
   const worldCanvas = h('canvas', { class: 'pixel stage__layer' });
@@ -113,42 +106,40 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
   // Water and wind by colour cycling; still with reduced motion.
   const ambient = reduced ? null : createAmbient(worldCanvas, ambientCanvas, PALETTES[s.region]);
   const trainView: TrainView = createTrainView(trainCanvas, layout, scenery);
-  const pos = (x: number, y: number): Record<string, string> => ({ left: `${(x / layout.width) * 100}%`, top: `${(y / layout.height) * 100}%` });
+  const pct = (v: number, of: number): string => `${(v / of) * 100}%`;
 
+  // Every station is a button: tapping it sets all switches on the way there.
   const stations = stationsOf(layout);
+  const stationButtons = new Map<string, HTMLButtonElement>();
   const plaques = new Map<string, HTMLElement>();
-  const plaqueList = h('ul', { class: 'plaques', attrs: { 'aria-label': t('play.stations') } });
+  const stationList = h('div', { class: 'stations', attrs: { role: 'group', 'aria-label': t('play.stations') } });
   stations.forEach((st, i) => {
     const spot = scenery.stations.find((x) => x.id === st.id);
     if (!spot) return;
     const b = spot.building;
-    const cx = (b.x0 + b.x1) / 2;
+    const plaque = h('span', { class: 'plaque', attrs: { lang: 'es' } });
     // In portrait the stations sit side by side: stagger the signs so long words never touch.
-    const cy = vertical ? b.y0 + (i % 2 === 0 ? 8 : 22) : b.y0 + 6;
-    const el = h('li', { class: 'plaque', style: pos(cx, cy), attrs: { 'data-station': st.id, lang: 'es' } });
-    plaques.set(st.id, el);
-    plaqueList.append(el);
+    if (vertical) plaque.style.top = i % 2 === 0 ? '30%' : '62%';
+    const btn = h(
+      'button',
+      {
+        class: 'station',
+        style: { left: pct(b.x0, layout.width), top: pct(b.y0, layout.height), width: pct(b.x1 - b.x0, layout.width), height: pct(b.y1 - b.y0, layout.height) },
+        attrs: { type: 'button', 'data-station': st.id, 'aria-pressed': 'false' },
+        on: { click: () => chooseStation(st.id) },
+      },
+      plaque,
+    );
+    stationButtons.set(st.id, btn);
+    plaques.set(st.id, plaque);
+    stationList.append(btn);
   });
-
   const switchList = switchesOf(layout);
-  const switchButtons = new Map<string, HTMLButtonElement>();
-  const switchesEl = h('div', { class: 'switches', attrs: { role: 'group', 'aria-label': t('play.switches') } });
-  switchList.forEach((sw, i) => {
-    const lever = scenery.levers.find((l) => l.switchId === sw.id);
-    if (!lever) return;
-    const btn = h('button', {
-      class: 'lever',
-      style: pos(lever.x, lever.y - 4),
-      attrs: { type: 'button', 'data-switch': sw.id, 'data-n': i + 1 },
-      on: { click: () => flip(sw.id) },
-    });
-    switchButtons.set(sw.id, btn);
-    switchesEl.append(btn);
-  });
 
   const bubbles = new Map<number, HTMLElement>();
   const bubbleLayer = h('div', { class: 'bubbles', attrs: { 'aria-hidden': 'true' } });
 
+  const overlay = h('div', { class: 'overlay' }, bubbleLayer, stationList);
   const stage = h(
     'div',
     { class: `stage stage--${layout.orientation} region-${s.region}`, attrs: { 'data-orientation': layout.orientation } },
@@ -156,32 +147,21 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
     ambientCanvas,
     critterCanvas,
     trainCanvas,
-    h('div', { class: 'overlay' }, plaqueList, bubbleLayer, switchesEl),
+    overlay,
   );
-  // Easter eggs: tapping an animal makes it react. Buttons (switches) sit above and keep their clicks.
-  const overlayEl = stage.querySelector<HTMLElement>('.overlay');
-  overlayEl?.addEventListener('click', (e) => {
+  // Easter eggs: tapping an animal makes it react. Station buttons keep their clicks.
+  overlay.addEventListener('click', (e) => {
     if (paused || (e.target as HTMLElement).closest('button')) return;
     const r = stage.getBoundingClientRect();
-    const x = ((e.clientX - r.left) / r.width) * layout.width;
-    const y = ((e.clientY - r.top) / r.height) * layout.height;
-    tapHerd(herd, x, y);
+    tapHerd(herd, ((e.clientX - r.left) / r.width) * layout.width, ((e.clientY - r.top) / r.height) * layout.height);
   });
   const stageWrap = h('section', { class: 'stage-wrap', attrs: { 'aria-label': t('play.board') } }, stage);
 
-  // ---------- Console ----------
-  const trainTitle = h('p', { class: 'console__label' });
-  const cueBox = h('p', { class: 'console__cue' });
-  const hintChip = h('span', { class: 'hint-chip' });
-  const headingEl = h('p', { class: 'console__heading' });
-  const departBtn = button({ variant: 'play', label: t('play.depart'), icon: 'arrow_forward', onClick: () => leave(), class: 'depart' });
-  const consoleEl = h(
-    'section',
-    { class: 'console heft', attrs: { 'aria-label': t('play.cargo') } },
-    h('div', { class: 'console__cargo' }, trainTitle, cueBox, hintChip),
-    h('div', { class: 'console__route' }, headingEl, departBtn),
-  );
+  // ---------- Bottom bar: feedback and departure ----------
   const feedback = h('div', { class: 'feedback', attrs: { 'data-kind': 'info' } });
+  const departBtn = button({ variant: 'play', label: t('play.depart'), icon: 'arrow_forward', onClick: () => leave(), class: 'depart' });
+  const bottom = h('div', { class: 'game__bottom' }, feedback, departBtn);
+  const game = h('div', { class: 'game' }, top, stageWrap, bottom);
 
   // ---------- Pause dialog ----------
   const dialog = h(
@@ -201,7 +181,7 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
     resume();
   });
 
-  const el = h('div', { class: 'play', attrs: { 'data-topic': s.topic, 'data-calm': String(s.calm) } }, hud, stageWrap, consoleEl, feedback, dialog);
+  const el = h('div', { class: 'play', attrs: { 'data-topic': s.topic, 'data-calm': String(s.calm) } }, game, dialog);
 
   // ---------- State shown in the DOM ----------
   let paused = false;
@@ -225,38 +205,29 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
   }
 
   function updateHud(): void {
-    levelText.textContent = t('play.level', { level: s.skill.lang });
-    countText.textContent = t('play.train', { n: Math.max(1, Math.min(s.started, totalTrains(s))), total: totalTrains(s) });
+    const cargo = cargoOf(current);
+    const n = cargo?.number ?? Math.max(1, Math.min(s.started, totalTrains(s)));
+    const parts = [t('play.train', { n, total: totalTrains(s) }), t('play.level', { level: s.skill.lang }), t(`region.${s.region}`)];
+    if (cargo?.attempt === 2) parts.push(t('play.again'));
+    statusText.textContent = parts.join(' · ');
   }
 
   function updatePlaques(): void {
     for (const st of stations) {
       const p = plaques.get(st.id);
-      if (!p) continue;
+      const btn = stationButtons.get(st.id);
+      if (!p || !btn) continue;
       const label = labelOf(s, st.id);
-      if (p.dataset.label !== label) {
-        p.dataset.label = label;
+      if (btn.dataset.label !== label) {
+        btn.dataset.label = label;
+        btn.title = t('play.routeTo', { label });
         p.replaceChildren(h('span', { class: 'plaque__text', text: label }));
       }
     }
   }
 
   function updateSwitches(): void {
-    const locked = new Set<string>();
-    switchList.forEach((sw, i) => {
-      const btn = switchButtons.get(sw.id);
-      if (!btn) return;
-      const isLock = isLocked(s.engine, sw);
-      if (isLock) locked.add(sw.id);
-      const side = branchSide(layout, sw, s.engine.switches[sw.id] ?? 0);
-      const label = isLock ? t('play.switchLocked', { n: i + 1 }) : t('play.switch', { n: i + 1, dir: t(`play.dir.${layout.orientation}.${side}`) });
-      if (btn.getAttribute('aria-label') !== label) {
-        btn.setAttribute('aria-label', label);
-        btn.title = label;
-      }
-      btn.setAttribute('aria-disabled', String(isLock));
-    });
-    lockedNow = locked;
+    lockedNow = new Set(switchList.filter((sw) => isLocked(s.engine, sw)).map((sw) => sw.id));
   }
   let lockedNow = new Set<string>();
 
@@ -266,26 +237,22 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
     if (train !== current) {
       current = train;
       if (train && cargo) {
-        trainTitle.textContent = t('play.train', { n: cargo.number, total: totalTrains(s) }) + (cargo.attempt === 2 ? ` · ${t('play.again')}` : '');
         cueBox.replaceChildren(cueNode(cargo.task.cue, t('play.gap')));
         const hint = hintText(t, cargo.task.hint);
         hintChip.hidden = !hint;
         hintChip.textContent = hint ?? '';
       } else {
-        trainTitle.textContent = t('play.cargo');
-        cueBox.replaceChildren(h('span', { class: 'muted', text: t('play.noTrain') }));
+        cueBox.replaceChildren(h('span', { class: 'game__wait', text: t('play.noTrain') }));
         hintChip.hidden = true;
       }
+      updateHud();
     }
-    const waiting = train?.state === 'waiting';
-    departBtn.disabled = !waiting;
+    departBtn.disabled = train?.state !== 'waiting';
     const dest = train ? headingTo(s.engine, train) : '';
     const label = dest ? labelOf(s, dest) : '';
-    const heading = label ? label : '';
-    if (heading !== lastHeading) {
-      lastHeading = heading;
-      headingEl.replaceChildren(h('span', { text: `${t('play.heading')} ` }), label ? h('b', { text: label, attrs: { lang: 'es' } }) : h('span', { text: '–' }));
-      for (const [id, p] of plaques) p.classList.toggle('is-target', id === dest);
+    if (label !== lastHeading) {
+      lastHeading = label;
+      for (const [id, btn] of stationButtons) btn.setAttribute('aria-pressed', String(id === dest && label !== ''));
     }
   }
 
@@ -301,13 +268,7 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
         bubbles.set(train.id, b);
         bubbleLayer.append(b);
       }
-      const p = poseOf(train, 30);
-      // Keep the bubble inside the picture while the train comes out of the tunnel.
-      const k = stage.clientWidth / layout.width || 1;
-      const clamp = (v: number, half: number, max: number): number => Math.min(Math.max(v, half + 2), max - half - 2);
-      const x = vertical ? p.x : clamp(p.x, b.offsetWidth / 2 / k, layout.width);
-      const y = vertical ? clamp(p.y, b.offsetHeight / 2 / k, layout.height) : p.y;
-      Object.assign(b.style, pos(x, y));
+      placeBubble(b, poseOf(train, 30));
       b.classList.toggle('is-focus', train === current);
       b.classList.toggle('is-arrived', train.state === 'arrived');
     }
@@ -318,11 +279,37 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
     }
   }
 
+  /** Next to the train, on the side with room, and always fully inside the picture. */
+  function placeBubble(b: HTMLElement, p: { x: number; y: number }): void {
+    const W = stage.clientWidth;
+    const H = stage.clientHeight;
+    const k = W / layout.width || 1;
+    const x = p.x * k;
+    const y = p.y * k;
+    const bw = b.offsetWidth;
+    const bh = b.offsetHeight;
+    const gap = 6 * k;
+    let left: number;
+    let topY: number;
+    if (vertical) {
+      left = x < W / 2 ? x + gap : x - gap - bw;
+      topY = y - bh / 2;
+    } else {
+      left = x - bw / 2;
+      topY = y - gap - bh;
+      if (topY < 4) topY = y + gap;
+    }
+    left = Math.min(Math.max(left, 4), W - bw - 4);
+    topY = Math.min(Math.max(topY, 4), H - bh - 4);
+    b.style.left = `${Math.round(left)}px`;
+    b.style.top = `${Math.round(topY)}px`;
+  }
+
   function showFeedback(kind: 'success' | 'warning' | 'info', parts: string[]): void {
     feedback.dataset.kind = kind;
     feedback.replaceChildren(
       icon(kind === 'success' ? 'check_circle' : kind === 'warning' ? 'error' : 'info'),
-      h('div', { class: 'feedback__body' }, ...parts.map((p, i) => h('p', { text: p, class: i === 0 ? 'feedback__title' : '' }))),
+      h('p', { class: 'feedback__body' }, ...parts.flatMap((p, i) => [i > 0 ? ' ' : '', h('span', { text: p, class: i === 0 ? 'feedback__title' : '' })])),
     );
     if (!reduced) replayClass(feedback, 'is-new');
     say.push(parts.join(' '));
@@ -403,18 +390,17 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
     raf = requestAnimationFrame(frame);
   }
 
-  function flip(id: string): void {
+  function chooseStation(id: string): void {
     if (paused) return;
-    const n = switchList.findIndex((sw) => sw.id === id) + 1;
-    const r = toggleSwitch(s, id);
+    const r = routeTo(s, id);
+    updateSwitches();
+    updateConsole();
     if (r === 'locked') {
-      ctx.announce(t('play.switchLocked', { n }));
-      const btn = switchButtons.get(id);
+      ctx.announce(t('play.routeLocked'));
+      const btn = stationButtons.get(id);
       if (btn && !reduced) replayClass(btn, 'is-refused');
       return;
     }
-    updateSwitches();
-    updateConsole();
     if (lastHeading) ctx.announce(`${t('play.heading')} ${lastHeading}`);
   }
 
@@ -448,20 +434,29 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
 
   // ---------- Size: the biggest whole-pixel scale that fits ----------
   function fit(): void {
-    const avail = stageWrap.clientWidth;
-    // Leave room below the picture for the cargo console, so the task is visible without scrolling.
-    const top = stageWrap.getBoundingClientRect().top + window.scrollY;
-    const below = consoleEl.offsetHeight + 24;
-    const maxH = Math.max(window.innerHeight * 0.45, window.innerHeight - top - below);
-    let scale = Math.min(avail / layout.width, maxH / layout.height);
-    if (scale >= 2) scale = Math.floor(scale);
-    scale = Math.max(scale, 0.5);
+    // The game frame fills the screen below the top bar. Cargo and bottom bar take what they need,
+    // and the picture is scaled to fit the rest (letterboxed in the frame, like a console game).
+    const topY = game.getBoundingClientRect().top + window.scrollY;
+    const free = window.innerHeight - topY - 8;
+    const bars = top.offsetHeight + bottom.offsetHeight;
+    game.style.height = `${Math.max(free, bars + window.innerHeight * 0.35)}px`;
+    const scale = Math.max(0.3, Math.min(stageWrap.clientWidth / layout.width, stageWrap.clientHeight / layout.height));
     stage.style.width = `${Math.floor(layout.width * scale)}px`;
     stage.style.aspectRatio = `${layout.width} / ${layout.height}`;
     stage.style.setProperty('--s', String(scale));
   }
-  const ro = new ResizeObserver(() => fit());
-  ro.observe(stageWrap);
+  // The bars change height when the cargo or feedback changes: fit again then.
+  const barsRo = new ResizeObserver(() => fit());
+  barsRo.observe(top);
+  barsRo.observe(bottom);
+  let lastW = 0;
+  const ro = new ResizeObserver(() => {
+    if (el.clientWidth !== lastW) {
+      lastW = el.clientWidth;
+      fit();
+    }
+  });
+  ro.observe(el);
   window.addEventListener('resize', fit);
 
   const onKey = (e: KeyboardEvent): void => {
@@ -491,6 +486,7 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
     destroy() {
       stop();
       ro.disconnect();
+      barsRo.disconnect();
       window.removeEventListener('resize', fit);
       document.removeEventListener('keydown', onKey);
       document.removeEventListener('visibilitychange', onVisibility);

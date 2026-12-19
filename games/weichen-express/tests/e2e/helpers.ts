@@ -13,7 +13,7 @@ export async function playCalm(page: Page, topic: RegExp = /Artikel: el, la, los
 
 /** The cargo text of the waiting train, without the hidden word for the gap. */
 async function cue(page: Page): Promise<string> {
-  return page.locator('.console__cue .cue').evaluate((el) =>
+  return page.locator('.game__cue .cue').evaluate((el) =>
     [...el.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE).map((n) => n.textContent ?? '').join('').trim(),
   );
 }
@@ -26,23 +26,19 @@ export async function answer(page: Page): Promise<string> {
   return hit.article;
 }
 
-async function heading(page: Page): Promise<string> {
-  return ((await page.locator('.console__heading b').textContent()) ?? '').trim();
+/** The station button whose sign shows `label`. */
+export function station(page: Page, label: string) {
+  return page.locator(`button.station[data-label="${label}"]`);
 }
 
-/** Set the switches until the route leads to `target` (Gray code over all switch states). */
+/** Tap the station `target`: all switches on the way are set at once. */
 export async function routeTo(page: Page, target: string, useKeyboard = false): Promise<void> {
-  const levers = page.locator('.lever');
-  const n = await levers.count();
-  for (let i = 1; i <= 2 ** n && (await heading(page)) !== target; i++) {
-    const bit = Math.log2(i & -i);
-    const lever = levers.nth(bit);
-    if (useKeyboard) {
-      await lever.focus();
-      await page.keyboard.press('Space');
-    } else await lever.click();
-  }
-  await expect(page.locator('.console__heading b')).toHaveText(target);
+  const btn = station(page, target);
+  if (useKeyboard) {
+    await btn.focus();
+    await page.keyboard.press('Space');
+  } else await btn.click();
+  await expect(btn).toHaveAttribute('aria-pressed', 'true');
 }
 
 /** Send the waiting train to `target` and let the fake clock run until it has arrived. */
@@ -59,7 +55,7 @@ export async function solveNext(page: Page): Promise<void> {
 /** A label on the board that is not the answer. */
 export async function wrongLabel(page: Page): Promise<string> {
   const right = await answer(page);
-  const labels = await page.locator('.plaque').evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.label ?? ''));
+  const labels = await page.locator('button.station').evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.label ?? ''));
   const wrong = labels.find((l) => l && l !== right);
   if (!wrong) throw new Error('no wrong label');
   return wrong;

@@ -55,7 +55,7 @@ test('2.1.4: the P shortcut only pauses while the focus is inside the game', asy
   await page.getByRole('link', { name: 'Alle Spiele' }).focus();
   await page.keyboard.press('p');
   await expect(page.getByRole('heading', { name: 'Pause' })).toBeHidden();
-  await page.locator('.lever').first().focus();
+  await page.locator('button.station').first().focus();
   await page.keyboard.press('p');
   await expect(page.getByRole('heading', { name: 'Pause' })).toBeVisible();
   await page.keyboard.press('Escape');
@@ -69,5 +69,5 @@ test('2.2.1: in calm mode a train waits at the signal as long as needed', async 
   // Far longer than the slowest automatic departure (6 s).
   await page.clock.runFor(30_000);
   await expect(page.getByRole('button', { name: 'Abfahrt' })).toBeEnabled();
-  await expect(page.locator('.console__label')).toHaveText('Zug 1 von 10');
+  await expect(page.locator('.game__status')).toContainText('Zug 1 von 10');
 });

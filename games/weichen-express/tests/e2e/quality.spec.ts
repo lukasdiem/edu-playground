@@ -24,8 +24,9 @@ test('offline: after one visit the game reloads and plays without network', asyn
   await expect(page.getByRole('heading', { level: 1, name: 'Weichen-Express' })).toBeVisible();
   expect(await page.evaluate(async () => (await document.fonts.ready, document.fonts.check('700 16px "Lexend"')))).toBe(true);
   await playCalm(page);
-  await page.locator('.lever').first().click();
-  await expect(page.locator('.console__heading b')).toBeVisible();
+  const first = page.locator('button.station').first();
+  await first.click();
+  await expect(first).toHaveAttribute('aria-pressed', 'true');
   await context.setOffline(false);
 });
 
@@ -39,8 +40,8 @@ test('fullscreen toggle has a name and the line fits the screen', async ({ page,
   const viewport = page.viewportSize();
   expect(stage && viewport && stage.y + stage.height).toBeLessThanOrEqual(viewport?.height ?? 0);
   await expect(page.locator('.stage')).toHaveAttribute('data-orientation', isMobile ? 'portrait' : 'landscape');
-  // Every switch button is at least 44 × 44 px.
-  for (const box of await page.locator('.lever').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON() as DOMRect))) {
+  // Every station button is at least 44 × 44 px.
+  for (const box of await page.locator('button.station').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON() as DOMRect))) {
     expect(box.width).toBeGreaterThanOrEqual(44);
     expect(box.height).toBeGreaterThanOrEqual(44);
   }

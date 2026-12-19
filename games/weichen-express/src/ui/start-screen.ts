@@ -49,8 +49,8 @@ export function renderStart(ctx: Ctx): View {
 
   const startLevel = h(
     'fieldset',
-    { class: 'field' },
-    h('legend', { text: t('start.startLevel') }),
+    { class: 'field field--level' },
+    h('legend', { class: 'visually-hidden', text: t('start.startLevel') }),
     h(
       'div',
       { class: 'seg seg--radio' },
@@ -88,6 +88,13 @@ export function renderStart(ctx: Ctx): View {
       ),
       hero.el,
     ),
+    // First choice: where the student starts. Easy to miss further down, so it comes before the topics.
+    h(
+      'section',
+      { class: 'level-choice', attrs: { 'aria-labelledby': 'level-title' } },
+      h('h2', { text: t('start.startLevel'), attrs: { id: 'level-title' } }),
+      startLevel,
+    ),
     h(
       'section',
       { class: 'topics', attrs: { 'aria-labelledby': 'topics-title' } },
@@ -104,7 +111,6 @@ export function renderStart(ctx: Ctx): View {
         h('label', { class: 'switch', attrs: { for: 'calm' } }, calm, h('span', { class: 'switch__track', attrs: { 'aria-hidden': 'true' } }), h('span', { text: t('start.calm') })),
         h('p', { class: 'muted small', text: t('start.calmHint'), attrs: { id: 'calm-hint' } }),
       ),
-      startLevel,
     ),
     h('p', { class: 'muted small session-note', text: t('start.sessionNote') }),
   );

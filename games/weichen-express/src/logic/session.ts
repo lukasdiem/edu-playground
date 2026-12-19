@@ -6,7 +6,7 @@ import { CALM, regionFor, stationsFor, trackSettings, update, QUICK_SECONDS, typ
 import { topicById, type Group, type Task, type TopicId } from './content/index.ts';
 import { addTrain, createEngine, depart, removeTrain, step, toggle, type EngineState, type ToggleResult, type Train } from './engine.ts';
 import { layoutsWith } from './layouts.ts';
-import { orient, stationsOf, switchesOf, type Layout, type Orientation, type SwitchStates } from './network.ts';
+import { orient, settingFor, stationsOf, switchesOf, type Layout, type Orientation, type SwitchStates } from './network.ts';
 import { createRng, type Rng } from './rng.ts';
 import { createTimetable, nextGroup, record, summarize, type Result, type Summary, type Timetable } from './timetable.ts';
 
@@ -115,6 +115,22 @@ export function waitingTrain(s: Session): Train | null {
 
 export function toggleSwitch(s: Session, id: string): ToggleResult {
   return toggle(s.engine, id);
+}
+
+/**
+ * Sets every switch on the way to a station (tapping a station instead of each switch). Switches a
+ * train is crossing stay as they are; the result says whether the route could be set.
+ */
+export function routeTo(s: Session, stationId: string): 'switched' | 'same' | 'locked' {
+  let changed = false;
+  let locked = false;
+  for (const [id, v] of Object.entries(settingFor(s.layout, stationId))) {
+    if (s.engine.switches[id] === v) continue;
+    const r = toggle(s.engine, id);
+    if (r === 'switched') changed = true;
+    else if (r === 'locked') locked = true;
+  }
+  return locked ? 'locked' : changed ? 'switched' : 'same';
 }
 
 export function departNow(s: Session): Train | null {
