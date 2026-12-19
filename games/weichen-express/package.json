@@ -1,0 +1,34 @@
+{
+  "name": "weichen-express",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Weichen-Express: set the switches so each train reaches the station with the right Spanish form.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4332 --strictPort",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:e2e": "playwright test --trace off"
+  },
+  "dependencies": {
+    "@edu/design-tokens": "workspace:*",
+    "@edu/game-sdk": "workspace:*",
+    "@edu/i18n": "workspace:*",
+    "@edu/pwa": "workspace:*",
+    "@edu/share": "workspace:*",
+    "@edu/storage": "workspace:*",
+    "@edu/theme": "workspace:*",
+    "i18next": "27.2.11"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@edu/test-utils": "workspace:*",
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.20.7",
+    "typescript": "5.9.3",
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
+  }
+}

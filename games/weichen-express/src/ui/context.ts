@@ -1,0 +1,28 @@
+import type { Locale } from '@edu/i18n';
+import type { TFunction } from 'i18next';
+import type { TopicId } from '../logic/content/index.ts';
+import type { ProgressMap, Settings, TopicProgress } from '../logic/progress.ts';
+import type { Summary } from '../logic/timetable.ts';
+import type { Session } from '../logic/session.ts';
+
+export type Screen =
+  | { name: 'start' }
+  | { name: 'play'; topic: TopicId; session?: Session }
+  | { name: 'results'; topic: TopicId; summary: Summary; progress: TopicProgress };
+
+export interface Ctx {
+  t: TFunction;
+  lng: Locale;
+  settings: Settings;
+  saveSettings(s: Settings): void;
+  progress(): ProgressMap;
+  saveProgress(topic: TopicId, p: TopicProgress): void;
+  go(screen: Screen): void;
+  announce(text: string): void;
+}
+
+export interface View {
+  el: HTMLElement;
+  title: string;
+  destroy?(): void;
+}

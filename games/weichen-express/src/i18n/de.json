@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "description": "Stell die Weichen, damit jeder Zug zum Bahnhof mit der richtigen spanischen Form fährt."
+  },
+  "chrome": {
+    "back": "Alle Spiele",
+    "language": "Sprache",
+    "fullscreenOn": "Vollbild",
+    "fullscreenOff": "Vollbild beenden",
+    "colorMode": "Farbmodus",
+    "colorModeButton": "Farbmodus: {{mode}}",
+    "colorModes": {
+      "auto": "Wie am Gerät",
+      "light": "Hell",
+      "dark": "Dunkel",
+      "contrast": "Hoher Kontrast"
+    }
+  },
+  "start": {
+    "title": "Weichen-Express",
+    "eyebrow": "Spanisch · Grammatik auf Schienen",
+    "pitch": "Jeder Zug bringt eine Aufgabe, jeder Bahnhof trägt eine spanische Form. Stell die Weichen so, dass der Zug beim richtigen Bahnhof ankommt.",
+    "how": "Tippe auf das Weichenschild, um eine Weiche umzustellen. Mit der Tastatur: Tab zur Weiche, Leertaste stellt um.",
+    "topicsTitle": "Was willst du üben?",
+    "play": "Losfahren",
+    "playTopic": "{{title}}: losfahren",
+    "level": "Stufe {{level}} von 5",
+    "settingsTitle": "Einstellungen",
+    "calm": "Ruhiger Modus",
+    "calmHint": "Die Züge warten am Signal, bis du „Abfahrt“ drückst. Kein Zeitdruck.",
+    "startLevel": "Wo steigst du ein?",
+    "startLevels": {
+      "1": "Neu dabei",
+      "3": "Kenne die Basics",
+      "5": "Profi"
+    },
+    "sessionNote": "Dein Fortschritt bleibt nur in diesem Tab. Wir speichern nichts über dich.",
+    "timetables_one": "{{count}} Fahrplan gefahren",
+    "timetables_other": "{{count}} Fahrpläne gefahren",
+    "startLevelHint": "Gilt für Themen, die du in diesem Tab noch nicht gespielt hast. Danach passt sich die Stufe an dich an."
+  },
+  "topic": {
+    "presente": {
+      "title": "Präsens",
+      "example": "nosotros · comer → comemos"
+    },
+    "ser-estar-hay": {
+      "title": "ser, estar oder hay",
+      "example": "Sevilla ___ en Andalucía. → está"
+    },
+    "articulos": {
+      "title": "Artikel: el, la, los, las",
+      "example": "___ problema → el"
+    }
+  },
+  "region": {
+    "andalucia": "Andalucía",
+    "castilla": "Castilla",
+    "galicia": "Galicia"
+  },
+  "play": {
+    "board": "Gleisplan",
+    "train": "Zug {{n}} von {{total}}",
+    "cargo": "Fracht",
+    "heading": "Weg führt nach",
+    "noTrain": "Der nächste Zug kommt gleich.",
+    "depart": "Abfahrt",
+    "departTrain": "Abfahrt: {{cue}}",
+    "switch": "Weiche {{n}}: {{dir}}. Umstellen",
+    "switchLocked": "Weiche {{n}} ist gesperrt, solange ein Zug darüberfährt.",
+    "dir": {
+      "landscape": {
+        "minus": "nach oben",
+        "straight": "geradeaus",
+        "plus": "nach unten"
+      },
+      "portrait": {
+        "minus": "nach links",
+        "straight": "geradeaus",
+        "plus": "nach rechts"
+      }
+    },
+    "stations": "Bahnhöfe",
+    "pause": "Pause",
+    "paused": "Pause",
+    "pausedHint": "Die Züge stehen still. Weiter geht's, wann du willst.",
+    "resume": "Weiterfahren",
+    "quit": "Fahrplan beenden",
+    "level": "Stufe {{level}}",
+    "newTrain": "Neuer Zug: {{cue}}",
+    "switches": "Weichen",
+    "again": "zweiter Versuch",
+    "gap": "Lücke",
+    "signs": "Neue Bahnhofsschilder: {{labels}}."
+  },
+  "person": {
+    "yo": "ich",
+    "tu": "du",
+    "el": "er / sie",
+    "nosotros": "wir",
+    "vosotros": "ihr",
+    "ellos": "sie (Mehrzahl)"
+  },
+  "hint": {
+    "singular": "Einzahl",
+    "plural": "Mehrzahl"
+  },
+  "feedback": {
+    "ready": "Lies die Fracht des Zuges und stell die Weichen zum passenden Bahnhof.",
+    "readyCalm": "Stell die Weichen und drück dann „Abfahrt“.",
+    "correct": "Richtig zugestellt!",
+    "correctSecond": "Beim zweiten Versuch geschafft!",
+    "wrong": "Falscher Bahnhof. Der Zug kommt gleich noch einmal.",
+    "missed": "Richtig wäre: {{answer}}",
+    "comesBack": "Diese Form kommt am Ende des Fahrplans noch einmal.",
+    "tooFast": "Der Zug war zu schnell für dich. Die nächsten Züge fahren langsamer.",
+    "express": "Expresszug! Du springst auf Stufe {{level}}.",
+    "up": "Stark! Weiter auf Stufe {{level}}.",
+    "down": "Regionalzug: Wir gehen einen Halt zurück auf Stufe {{level}}.",
+    "faster": "Die Züge werden schneller.",
+    "slower": "Die Züge fahren jetzt gemütlicher."
+  },
+  "rule": {
+    "ending": "{{pronoun}}: {{infinitive}} bekommt die Endung {{ending}} → {{form}}",
+    "stem": "{{infinitive}} ändert den Stamm ({{change}}): {{pronoun}} {{form}}",
+    "stemKeep": "{{infinitive}}: bei nosotros und vosotros bleibt der Stamm → {{form}}",
+    "irregular": "{{infinitive}} ist unregelmäßig: {{pronoun}} {{form}}",
+    "serEstar": {
+      "identity": "Wer oder was etwas ist (auch Beruf) → ser",
+      "origin": "Herkunft → ser (ser de …)",
+      "trait": "Eine Eigenschaft, die dazugehört → ser",
+      "time": "Uhrzeit, Tag und Datum → ser",
+      "event": "Wo eine Veranstaltung stattfindet → ser",
+      "location": "Wo sich jemand oder etwas Bestimmtes befindet → estar",
+      "state": "Ein Zustand oder Gefühl gerade jetzt → estar",
+      "existence": "Dass es etwas gibt (un, una, mucho, Zahl) → hay"
+    },
+    "article": {
+      "masc-o": "Wörter auf -o sind meist männlich: el {{noun}}",
+      "fem-a": "Wörter auf -a sind meist weiblich: la {{noun}}",
+      "plural-m": "Männlich und Mehrzahl → los {{noun}}",
+      "plural-f": "Weiblich und Mehrzahl → las {{noun}}",
+      "fem-suffix": "Wörter auf -ción und -dad sind weiblich: la {{noun}}",
+      "masc-ma": "Viele Wörter auf -ma (aus dem Griechischen) sind männlich: el {{noun}}",
+      "exception-fem": "Ausnahme, das musst du dir merken: la {{noun}}",
+      "exception-masc": "Ausnahme, das musst du dir merken: el {{noun}}",
+      "ending-e": "Bei -e hilft keine Regel, lern das Wort mit Artikel: {{article}} {{noun}}"
+    }
+  },
+  "results": {
+    "title": "Fahrplan geschafft!",
+    "firstTry": "{{count}} von {{total}} Zügen beim ersten Versuch richtig",
+    "levelNow": "Du fährst jetzt auf Stufe {{level}} ({{region}}).",
+    "solid": "Das sitzt",
+    "practise": "Noch einmal anschauen",
+    "nothing": "Alles beim ersten Versuch. Bravo!",
+    "continue": "Weiterfahren",
+    "leave": "Aussteigen",
+    "note": "Weiterfahren startet einen neuen Fahrplan auf deiner Stufe. Du kannst jederzeit aufhören."
+  }
+}

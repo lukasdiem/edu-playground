@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "description": "Set the switches so every train reaches the station with the right Spanish form."
+  },
+  "chrome": {
+    "back": "All games",
+    "language": "Language",
+    "fullscreenOn": "Fullscreen",
+    "fullscreenOff": "Exit fullscreen",
+    "colorMode": "Colour mode",
+    "colorModeButton": "Colour mode: {{mode}}",
+    "colorModes": {
+      "auto": "Same as device",
+      "light": "Light",
+      "dark": "Dark",
+      "contrast": "High contrast"
+    }
+  },
+  "start": {
+    "title": "Switch Express",
+    "eyebrow": "Spanish · grammar on rails",
+    "pitch": "Every train brings a task, every station carries a Spanish form. Set the switches so the train arrives at the right station.",
+    "how": "Tap a switch sign to change the switch. With a keyboard: Tab to the switch, Space changes it.",
+    "topicsTitle": "What do you want to practise?",
+    "play": "Let's go",
+    "playTopic": "{{title}}: let's go",
+    "level": "Level {{level}} of 5",
+    "settingsTitle": "Settings",
+    "calm": "Calm mode",
+    "calmHint": "Trains wait at the signal until you press “Depart”. No time pressure.",
+    "startLevel": "Where do you start?",
+    "startLevels": {
+      "1": "New to it",
+      "3": "Know the basics",
+      "5": "Pro"
+    },
+    "sessionNote": "Your progress stays in this tab only. We store nothing about you.",
+    "timetables_one": "{{count}} timetable done",
+    "timetables_other": "{{count}} timetables done",
+    "startLevelHint": "Applies to topics you have not played in this tab yet. After that the level adapts to you."
+  },
+  "topic": {
+    "presente": {
+      "title": "Present tense",
+      "example": "nosotros · comer → comemos"
+    },
+    "ser-estar-hay": {
+      "title": "ser, estar or hay",
+      "example": "Sevilla ___ en Andalucía. → está"
+    },
+    "articulos": {
+      "title": "Articles: el, la, los, las",
+      "example": "___ problema → el"
+    }
+  },
+  "region": {
+    "andalucia": "Andalucía",
+    "castilla": "Castilla",
+    "galicia": "Galicia"
+  },
+  "play": {
+    "board": "Track plan",
+    "train": "Train {{n}} of {{total}}",
+    "cargo": "Cargo",
+    "heading": "Route goes to",
+    "noTrain": "The next train is coming.",
+    "depart": "Depart",
+    "departTrain": "Depart: {{cue}}",
+    "switch": "Switch {{n}}: {{dir}}. Change",
+    "switchLocked": "Switch {{n}} is locked while a train is on it.",
+    "dir": {
+      "landscape": {
+        "minus": "up",
+        "straight": "straight on",
+        "plus": "down"
+      },
+      "portrait": {
+        "minus": "left",
+        "straight": "straight on",
+        "plus": "right"
+      }
+    },
+    "stations": "Stations",
+    "pause": "Pause",
+    "paused": "Paused",
+    "pausedHint": "The trains are standing still. Carry on whenever you like.",
+    "resume": "Carry on",
+    "quit": "End timetable",
+    "level": "Level {{level}}",
+    "newTrain": "New train: {{cue}}",
+    "switches": "Switches",
+    "again": "second try",
+    "gap": "gap",
+    "signs": "New station signs: {{labels}}."
+  },
+  "person": {
+    "yo": "I",
+    "tu": "you",
+    "el": "he / she",
+    "nosotros": "we",
+    "vosotros": "you (plural)",
+    "ellos": "they"
+  },
+  "hint": {
+    "singular": "singular",
+    "plural": "plural"
+  },
+  "feedback": {
+    "ready": "Read the train's cargo and set the switches to the matching station.",
+    "readyCalm": "Set the switches, then press “Depart”.",
+    "correct": "Delivered to the right station!",
+    "correctSecond": "Made it on the second try!",
+    "wrong": "Wrong station. The train comes back in a moment.",
+    "missed": "The right one is: {{answer}}",
+    "comesBack": "This form comes back once more at the end of the timetable.",
+    "tooFast": "That train was too fast for you. The next trains run slower.",
+    "express": "Express train! You jump to level {{level}}.",
+    "up": "Great! On to level {{level}}.",
+    "down": "Local train: we go back one stop to level {{level}}.",
+    "faster": "The trains are getting faster.",
+    "slower": "The trains take it easier now."
+  },
+  "rule": {
+    "ending": "{{pronoun}}: {{infinitive}} takes the ending {{ending}} → {{form}}",
+    "stem": "{{infinitive}} changes its stem ({{change}}): {{pronoun}} {{form}}",
+    "stemKeep": "{{infinitive}}: nosotros and vosotros keep the stem → {{form}}",
+    "irregular": "{{infinitive}} is irregular: {{pronoun}} {{form}}",
+    "serEstar": {
+      "identity": "Who or what something is (also jobs) → ser",
+      "origin": "Where someone comes from → ser (ser de …)",
+      "trait": "A quality that belongs to it → ser",
+      "time": "Time, day and date → ser",
+      "event": "Where an event takes place → ser",
+      "location": "Where a specific person or thing is → estar",
+      "state": "A state or feeling right now → estar",
+      "existence": "That there is something (un, una, mucho, a number) → hay"
+    },
+    "article": {
+      "masc-o": "Words ending in -o are usually masculine: el {{noun}}",
+      "fem-a": "Words ending in -a are usually feminine: la {{noun}}",
+      "plural-m": "Masculine and plural → los {{noun}}",
+      "plural-f": "Feminine and plural → las {{noun}}",
+      "fem-suffix": "Words ending in -ción and -dad are feminine: la {{noun}}",
+      "masc-ma": "Many words ending in -ma (from Greek) are masculine: el {{noun}}",
+      "exception-fem": "An exception to remember: la {{noun}}",
+      "exception-masc": "An exception to remember: el {{noun}}",
+      "ending-e": "No rule for -e, learn the word with its article: {{article}} {{noun}}"
+    }
+  },
+  "results": {
+    "title": "Timetable done!",
+    "firstTry": "{{count}} of {{total}} trains right on the first try",
+    "levelNow": "You are now on level {{level}} ({{region}}).",
+    "solid": "You've got these",
+    "practise": "Have another look",
+    "nothing": "Everything on the first try. Bravo!",
+    "continue": "Keep going",
+    "leave": "Get off",
+    "note": "Keep going starts a new timetable on your level. You can stop any time."
+  }
+}

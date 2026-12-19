@@ -1,0 +1,129 @@
+/** Title screen: pitch, a picture of the line, the three topics and the two settings. */
+import { regionFor } from '../logic/adaptive.ts';
+import { TOPIC_IDS, type TopicId } from '../logic/content/index.ts';
+import { addTrain, createEngine, step } from '../logic/engine.ts';
+import { layoutsWith } from '../logic/layouts.ts';
+import { START_LEVELS } from '../logic/progress.ts';
+import { buildScenery } from '../logic/scenery.ts';
+import { createTrainView } from '../render/trains.ts';
+import { renderWorld } from '../render/world.ts';
+import type { Ctx, View } from './context.ts';
+import { button, h, icon } from './dom.ts';
+
+export function renderStart(ctx: Ctx): View {
+  const { t } = ctx;
+  const progress = ctx.progress();
+
+  const play = (topic: TopicId): void => ctx.go({ name: 'play', topic });
+
+  const topicCard = (id: TopicId): HTMLElement => {
+    const p = progress[id];
+    const level = p?.lang ?? ctx.settings.startLevel;
+    const title = t(`topic.${id}.title`);
+    return h(
+      'li',
+      { class: 'topic heft', attrs: { 'data-topic': id } },
+      h('span', { class: 'topic__region', text: t(`region.${regionFor(level)}`) }),
+      h('h3', { class: 'topic__title', text: title }),
+      h('p', { class: 'topic__example', text: t(`topic.${id}.example`), attrs: { lang: 'es' } }),
+      h(
+        'p',
+        { class: 'topic__meta' },
+        h('span', { class: 'badge', text: t('start.level', { level }) }),
+        p ? h('span', { class: 'muted small', text: t('start.timetables', { count: p.timetables }) }) : null,
+      ),
+      button({ variant: 'play', label: t('start.play'), icon: 'play_arrow', onClick: () => play(id), attrs: { 'aria-label': t('start.playTopic', { title }) } }),
+    );
+  };
+
+  const calm = h('input', {
+    attrs: { type: 'checkbox', role: 'switch', id: 'calm', checked: ctx.settings.calm, 'aria-describedby': 'calm-hint' },
+    on: { change: () => ctx.saveSettings({ ...ctx.settings, calm: calm.checked }) },
+  });
+  calm.checked = ctx.settings.calm;
+
+  const startLevel = h(
+    'fieldset',
+    { class: 'field' },
+    h('legend', { text: t('start.startLevel') }),
+    h(
+      'div',
+      { class: 'seg seg--radio' },
+      ...START_LEVELS.map((value) => {
+        const input = h('input', {
+          attrs: { type: 'radio', name: 'start-level', value, id: `start-${value}`, checked: value === ctx.settings.startLevel },
+          on: {
+            change: () => {
+              ctx.saveSettings({ ...ctx.settings, startLevel: value });
+              ctx.go({ name: 'start' });
+              document.getElementById(`start-${value}`)?.focus();
+            },
+          },
+        });
+        input.checked = value === ctx.settings.startLevel;
+        return h('label', { attrs: { for: `start-${value}` } }, input, h('span', { text: t(`start.startLevels.${value}`) }));
+      }),
+    ),
+    h('p', { class: 'muted small', text: t('start.startLevelHint') }),
+  );
+
+  const el = h(
+    'div',
+    { class: 'start' },
+    h(
+      'section',
+      { class: 'hero' },
+      h(
+        'div',
+        { class: 'hero__text' },
+        h('p', { class: 'kicker', text: t('start.eyebrow') }),
+        h('h1', { text: t('start.title'), attrs: { tabindex: -1 } }),
+        h('p', { class: 'lead', text: t('start.pitch') }),
+        h('p', { class: 'how' }, icon('keyboard'), h('span', { text: t('start.how') })),
+      ),
+      heroPicture(),
+    ),
+    h(
+      'section',
+      { class: 'topics', attrs: { 'aria-labelledby': 'topics-title' } },
+      h('h2', { text: t('start.topicsTitle'), attrs: { id: 'topics-title' } }),
+      h('ul', { class: 'topic-grid' }, ...TOPIC_IDS.map(topicCard)),
+    ),
+    h(
+      'section',
+      { class: 'settings', attrs: { 'aria-labelledby': 'settings-title' } },
+      h('h2', { text: t('start.settingsTitle'), attrs: { id: 'settings-title' } }),
+      h(
+        'div',
+        { class: 'field' },
+        h('label', { class: 'switch', attrs: { for: 'calm' } }, calm, h('span', { class: 'switch__track', attrs: { 'aria-hidden': 'true' } }), h('span', { text: t('start.calm') })),
+        h('p', { class: 'muted small', text: t('start.calmHint'), attrs: { id: 'calm-hint' } }),
+      ),
+      startLevel,
+    ),
+    h('p', { class: 'muted small session-note', text: t('start.sessionNote') }),
+  );
+
+  return { el, title: t('start.title') };
+}
+
+/** A still from the game: the fork near Sevilla with a train about to reach the switch. */
+function heroPicture(): HTMLElement {
+  const layout = layoutsWith(3)[0];
+  const wrap = h('div', { class: 'hero__art', attrs: { 'aria-hidden': 'true' } });
+  if (!layout) return wrap;
+  const scenery = buildScenery(layout, 'andalucia', 7);
+  const world = h('canvas', { class: 'pixel' });
+  const trains = h('canvas', { class: 'pixel' });
+  wrap.append(world, trains);
+  try {
+    renderWorld(layout, scenery, world);
+    const engine = createEngine(layout, {});
+    addTrain(engine, 0, 0);
+    for (let i = 0; i < 40; i++) step(engine, 0.1, 30);
+    createTrainView(trains, layout, scenery).draw(engine, { highlight: engine.trains[0] ?? null, reducedMotion: true, dt: 0, locked: new Set() });
+  } catch {
+    // Canvas not available (e.g. a very old browser): the picture is decoration only.
+  }
+  return wrap;
+}
