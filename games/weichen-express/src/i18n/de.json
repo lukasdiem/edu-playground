@@ -91,7 +91,8 @@
     "switches": "Weichen",
     "again": "zweiter Versuch",
     "gap": "Lücke",
-    "signs": "Neue Bahnhofsschilder: {{labels}}."
+    "signs": "Neue Bahnhofsschilder: {{labels}}.",
+    "speed": "Tempo"
   },
   "person": {
     "yo": "ich",

@@ -91,7 +91,8 @@
     "switches": "Switches",
     "again": "second try",
     "gap": "gap",
-    "signs": "New station signs: {{labels}}."
+    "signs": "New station signs: {{labels}}.",
+    "speed": "Speed"
   },
   "person": {
     "yo": "I",

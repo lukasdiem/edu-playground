@@ -4,7 +4,7 @@ import { createStore, type Store } from '@edu/storage';
 import manifest from '../../game.manifest.ts';
 import de from '../i18n/de.json';
 import en from '../i18n/en.json';
-import { DEFAULT_SETTINGS, isProgressMap, isSettings, type ProgressMap } from '../logic/progress.ts';
+import { DEFAULT_SETTINGS, isProgressMap, readSettings, type ProgressMap } from '../logic/progress.ts';
 import { renderChrome } from './chrome.ts';
 import type { Ctx, Screen, View } from './context.ts';
 import { h } from './dom.ts';
@@ -34,7 +34,7 @@ export async function startApp(o: AppOptions): Promise<{ ctx: Ctx; i18n: I18n }>
   const ctx: Ctx = {
     t: i18n.t.bind(i18n),
     lng: o.lng,
-    settings: store.get('settings', isSettings) ?? { ...DEFAULT_SETTINGS },
+    settings: readSettings(store.get('settings', (v): v is unknown => true)) ?? { ...DEFAULT_SETTINGS },
     saveSettings(s) {
       ctx.settings = s;
       store.set('settings', s);

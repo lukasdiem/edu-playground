@@ -99,6 +99,22 @@ test.describe('playing', () => {
     await expect(page.locator('[data-topic="articulos"] .topic__meta')).toContainText('1 Fahrplan gefahren');
   });
 
+  test('the speed switch makes the trains faster, and the choice is kept', async ({ page }) => {
+    await page.goto('./');
+    await playCalm(page);
+    await page.getByText('4×').click();
+    await expect(page.getByRole('radio', { name: '4×' })).toBeChecked();
+    await routeTo(page, await answer(page));
+    await page.getByRole('button', { name: 'Abfahrt' }).click();
+    // At 1× the trip takes well over 5 s; at 4× the train is there.
+    await page.clock.runFor(5_000);
+    await expect(page.locator('.feedback')).toContainText('Richtig zugestellt!');
+    await page.getByRole('button', { name: 'Pause' }).click();
+    await page.getByRole('button', { name: 'Fahrplan beenden' }).click();
+    await page.getByRole('button', { name: /Präsens: losfahren/ }).click();
+    await expect(page.getByRole('radio', { name: '4×' })).toBeChecked();
+  });
+
   test('without calm mode the train leaves the signal by itself', async ({ page }) => {
     await page.goto('./');
     await page.getByRole('button', { name: /Präsens: losfahren/ }).click();

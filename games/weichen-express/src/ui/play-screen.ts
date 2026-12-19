@@ -13,7 +13,8 @@ import { PALETTES } from '../render/palette.ts';
 import { createTrainView, type TrainView } from '../render/trains.ts';
 import { renderWorld } from '../render/world.ts';
 import type { Ctx, Screen, View } from './context.ts';
-import { button, h, icon, iconButton, prefersReducedMotion, replayClass } from './dom.ts';
+import { button, h, icon, prefersReducedMotion, replayClass } from './dom.ts';
+import { SPEEDS, type Speed } from '../logic/progress.ts';
 import { hintText, ruleText } from './texts.ts';
 
 /** Largest step the simulation takes at once, so a slow frame never teleports a train past a switch. */
@@ -63,14 +64,40 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
   // ---------- HUD ----------
   const levelText = h('span', { class: 'badge' });
   const countText = h('span', { class: 'hud__count' });
-  const pauseBtn = iconButton('pause', t('play.pause'), () => pause(), 'tonal');
+  const pauseBtn = button({ variant: 'tonal', label: t('play.pause'), icon: 'pause', onClick: () => pause(), class: 'hud__pause' });
+  const fmt = new Intl.NumberFormat(ctx.lng, { maximumFractionDigits: 1 });
+  let speed: Speed = ctx.settings.speed;
+  const speedEl = h(
+    'fieldset',
+    { class: 'speed' },
+    h('legend', { class: 'visually-hidden', text: t('play.speed') }),
+    h('span', { class: 'speed__label', text: t('play.speed'), attrs: { 'aria-hidden': 'true' } }),
+    h(
+      'div',
+      { class: 'seg seg--radio seg--small' },
+      ...SPEEDS.map((value) => {
+        const id = `speed-${String(value).replace('.', '-')}`;
+        const input = h('input', {
+          attrs: { type: 'radio', name: 'speed', value, id, checked: value === speed },
+          on: {
+            change: () => {
+              speed = value;
+              ctx.saveSettings({ ...ctx.settings, speed: value });
+            },
+          },
+        });
+        input.checked = value === speed;
+        return h('label', { attrs: { for: id } }, input, h('span', { text: `${fmt.format(value)}×` }));
+      }),
+    ),
+  );
   const hud = h(
     'div',
     { class: 'hud' },
     h('h1', { class: 'hud__title', text: t(`topic.${s.topic}.title`), attrs: { tabindex: -1 } }),
     h('p', { class: 'hud__meta' }, levelText, h('span', { class: 'muted', text: t(`region.${s.region}`) })),
     countText,
-    pauseBtn,
+    h('div', { class: 'hud__controls' }, speedEl, pauseBtn),
   );
 
   // ---------- Stage ----------
@@ -262,9 +289,10 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
       const p = poseOf(train, 30);
       // Keep the bubble inside the picture while the train comes out of the tunnel.
       const k = stage.clientWidth / layout.width || 1;
-      const half = vertical ? 0 : b.offsetWidth / 2 / k;
-      const x = half > 0 ? Math.min(Math.max(p.x, half + 2), layout.width - half - 2) : p.x;
-      Object.assign(b.style, pos(x, p.y));
+      const clamp = (v: number, half: number, max: number): number => Math.min(Math.max(v, half + 2), max - half - 2);
+      const x = vertical ? p.x : clamp(p.x, b.offsetWidth / 2 / k, layout.width);
+      const y = vertical ? clamp(p.y, b.offsetHeight / 2 / k, layout.height) : p.y;
+      Object.assign(b.style, pos(x, y));
       b.classList.toggle('is-focus', train === current);
       b.classList.toggle('is-arrived', train.state === 'arrived');
     }
@@ -343,14 +371,17 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
     const dt = last === 0 ? 0 : Math.min(MAX_DT, (now - last) / 1000);
     last = now;
     if (!paused) {
-      handle(tick(s, dt));
+      // Higher speeds run the simulation in several small steps, so nothing skips a switch.
+      const total = dt * speed;
+      const steps = Math.max(1, Math.ceil(total / MAX_DT));
+      for (let i = 0; i < steps && !destroyed; i++) handle(tick(s, total / steps));
       if (destroyed) return;
     }
     updateSwitches();
     updateConsole();
     updateBubbles();
     ambient?.draw(paused ? 0 : dt);
-    trainView.draw(s.engine, { highlight: current, reducedMotion: reduced, dt: paused ? 0 : dt, locked: lockedNow });
+    trainView.draw(s.engine, { highlight: current, reducedMotion: reduced, dt: paused ? 0 : dt * speed, locked: lockedNow });
     flush();
     raf = requestAnimationFrame(frame);
   }
@@ -401,7 +432,10 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
   // ---------- Size: the biggest whole-pixel scale that fits ----------
   function fit(): void {
     const avail = stageWrap.clientWidth;
-    const maxH = window.innerHeight * (vertical ? 0.7 : 0.62);
+    // Leave room below the picture for the cargo console, so the task is visible without scrolling.
+    const top = stageWrap.getBoundingClientRect().top + window.scrollY;
+    const below = consoleEl.offsetHeight + 24;
+    const maxH = Math.max(window.innerHeight * 0.45, window.innerHeight - top - below);
     let scale = Math.min(avail / layout.width, maxH / layout.height);
     if (scale >= 2) scale = Math.floor(scale);
     scale = Math.max(scale, 0.5);
