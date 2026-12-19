@@ -1,0 +1,44 @@
+name: Preview cleanup
+
+# Deletes a pull request's preview (pr-preview/pr-<n>/ on gh-pages) when the PR is merged or closed.
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  contents: read
+
+jobs:
+  remove:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    concurrency:
+      group: preview-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.pull_request.number }}
+      REPO: ${{ github.repository }}
+    steps:
+      # The scripts come from the base branch: the PR's merge ref may be gone once it is closed.
+      - name: Checkout base branch (SHA-256 repository)
+        env:
+          BASE: ${{ github.event.pull_request.base.ref }}
+        run: |
+          git init --object-format=sha256 -q .
+          git remote add origin "https://github.com/$REPO"
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c http.extraheader="$auth" fetch --depth=1 --no-tags origin "+refs/heads/$BASE:refs/remotes/origin/base"
+          git checkout -q --detach refs/remotes/origin/base
+      - name: Remove from gh-pages
+        run: .github/scripts/publish-pages.sh remove "$PR"
+      - name: Update the preview comment
+        run: |
+          marker='<!-- pr-preview -->'
+          id="$(gh api "repos/$REPO/issues/$PR/comments?per_page=100" --jq "[.[] | select(.body | startswith(\"$marker\"))][0].id // empty")"
+          [ -z "$id" ] && exit 0
+          body="$(printf '%s\n**Vorschau / Preview:** gelöscht, der PR ist geschlossen. _Removed, the PR is closed._' "$marker")"
+          gh api -X PATCH "repos/$REPO/issues/comments/$id" -f body="$body" >/dev/null

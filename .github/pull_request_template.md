@@ -2,9 +2,14 @@
 
 <!-- One or two sentences. Link the issue if there is one. -->
 
+## Preview
+
+<!-- https://lukasdiem.github.io/edu-playground/pr-preview/pr-<n>/ (CI comments the link once tests pass) and what to try there. -->
+
 ## Checklist
 
 - [ ] `pnpm verify` passes locally (lint, types, unit, build, e2e, a11y)
+- [ ] Checked in the PR preview on a phone and a desktop
 - [ ] All new user-facing text exists in German and English
 - [ ] Works on a phone viewport and a desktop viewport
 - [ ] Works offline after the first load
