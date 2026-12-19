@@ -75,3 +75,13 @@ describe('regions on the journey', () => {
     }
   });
 });
+
+describe('regions per topic', () => {
+  it('the topics start in different regions at the same level', async () => {
+    const { TOPIC_IDS, regionOfTopic } = await import('../../src/logic/content/index.ts');
+    for (let lang = 1; lang <= 5; lang++) {
+      const starts = TOPIC_IDS.map((id) => regionOfTopic(id, lang, 0));
+      expect(new Set(starts).size).toBe(TOPIC_IDS.length);
+    }
+  });
+});

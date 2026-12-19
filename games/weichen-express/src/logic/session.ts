@@ -2,8 +2,8 @@
  * One timetable being played: glues the trains (engine), the tasks (timetable) and the two
  * difficulty dials (adaptive) together. Pure and DOM-free; the play screen calls `tick` every frame.
  */
-import { CALM, regionOnTrip, stationsFor, trackSettings, update, QUICK_SECONDS, TRACK_MIN, type Change, type Region, type Skill, type TrackSettings } from './adaptive.ts';
-import { topicById, type Group, type Task, type TopicId } from './content/index.ts';
+import { CALM, stationsFor, trackSettings, update, QUICK_SECONDS, TRACK_MIN, type Change, type Region, type Skill, type TrackSettings } from './adaptive.ts';
+import { regionOfTopic, topicById, type Group, type Task, type TopicId } from './content/index.ts';
 import { addTrain, createEngine, depart, removeTrain, setHeld, step, toggle, type EngineState, type ToggleResult, type Train } from './engine.ts';
 import { layoutsWith } from './layouts.ts';
 import { orient, settingFor, stationsOf, switchesOf, type Layout, type Orientation, type SwitchStates } from './network.ts';
@@ -87,7 +87,7 @@ export function createSession(o: SessionOptions): Session {
     calm: o.calm,
     skill: o.skill,
     startSkill: o.skill,
-    region: regionOnTrip(o.skill.lang, o.variant),
+    region: regionOfTopic(o.topic, o.skill.lang, o.variant),
     season: o.season ?? { name: 'summer', festival: null },
     layout,
     engine: createEngine(layout, switches),

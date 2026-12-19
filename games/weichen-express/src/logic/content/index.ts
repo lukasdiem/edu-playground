@@ -2,6 +2,7 @@ import { articulos } from './articulos.ts';
 import { presente } from './presente.ts';
 import { satzbau } from './satzbau.ts';
 import { serEstarHay } from './ser-estar-hay.ts';
+import { regionOnTrip, type Region } from '../adaptive.ts';
 import type { Topic, TopicId } from './types.ts';
 
 /** Topics played by routing trains to stations. */
@@ -20,3 +21,11 @@ export function isCouplingTopic(id: TopicId): boolean {
 }
 
 export * from './types.ts';
+
+/**
+ * The region of a topic's next timetable. Each topic starts its journey somewhere else, so the
+ * topics look different from the first train on, and every timetable moves on to the next region.
+ */
+export function regionOfTopic(topic: TopicId, lang: number, timetables: number): Region {
+  return regionOnTrip(lang, timetables + Math.max(0, TOPIC_IDS.indexOf(topic)));
+}

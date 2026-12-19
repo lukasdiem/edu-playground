@@ -3,8 +3,8 @@
  * the engine in the right order. Pure and DOM-free like session.ts; it reuses the timetable (repeats,
  * forms that come back next time, summary) and the language dial. There is no track dial here.
  */
-import { createSkill, regionOnTrip, update, type Change, type Region, type Skill } from './adaptive.ts';
-import { topicById, type Group, type Task } from './content/index.ts';
+import { createSkill, update, type Change, type Region, type Skill } from './adaptive.ts';
+import { regionOfTopic, topicById, type Group, type Task } from './content/index.ts';
 import { rightOrders, sentenceById, written, type Sentence } from './content/satzbau.ts';
 import { poseAt, route, type Pose } from './geometry.ts';
 import { junction, orient, station, STATION_END, WORLD_LONG, WORLD_SHORT, nodes, trackLength, type Layout, type Orientation, type TrackNode } from './network.ts';
@@ -76,7 +76,7 @@ export function createCoupling(o: CouplingOptions): CouplingSession {
     seed: o.seed,
     skill: o.skill,
     startSkill: o.skill,
-    region: regionOnTrip(o.skill.lang, o.timetables ?? 0),
+    region: regionOfTopic('satzbau', o.skill.lang, o.timetables ?? 0),
     season: o.season ?? { name: 'summer', festival: null },
     tt: createTimetable(topicById('satzbau'), 1, YARD_SENTENCES, o.carry),
     rng: createRng(o.seed),
