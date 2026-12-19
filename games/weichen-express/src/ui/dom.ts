@@ -84,3 +84,28 @@ export function replayClass(el: Element, cls: string): void {
   void (el as HTMLElement).offsetWidth; // force reflow so the animation starts again
   el.classList.add(cls);
 }
+
+/** Text sizes a box may step down through, largest first (see `[data-fit]` in styles.css). */
+const FIT_STEPS = 3;
+
+/**
+ * Keeps the text of a fixed-size box inside it: whenever its content changes, the text steps down
+ * one size at a time until it fits, so the box (and the game around it) never grows or shrinks.
+ * Returns `refit` for size changes and `stop` to disconnect.
+ */
+export function keepTextInside(box: HTMLElement): { refit: () => void; stop: () => void } {
+  const refit = (): void => {
+    for (let step = 0; step < FIT_STEPS; step++) {
+      box.dataset.fit = String(step);
+      if (box.scrollHeight <= box.clientHeight + 1) {
+        box.removeAttribute('tabindex');
+        return;
+      }
+    }
+    // Still too long at the smallest size: the box scrolls, so keyboard users must reach it too.
+    box.tabIndex = 0;
+  };
+  const mo = new MutationObserver(() => refit());
+  mo.observe(box, { childList: true, subtree: true, characterData: true });
+  return { refit, stop: () => mo.disconnect() };
+}

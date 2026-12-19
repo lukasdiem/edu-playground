@@ -90,6 +90,19 @@ test.describe('playing', () => {
     await expect(page.locator('.game__cue')).toHaveText(cue ?? '');
   });
 
+  test('the picture keeps its size while the task and the feedback change', async ({ page }) => {
+    await page.goto('./');
+    await playCalm(page);
+    const size = () => page.locator('.stage').evaluate((el) => `${el.clientWidth}x${el.clientHeight}`);
+    const before = await size();
+    await deliver(page, await wrongLabel(page));
+    await expect(page.locator('.feedback')).toContainText('Falscher Bahnhof');
+    expect(await size()).toBe(before);
+    await solveNext(page);
+    await expect(page.locator('.feedback')).not.toContainText('Falscher Bahnhof');
+    expect(await size()).toBe(before);
+  });
+
   test('keyboard: Tab to a station, Space sets the route, Enter departs', async ({ page }) => {
     await page.goto('./');
     await playCalm(page);

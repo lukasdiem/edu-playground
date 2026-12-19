@@ -187,11 +187,20 @@ h1:focus, h2:focus, main:focus, .board:focus { outline: none; }
 .main:has(.play) { max-width: none; padding: var(--kr-space-2) var(--kr-space-2) var(--kr-space-2); }
 .play { display: grid; justify-items: center; width: 100%; }
 .game {
-  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; width: 100%; border-radius: var(--kr-shape-lg); overflow: hidden;
-  background: var(--kr-tafel-20); color: var(--kr-n-98); box-shadow: var(--kr-elevation-3);
+  /* Fixed bands: the frame and the picture never change size with the text (see keepTextInside). */
+  --band-top: calc(var(--kr-space-24) + var(--kr-space-3));
+  --band-bottom: calc(var(--kr-space-16) + var(--kr-space-4));
+  display: grid; grid-template-rows: var(--band-top) minmax(0, 1fr) var(--band-bottom); width: 100%; border-radius: var(--kr-shape-lg); overflow: hidden;
+  background: var(--kr-tafel-10); color: var(--kr-n-98); box-shadow: var(--kr-elevation-3);
 }
-.game__top { display: flex; gap: var(--kr-space-3); align-items: flex-start; padding: var(--kr-space-3) var(--kr-space-3) var(--kr-space-3) var(--kr-space-4); }
-.game__cargo { flex: 1; display: grid; gap: var(--kr-space-1); }
+/* The cargo band is part of the picture: same dark ground, the task on a chalk slate, the buttons in its corner. */
+.game__top { display: flex; gap: var(--kr-space-3); align-items: center; min-height: 0; padding: var(--kr-space-2) var(--kr-space-3); }
+.game__cargo {
+  flex: 1; align-self: stretch; min-width: 0; min-height: 0; overflow-y: auto;
+  display: flex; flex-direction: column; justify-content: safe center; gap: var(--kr-space-1);
+  padding: var(--kr-space-1) var(--kr-space-4); border-radius: var(--kr-shape-md);
+  background: var(--kr-tafel-20); box-shadow: inset 0 0 0 2px var(--kr-tafel-30);
+}
 .game__status { font: var(--kr-label-md); color: var(--kr-tafel-90); }
 .game__cueline { display: flex; flex-wrap: wrap; gap: var(--kr-space-2) var(--kr-space-3); align-items: baseline; }
 .game__cue { font: var(--kr-headline-sm); font-family: var(--kr-font-display); color: var(--kr-n-100); }
@@ -296,8 +305,8 @@ h1:focus, h2:focus, main:focus, .board:focus { outline: none; }
   border-bottom: 3px solid currentColor; opacity: 0.85;
 }
 
-.game__bottom { display: flex; gap: var(--kr-space-2) var(--kr-space-3); align-items: center; padding: var(--kr-space-2) var(--kr-space-3) var(--kr-space-2) var(--kr-space-4); min-height: 4rem; }
-.feedback { flex: 1 1 0; display: flex; gap: var(--kr-space-2); align-items: flex-start; padding: var(--kr-space-2) var(--kr-space-3); border-radius: var(--kr-shape-md); font: var(--kr-body-md); }
+.game__bottom { display: flex; gap: var(--kr-space-2) var(--kr-space-3); align-items: center; min-height: 0; padding: var(--kr-space-2) var(--kr-space-3); background: var(--kr-tafel-20); }
+.feedback { flex: 1 1 0; align-self: stretch; min-height: 0; overflow-y: auto; display: flex; gap: var(--kr-space-2); align-items: flex-start; padding: var(--kr-space-2) var(--kr-space-3); border-radius: var(--kr-shape-md); font: var(--kr-body-md); }
 .feedback .ico { width: 1.25em; height: 1.25em; margin-top: 0.1em; }
 .feedback[data-kind='success'] { background: var(--kr-klee-90); color: var(--kr-klee-10); }
 .feedback[data-kind='warning'] { background: var(--kr-honig-90); color: var(--kr-honig-10); }
@@ -359,11 +368,26 @@ h1:focus, h2:focus, main:focus, .board:focus { outline: none; }
 .field__problem:empty { display: none; }
 .notice { display: flex; gap: var(--kr-space-2); align-items: center; padding: var(--kr-space-3) var(--kr-space-4); border-radius: var(--kr-shape-md); background: var(--kr-success-container); color: var(--kr-on-success-container); font: var(--kr-body-lg); }
 
+/* Text steps down when a long task or feedback would not fit its band. */
+.game__cargo[data-fit='1'] .game__cue { font: var(--kr-title-lg); font-family: var(--kr-font-display); }
+.game__cargo[data-fit='2'] .game__cue { font: var(--kr-title-md); font-family: var(--kr-font-display); }
+.feedback[data-fit='1'], .feedback[data-fit='2'] { font: var(--kr-label-lg); font-weight: 400; }
+.feedback[data-fit='2'] { font: var(--kr-label-md); font-weight: 400; }
+
 @media (max-width: 599px) {
-  .game__top, .game__bottom { padding-left: var(--kr-space-3); }
+  .game { --band-top: var(--kr-space-24); --band-bottom: calc(var(--kr-space-24) + var(--kr-space-4)); }
+  .game__top, .game__bottom { padding: var(--kr-space-2); }
+  .game__cargo { padding: var(--kr-space-1) var(--kr-space-3); }
+  .game__cargo[data-fit='0'] .game__cue { font: var(--kr-title-lg); font-family: var(--kr-font-display); }
+  .game__cargo[data-fit='1'] .game__cue { font: var(--kr-title-md); font-family: var(--kr-font-display); }
+  .game__cargo[data-fit='2'] .game__cue { font: var(--kr-label-lg); font-family: var(--kr-font-display); }
   .game__cue { font: var(--kr-title-lg); font-family: var(--kr-font-display); }
-  .feedback { font: var(--kr-label-lg); font-weight: 400; }
+  .feedback[data-fit='0'] { font: var(--kr-label-lg); font-weight: 400; }
   .depart { padding: 0 var(--kr-space-4); }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .game { --band-top: calc(var(--kr-space-16) + var(--kr-space-4)); --band-bottom: var(--kr-space-16); }
 }
 
 @media (prefers-reduced-motion: reduce) {

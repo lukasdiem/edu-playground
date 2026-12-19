@@ -25,7 +25,7 @@ overlapping on very small screens with five stations.
 | 1.4.1 | Use of Color (A) | met | Right and wrong arrivals show ✓ / ✗ and a text message as well as green / red; the lit route is also named in text ("Weg führt nach …"). |
 | 1.4.2 | Audio Control (A) | n/a | Plays no sound. |
 | 1.4.3 | Contrast (Minimum) (AA) | met | Kreide tokens are contrast-checked (design-tokens tests); axe checks every screen in light and dark mode. |
-| 1.4.4 | Resize Text (AA) | met | Text in rem, layout in relative units; the 320 px reflow check stands in for 400 % zoom. |
+| 1.4.4 | Resize Text (AA) | met | Text in rem, layout in relative units; the 320 px reflow check stands in for 400 % zoom. In the game the task band and the feedback band have a fixed height so the picture never jumps; their text steps down in size and, if it still does not fit, the band scrolls and can be reached with Tab. |
 | 1.4.5 | Images of Text (AA) | met | No images of text. Station signs and cargo labels are HTML text laid over the picture. |
 | 1.4.10 | Reflow (AA) | met | Checked automatically: no sideways scrolling at 320 CSS px on every tested screen. |
 | 1.4.11 | Non-text Contrast (AA) | met | The station signs have a 2 px dark-blue frame; station buttons show the 3 px focus ring, and the chosen station gets a thick frame, not only a colour. |

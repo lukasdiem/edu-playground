@@ -18,7 +18,7 @@ import { lookFor } from '../render/seasons.ts';
 import { renderWorld } from '../render/world.ts';
 import { currentSeason } from './season.ts';
 import type { Ctx, Screen, View } from './context.ts';
-import { button, h, icon, prefersReducedMotion, replayClass } from './dom.ts';
+import { button, h, icon, keepTextInside, prefersReducedMotion, replayClass } from './dom.ts';
 import { SPEEDS, type Speed } from '../logic/progress.ts';
 import { hintText, ruleText } from './texts.ts';
 
@@ -77,11 +77,12 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
   const speedText = h('span', { class: 'game-btn__text' });
   const speedBtn = h('button', { class: 'game-btn game-btn--speed', attrs: { type: 'button' }, on: { click: () => cycleSpeed() } }, icon('fast_forward'), speedText);
   const pauseBtn = h('button', { class: 'game-btn', attrs: { type: 'button', 'aria-label': t('play.pause'), title: t('play.pause') }, on: { click: () => pause() } }, icon('pause'));
+  const cargoBox = h('div', { class: 'game__cargo' }, statusText, h('div', { class: 'game__cueline' }, cueBox, hintChip));
   const top = h(
     'div',
     { class: 'game__top' },
     h('h1', { class: 'visually-hidden', text: t(`topic.${s.topic}.title`), attrs: { tabindex: -1 } }),
-    h('div', { class: 'game__cargo' }, statusText, h('div', { class: 'game__cueline' }, cueBox, hintChip)),
+    cargoBox,
     h('div', { class: 'game__buttons' }, speedBtn, pauseBtn),
   );
 
@@ -475,25 +476,25 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
 
   // ---------- Size: the biggest whole-pixel scale that fits ----------
   function fit(): void {
-    // The game frame fills the screen below the top bar. Cargo and bottom bar take what they need,
-    // and the picture is scaled to fit the rest (letterboxed in the frame, like a console game).
+    // The frame depends on the window only: the cargo band and the feedback band have a fixed height
+    // and their text shrinks to fit (keepTextInside), so the picture never changes size while playing.
     const topY = game.getBoundingClientRect().top + window.scrollY;
-    const free = window.innerHeight - topY - 8;
-    const bars = top.offsetHeight + bottom.offsetHeight;
-    game.style.height = `${Math.max(free, bars + window.innerHeight * 0.35)}px`;
+    game.style.height = `${Math.max(window.innerHeight - topY - 8, window.innerHeight * 0.6)}px`;
     const scale = Math.max(0.3, Math.min(stageWrap.clientWidth / layout.width, stageWrap.clientHeight / layout.height));
     stage.style.width = `${Math.floor(layout.width * scale)}px`;
     stage.style.aspectRatio = `${layout.width} / ${layout.height}`;
     stage.style.setProperty('--s', String(scale));
+    topText.refit();
+    bottomText.refit();
   }
-  // The bars change height when the cargo or feedback changes: fit again then.
-  const barsRo = new ResizeObserver(() => fit());
-  barsRo.observe(top);
-  barsRo.observe(bottom);
+  const topText = keepTextInside(cargoBox);
+  const bottomText = keepTextInside(feedback);
   let lastW = 0;
+  let lastH = 0;
   const ro = new ResizeObserver(() => {
-    if (el.clientWidth !== lastW) {
+    if (el.clientWidth !== lastW || window.innerHeight !== lastH) {
       lastW = el.clientWidth;
+      lastH = window.innerHeight;
       fit();
     }
   });
@@ -527,7 +528,8 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
     destroy() {
       stop();
       ro.disconnect();
-      barsRo.disconnect();
+      topText.stop();
+      bottomText.stop();
       window.removeEventListener('resize', fit);
       document.removeEventListener('keydown', onKey);
       document.removeEventListener('visibilitychange', onVisibility);
