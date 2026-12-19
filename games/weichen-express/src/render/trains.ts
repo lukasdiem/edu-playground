@@ -221,6 +221,14 @@ function cargo(px: Pix, region: Region, x: number, y: number, w: number): void {
     if (region === 'andalucia') {
       px.p('#f0841a', x + i * 3, y, 2, 2);
       px.p('#ffc46b', x + i * 3, y);
+    } else if (region === 'valencia') {
+      // Sacks of rice.
+      px.p('#efe6d0', x + i * 3, y - 1, 3, 3);
+      px.p('#cfc3a6', x + i * 3, y + 1, 3, 1);
+    } else if (region === 'pirineos') {
+      // Milk churns.
+      px.p('#b8c0c6', x + i * 3, y - 1, 2, 3);
+      px.p('#e4e9ec', x + i * 3, y - 1);
     } else if (region === 'castilla') {
       px.p('#e3c25e', x + i * 3, y - 1, 3, 3);
       px.p('#b8923a', x + i * 3 + 1, y, 1, 2);

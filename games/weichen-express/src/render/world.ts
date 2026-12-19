@@ -23,7 +23,7 @@ export function renderWorld(layout: Layout, scenery: Scenery, canvas: HTMLCanvas
   const px = new Pix(ctx);
   const pal = look.palette(PALETTES[scenery.region]);
   ground(px, scenery, pal);
-  for (const f of scenery.fields) field(px, f.rect);
+  for (const f of scenery.fields) (scenery.region === 'valencia' ? riceField : field)(px, f.rect);
   for (const p of scenery.ponds) pond(px, p.x, p.y, p.rx, p.ry, pal);
   tracks(px, layout);
   for (const s of scenery.stations) platform(px, layout, s);
@@ -86,6 +86,20 @@ function field(px: Pix, r: { x0: number; y0: number; x1: number; y1: number }): 
       const row = (j - Math.ceil(r.y0)) % 3;
       const [furrow, a, b] = look.field;
       px.p(row === 0 ? furrow : hash2(i, j) > 0.5 ? a : b, i, j);
+    }
+  }
+}
+
+/** An arrozal: shallow water with rows of green rice shoots, a raised edge around it. */
+function riceField(px: Pix, r: { x0: number; y0: number; x1: number; y1: number }): void {
+  const x0 = Math.ceil(r.x0);
+  const y0 = Math.ceil(r.y0);
+  for (let j = y0; j <= r.y1; j++) {
+    for (let i = x0; i <= r.x1; i++) {
+      const edge = j === y0 || j >= r.y1 - 0 || i === x0 || i >= r.x1;
+      const shoot = (j - y0) % 3 === 1 && (i - x0) % 2 === 0;
+      const water = hash2(i, j) > 0.85 ? '#9fd3df' : '#5fa7bf';
+      px.p(edge ? '#b39a62' : shoot ? (look.snow > 0 ? '#8a9a6a' : hash2(j, i) > 0.5 ? '#7fbf4a' : '#5f9f3a') : water, i, j);
     }
   }
 }
@@ -237,6 +251,7 @@ function building(px: Pix, layout: Layout, s: StationSpot, pal: Palette): void {
 export const ORANGE = ['#24572c', '#2c6e33', '#3b8a3e', '#4ea24c', '#6cbf5e'];
 export const OLIVE = ['#4b5a3c', '#5d6d48', '#73845a', '#8a9a6e', '#a9b88c'];
 export const OAK = ['#1f4424', '#285530', '#336638', '#3f7843', '#4f8a50'];
+export const FIR = ['#0f2f22', '#17402c', '#1f5236', '#2a6442', '#36774e'];
 export const PINE = ['#163a26', '#1d4a30', '#265c3a', '#307045', '#3d8352'];
 
 function crown(px: Pix, a: number, cy: number, r: number, base: string[], deciduous = false): void {
@@ -314,6 +329,47 @@ function drawProp(px: Pix, p: Prop, pal: Palette): void {
         const w = Math.round(2.6 * Math.sin((Math.PI * (j + 1)) / 17) + 0.4);
         for (let i = -w; i <= w; i++) px.p(i < 0 ? '#2f5a2a' : i === 0 ? '#264d24' : '#1d3d1c', x + i, y - 1 - j);
       }
+      return;
+    case 'palm': {
+      px.shadow(x + 3, y + 1, 5, 2);
+      // A slightly bent trunk with rings, fronds hanging out from the top.
+      for (let j = 0; j < 14; j++) px.p(j % 3 === 0 ? '#7a5a36' : '#94704a', x + Math.round(j / 7), y - j, 2, 1);
+      const tx = x + 2;
+      const ty = y - 14;
+      const fronds: [number, number][] = [[-6, 2], [-5, -1], [-2, -4], [2, -4], [5, -1], [6, 2], [0, -5]];
+      for (const [fx, fy] of fronds) {
+        const n = 6;
+        for (let k = 1; k <= n; k++) {
+          const t = k / n;
+          const sx = Math.round(tx + fx * t);
+          const sy = Math.round(ty + fy * t + (fx === 0 ? 0 : t * t * 3));
+          px.p(k === n ? '#3f7a2e' : fx < 0 ? '#5b9a3a' : '#4a8a32', sx, sy);
+          if (k > 2 && k < n) px.p('#6fb04a', sx, sy - 1);
+        }
+      }
+      px.p('#6a4a2a', tx - 1, ty, 3, 2);
+      return;
+    }
+    case 'fir': {
+      px.shadow(x + 2, y + 1, 5, 2);
+      px.p('#4a3320', x - 1, y - 3, 2, 4);
+      // Three tiers, snow on top in winter.
+      for (let tier = 0; tier < 3; tier++) {
+        const top = y - 24 + tier * 6;
+        for (let j = 0; j < 9; j++) {
+          const w = Math.round(((j + 1) / 9) * (3 + tier * 1.3));
+          for (let i = -w; i <= w; i++) {
+            let col = (i < 0 ? FIR[3] : i === 0 ? FIR[2] : FIR[1]) as string;
+            if (j === 8) col = FIR[0] as string;
+            if (look.snow > 0 && j < 3 && i <= 0) col = SNOW[(i + j) % 2] as string;
+            px.p(col, x + i, top + j);
+          }
+        }
+      }
+      return;
+    }
+    case 'barraca':
+      barraca(px, x, y, pal);
       return;
     case 'cactus': {
       px.shadow(x, y + 1, 4, 1);
@@ -402,6 +458,26 @@ function windmill(px: Pix, cx: number, b: number): void {
   px.p('#2b2b2b', cx - 6, b - 20, 12, 4);
   px.p('#444444', cx - 6, b - 20, 12, 1);
   // The sails turn: drawn by render/motion.ts.
+}
+
+/** The barraca of the Valencian huerta: white walls and a steep thatched roof with a little cross. */
+function barraca(px: Pix, x: number, y: number, pal: Palette): void {
+  px.shadow(x + 2, y + 2, 11, 3);
+  px.p(pal.wall, x - 8, y - 7, 16, 8);
+  px.p(pal.wallShade, x - 8, y, 16, 1);
+  px.p(pal.trim, x - 2, y - 5, 4, 6);
+  px.p('#7fb3d5', x - 6, y - 5, 2, 2);
+  px.p('#7fb3d5', x + 4, y - 5, 2, 2);
+  for (let j = 0; j < 12; j++) {
+    const w = Math.round(1 + (j / 11) * 8.5);
+    for (let i = -w; i <= w; i++) {
+      const straw = (i + j) % 3 === 0 ? '#b8924a' : i < 0 ? '#e0c27a' : '#cfae62';
+      px.p(look.snow > 0 && j < 4 ? (SNOW[0] as string) : straw, x + i, y - 19 + j);
+    }
+  }
+  px.p('#8c6a32', x - 10, y - 8, 20, 1);
+  px.p('#3b3b3b', x, y - 22, 1, 3);
+  px.p('#3b3b3b', x - 1, y - 21, 3, 1);
 }
 
 function horreo(px: Pix, x: number, y: number, pal: Palette): void {

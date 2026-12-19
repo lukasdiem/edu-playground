@@ -1,5 +1,5 @@
 /** Title screen: pitch, a picture of the line, the three topics and the two settings. */
-import { regionFor } from '../logic/adaptive.ts';
+import { regionOnTrip } from '../logic/adaptive.ts';
 import { isCouplingTopic, TOPIC_IDS, type TopicId } from '../logic/content/index.ts';
 import { addTrain, createEngine, step } from '../logic/engine.ts';
 import { layoutsWith } from '../logic/layouts.ts';
@@ -34,7 +34,7 @@ export function renderStart(ctx: Ctx, notice?: string): View {
     return h(
       'li',
       { class: 'topic heft', attrs: { 'data-topic': id } },
-      h('span', { class: 'topic__region', text: t(`region.${regionFor(level)}`) }),
+      h('span', { class: 'topic__region', text: t(`region.${regionOnTrip(level, p?.timetables ?? 0)}`) }),
       h('h3', { class: 'topic__title', text: title }),
       h('p', { class: 'topic__example', text: t(`topic.${id}.example`), attrs: { lang: 'es' } }),
       h(

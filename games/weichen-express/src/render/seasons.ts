@@ -65,11 +65,11 @@ export function lookFor(season: Season, region: Region): Look {
   switch (season.name) {
     case 'winter': {
       // Snow on the meseta and in Galicia's hills; Andalucía stays green with ripe oranges.
-      const snowy = region !== 'andalucia';
+      const snowy = region === 'castilla' || region === 'galicia' || region === 'pirineos';
       return {
         ...base,
         palette: (p) => tint(p, snowy ? '#9aa39a' : '#6f9a4a', snowy ? 0.35 : 0.15),
-        snow: region === 'castilla' ? 0.5 : region === 'galicia' ? 0.38 : 0,
+        snow: region === 'pirineos' ? 0.7 : region === 'castilla' ? 0.5 : region === 'galicia' ? 0.38 : 0,
         flowers: 0.3,
         field: snowy ? PLOUGHED : SPROUTS,
         bare: region === 'galicia',
@@ -86,7 +86,7 @@ export function lookFor(season: Season, region: Region): Look {
         fall: ['#f7c6d9', '#ffffff'],
       };
     case 'summer':
-      return { ...base, palette: (p) => tint(p, '#d8c47a', region === 'galicia' ? 0.12 : 0.3), flowers: 0.6 };
+      return { ...base, palette: (p) => tint(p, '#d8c47a', region === 'galicia' || region === 'pirineos' ? 0.12 : 0.3), flowers: 0.6 };
     case 'autumn':
       return {
         ...base,

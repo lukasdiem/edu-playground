@@ -15,7 +15,7 @@ import { SIGNAL_AT } from './engine.ts';
 export const TRACK_CLEARANCE = 9;
 
 export type PropKind =
-  | 'orange' | 'olive' | 'cypress' | 'oak' | 'pine' | 'house' | 'church' | 'windmill' | 'horreo' | 'cactus' | 'rock' | 'sheep' | 'cow' | 'crates';
+  | 'orange' | 'olive' | 'cypress' | 'oak' | 'pine' | 'house' | 'church' | 'windmill' | 'horreo' | 'cactus' | 'rock' | 'sheep' | 'cow' | 'crates' | 'palm' | 'fir' | 'barraca';
 
 export interface Prop {
   kind: PropKind;
@@ -119,6 +119,12 @@ export function footprint(kind: PropKind, x: number, y: number, w = 14): Rect {
       return rect(x - 12, y - 30, x + 12, y + 2);
     case 'horreo':
       return rect(x - 9, y - 14, x + 9, y + 2);
+    case 'palm':
+      return rect(x - 7, y - 21, x + 7, y + 2);
+    case 'fir':
+      return rect(x - 6, y - 25, x + 6, y + 2);
+    case 'barraca':
+      return rect(x - 10, y - 20, x + 10, y + 3);
     case 'cactus':
       return rect(x - 5, y - 11, x + 5, y + 2);
     case 'rock':
@@ -145,6 +151,8 @@ export function stationSpot(layout: Layout, id: string, end: Pt): StationSpot {
 const WEIGHTS: Record<Region, { grove: PropKind; village: PropKind; scatter: PropKind[]; tall: PropKind; animal: PropKind }> = {
   andalucia: { grove: 'orange', village: 'house', scatter: ['olive', 'cypress', 'cactus', 'rock', 'olive'], tall: 'church', animal: 'sheep' },
   castilla: { grove: 'oak', village: 'house', scatter: ['oak', 'rock', 'cypress', 'rock'], tall: 'windmill', animal: 'sheep' },
+  valencia: { grove: 'orange', village: 'house', scatter: ['palm', 'olive', 'palm', 'rock', 'cypress'], tall: 'barraca', animal: 'sheep' },
+  pirineos: { grove: 'fir', village: 'house', scatter: ['fir', 'fir', 'rock', 'pine', 'fir'], tall: 'church', animal: 'cow' },
   galicia: { grove: 'pine', village: 'house', scatter: ['pine', 'rock', 'pine', 'oak'], tall: 'horreo', animal: 'cow' },
 };
 
@@ -244,11 +252,11 @@ export function buildScenery(layout: Layout, region: Region, seed: number): Scen
   }
   // Groves in rows.
   for (const g of spots.slice(0, 2)) {
-    const dx = theme.grove === 'pine' ? 12 : 14;
+    const dx = theme.grove === 'pine' || theme.grove === 'fir' ? 12 : 14;
     for (let r = -2; r <= 2; r++) for (let c = -3; c <= 3; c++) place(theme.grove, g.x + c * dx + (r % 2 === 0 ? 0 : dx / 2), g.y + r * 13);
   }
-  // Fields in Castilla wherever there is room.
-  if (region === 'castilla') {
+  // Wheat fields in Castilla, rice fields (arrozales) in Valencia, wherever there is room.
+  if (region === 'castilla' || region === 'valencia') {
     for (const s of spots.slice(2, 5)) {
       const r = rect(s.x - 18, s.y - 8, s.x + 18, s.y + 8);
       if (mask.free(r)) {

@@ -1,5 +1,5 @@
 /** End of a timetable: how it went, the level now, and the forms to look at once more. */
-import { regionFor } from '../logic/adaptive.ts';
+import { regionOnTrip } from '../logic/adaptive.ts';
 import type { Task } from '../logic/content/index.ts';
 import type { Ctx, Screen, View } from './context.ts';
 import { button, h, icon } from './dom.ts';
@@ -35,10 +35,10 @@ export function renderResults(ctx: Ctx, screen: Extract<Screen, { name: 'results
     h(
       'section',
       { class: 'results__head' },
-      h('p', { class: 'ticket', attrs: { 'aria-hidden': 'true' } }, h('span', { text: t(`topic.${topic}.title`) }), h('span', { text: t(`region.${regionFor(progress.lang)}`) })),
+      h('p', { class: 'ticket', attrs: { 'aria-hidden': 'true' } }, h('span', { text: t(`topic.${topic}.title`) }), h('span', { text: t(`region.${regionOnTrip(progress.lang, progress.timetables)}`) })),
       h('h1', { text: t('results.title'), attrs: { tabindex: -1 } }),
       h('p', { class: 'lead', text: t('results.firstTry', { count: summary.firstTry, total: summary.total }) }),
-      h('p', { text: t('results.levelNow', { level: progress.lang, region: t(`region.${regionFor(progress.lang)}`) }) }),
+      h('p', { text: t('results.levelNow', { level: progress.lang, region: t(`region.${regionOnTrip(progress.lang, progress.timetables)}`) }) }),
       h(
         'div',
         { class: 'row' },

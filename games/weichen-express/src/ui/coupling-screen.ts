@@ -75,6 +75,7 @@ export function renderCoupling(ctx: Ctx, screen: CouplingScreen): View {
       skill: progress ? createSkill(progress.lang, 1) : createSkill(ctx.settings.startLevel, 1),
       seed: newSeed(),
       season: currentSeason(),
+      timetables: progress?.timetables ?? 0,
       ...(screen.carry ? { carry: screen.carry } : {}),
     });
   }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createSkill, regionFor, stationsFor, trackSettings, update, type Outcome, type Skill } from '../../src/logic/adaptive.ts';
+import { createSkill, regionFor, regionOnTrip, REGIONS, stationsFor, trackSettings, update, type Outcome, type Skill } from '../../src/logic/adaptive.ts';
 
 const right: Outcome = { correct: true, firstTry: true, quick: false, decided: true };
 const quick: Outcome = { ...right, quick: true };
@@ -62,5 +62,16 @@ describe('adaptive difficulty', () => {
     expect([1, 3, 5].map(regionFor)).toEqual(['andalucia', 'castilla', 'galicia']);
     expect(trackSettings(1).speed).toBeLessThan(trackSettings(4).speed);
     expect(trackSettings(4).onLine).toBe(2);
+  });
+});
+
+describe('regions on the journey', () => {
+  it('every timetable moves on to another region, and all regions come up', () => {
+    for (let lang = 1; lang <= 5; lang++) {
+      const trip = Array.from({ length: REGIONS.length }, (_, k) => regionOnTrip(lang, k));
+      expect(trip[0]).toBe(regionFor(lang));
+      for (let k = 1; k < trip.length; k++) expect(trip[k]).not.toBe(trip[k - 1]);
+      expect(new Set(trip).size).toBe(REGIONS.length);
+    }
   });
 });

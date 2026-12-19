@@ -125,12 +125,22 @@ export function trackSettings(track: number): TrackSettings {
 /** Calm mode: one train at a time, it waits at the signal until "Abfahrt", and runs at a gentle speed. */
 export const CALM: TrackSettings = { speed: 30, wait: Number.POSITIVE_INFINITY, onLine: 1 };
 
-export const REGIONS = ['andalucia', 'castilla', 'galicia'] as const;
+/** The landscapes, in the order a student travels through them. */
+export const REGIONS = ['andalucia', 'valencia', 'castilla', 'pirineos', 'galicia'] as const;
 export type Region = (typeof REGIONS)[number];
 
-/** A different landscape as the language level grows. */
+/** Where the journey starts at a language level. */
 export function regionFor(lang: number): Region {
-  return lang <= 2 ? 'andalucia' : lang === 3 ? 'castilla' : 'galicia';
+  return regionOnTrip(lang, 0);
+}
+
+/**
+ * A different landscape for every timetable: the level picks where the journey starts and each
+ * timetable played moves on to the next region, so no two timetables in a row look the same.
+ */
+export function regionOnTrip(lang: number, timetables: number): Region {
+  const i = (Math.max(1, Math.round(lang)) - 1 + Math.max(0, Math.floor(timetables))) % REGIONS.length;
+  return REGIONS[i] ?? 'andalucia';
 }
 
 function clamp(v: number, lo: number, hi: number): number {

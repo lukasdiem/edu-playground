@@ -128,7 +128,7 @@ export function createHerd(scenery: Scenery, seed = scenery.seed): Herd {
   }
 
   // Hens near the village (houses, the hórreo).
-  const village = scenery.props.filter((p) => p.kind === 'house' || p.kind === 'horreo' || p.kind === 'church' || p.kind === 'windmill');
+  const village = scenery.props.filter((p) => p.kind === 'house' || p.kind === 'horreo' || p.kind === 'church' || p.kind === 'windmill' || p.kind === 'barraca');
   const anchor = village[0];
   if (anchor) {
     for (let k = 0; k < (h.region === 'galicia' ? 4 : 3); k++) {
