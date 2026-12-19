@@ -60,3 +60,12 @@ export async function wrongLabel(page: Page): Promise<string> {
   if (!wrong) throw new Error('no wrong label');
   return wrong;
 }
+
+/** Loads a progress code with the track dial at 3, so the next "Artikel" timetable runs on a line with a crossing. */
+export async function playCrossing(page: Page): Promise<void> {
+  const { encodeProgress } = await import('../../src/logic/progress-code.ts');
+  await page.getByLabel('Schon einmal gespielt? Gib deinen Fortschrittscode ein:').fill(encodeProgress({ articulos: { lang: 3, track: 3, timetables: 2 } }));
+  await page.getByRole('button', { name: 'Laden' }).click();
+  await page.getByRole('button', { name: /Artikel: el, la, los, las: losfahren/ }).click();
+  await expect(page.locator('.feedback')).toContainText('Achtung, Kreuzung!');
+}

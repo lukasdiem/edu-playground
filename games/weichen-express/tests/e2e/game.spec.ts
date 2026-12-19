@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { expectColorModeSwitch } from '@edu/test-utils/e2e';
 import { encodeProgress } from '../../src/logic/progress-code.ts';
-import { answer, deliver, playCalm, routeTo, solveNext, station, wrongLabel } from './helpers.ts';
+import { answer, deliver, playCalm, playCrossing, routeTo, solveNext, station, wrongLabel } from './helpers.ts';
 
 test.beforeEach(async ({ page }) => {
   await page.clock.install();
@@ -135,6 +135,25 @@ test.describe('playing', () => {
     await page.getByRole('button', { name: 'Fahrplan beenden' }).click();
     await page.getByRole('button', { name: /Präsens: losfahren/ }).click();
     await expect(page.locator('.game-btn--speed')).toHaveAttribute('data-speed', '4');
+  });
+
+  test('on a line with a crossing a moving train can be stopped and let go again', async ({ page }) => {
+    await page.goto('./');
+    await playCrossing(page);
+    const bubble = page.getByRole('button', { name: /^Zug 1 anhalten:/ });
+    await expect(bubble).toBeDisabled();
+    await page.clock.runFor(4_000);
+    await expect(bubble).toBeEnabled();
+    // The train (and its bubble) is moving, so it is reached by keyboard here; a tap works the same way.
+    await bubble.focus();
+    await page.keyboard.press('Space');
+    const held = page.getByRole('button', { name: /^Zug 1 weiterfahren lassen:/ });
+    await expect(held).toHaveAttribute('aria-pressed', 'true');
+    await expect(held).toContainText('Halt');
+    await page.clock.runFor(100);
+    await expect(page.locator('[aria-live="polite"]')).toHaveText('Zug 1 hält.');
+    await held.press('Space');
+    await expect(page.getByRole('button', { name: /^Zug 1 anhalten:/ })).toHaveAttribute('aria-pressed', 'false');
   });
 
   test('without calm mode the train leaves the signal by itself', async ({ page }) => {

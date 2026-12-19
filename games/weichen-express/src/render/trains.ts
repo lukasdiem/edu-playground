@@ -54,6 +54,10 @@ export function createTrainView(canvas: HTMLCanvasElement, layout: Layout, scene
   };
   const puffs: Puff[] = [];
   let puffClock = 0;
+  let clock = 0;
+  let still = false;
+  /** When each crashed train bumped (view clock), for the rumble and the tumbling crates. */
+  const crashedAt = new Map<number, number>();
 
   function routeGlow(engine: EngineState, train: Train | null): void {
     const head = train ? (train.trail[train.trail.length - 1] as TrackNode) : layout.root;
@@ -92,23 +96,51 @@ export function createTrainView(canvas: HTMLCanvasElement, layout: Layout, scene
   }
 
   function drawTrain(t: Train): void {
-    for (const car of CARS) {
+    const crashed = t.state === 'crashed';
+    if (crashed && !crashedAt.has(t.id)) crashedAt.set(t.id, clock);
+    const since = clock - (crashedAt.get(t.id) ?? clock);
+    CARS.forEach((car, k) => {
       const at = locate(t, car.back);
       // Cars still inside the tunnel are not drawn.
-      if (at.node === layout.root && at.d < 4) continue;
+      if (at.node === layout.root && at.d < 4) return;
       const pose = poseAt(at.node.path, at.d);
       const sprite = sprites[car.kind];
       const residual = vertical ? pose.angle - Math.PI / 2 : pose.angle;
+      // After a bump the cars rumble for a moment and end up slightly askew.
+      const shake = crashed && !still && since < 1.2 ? Math.round(Math.sin(clock * 50 + k * 2)) : 0;
+      const tilt = crashed ? (k % 2 === 0 ? 1 : -1) * (Math.PI / 16) : 0;
       ctx!.save();
-      ctx!.translate(Math.round(pose.x), Math.round(pose.y));
-      ctx!.rotate(Math.round(residual / (Math.PI / 16)) * (Math.PI / 16));
+      ctx!.translate(Math.round(pose.x) + shake, Math.round(pose.y));
+      ctx!.rotate(Math.round(residual / (Math.PI / 16)) * (Math.PI / 16) + tilt);
       ctx!.drawImage(sprite.canvas, -sprite.ax, -sprite.ay);
       ctx!.restore();
+    });
+    if (crashed) tumble(t, since);
+  }
+
+  /** The cargo crates fly off the wagon and land next to the track, and a few stars circle the engine. */
+  function tumble(t: Train, since: number): void {
+    const wagon = poseOf(t, 51);
+    const head = poseOf(t, 10);
+    const p = still ? 1 : Math.min(1, since / 0.6);
+    [[-9, -4], [7, -6], [2, 8]].forEach(([dx = 0, dy = 0], i) => {
+      const x = wagon.x + dx * p;
+      const y = wagon.y + dy * p - Math.sin(p * Math.PI) * 10;
+      px.p('#7a4f28', x - 2, y - 2, 4, 4);
+      px.p('#9a6a3a', x - 2, y - 2, 4, 1);
+      px.p(i === 1 ? '#f0841a' : '#e2475a', x - 1, y - 1, 2, 2);
+    });
+    for (let k = 0; k < 3; k++) {
+      const a = (still ? 0 : clock * 4) + (k * Math.PI * 2) / 3;
+      px.p('#ffe08a', head.x + Math.cos(a) * 6, head.y - 12 + Math.sin(a) * 2, 2, 2);
     }
   }
 
   return {
     draw(engine, opts) {
+      clock += opts.dt;
+      still = opts.reducedMotion;
+      for (const id of crashedAt.keys()) if (!engine.trains.some((t) => t.id === id)) crashedAt.delete(id);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       routeGlow(engine, opts.highlight);
       switches(engine, opts.locked);

@@ -120,11 +120,39 @@ export const LAYOUTS: readonly Layout[] = [
   ),
 ];
 
+/**
+ * Networks where two lines cross on the level (a diamond crossing). Only used when two trains may be
+ * on the line at once (track dial 3+, not in calm mode): then one of them has to be stopped until the
+ * other is through, or they bump into each other on the crossing.
+ */
+export const CROSSING_LAYOUTS: readonly Layout[] = [
+  // The branch to the lowest station comes down the hill and crosses the straight line to the middle one.
+  landscape(
+    'kreuzung',
+    junction(
+      'w1',
+      route(p(IN, 89), p(50, 89)),
+      junction('w2', route(p(50, 89), p(100, 44), p(118, 44)), station('a', route(p(118, 44), p(E, 44))), station('c', route(p(118, 44), p(206, 134), p(E, 134)))),
+      station('b', route(p(50, 89), p(E, 89))),
+    ),
+  ),
+  // Two forks whose inner branches swap sides in an X in the middle of the valley.
+  landscape(
+    'schere',
+    junction(
+      'w1',
+      route(p(IN, 89), p(46, 89)),
+      junction('w2', route(p(46, 89), p(96, 40), p(128, 40)), station('a', route(p(128, 40), p(162, 24), p(E, 24))), station('c', route(p(128, 40), p(214, 112), p(E, 112)))),
+      junction('w3', route(p(46, 89), p(76, 110), p(108, 110)), station('d', route(p(108, 110), p(156, 152), p(E, 152))), station('b', route(p(108, 110), p(140, 110), p(196, 64), p(E, 64)))),
+    ),
+  ),
+];
+
 export function stationCount(layout: Layout): number {
   const count = (n: TrackNode): number => (n.kind === 'station' ? 1 : count(n.branches[0]) + count(n.branches[1]));
   return count(layout.root);
 }
 
-export function layoutsWith(stations: number): Layout[] {
-  return LAYOUTS.filter((l) => stationCount(l) === stations);
+export function layoutsWith(stations: number, crossings = false): Layout[] {
+  return [...LAYOUTS, ...(crossings ? CROSSING_LAYOUTS : [])].filter((l) => stationCount(l) === stations);
 }

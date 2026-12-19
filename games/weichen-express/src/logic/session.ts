@@ -2,9 +2,9 @@
  * One timetable being played: glues the trains (engine), the tasks (timetable) and the two
  * difficulty dials (adaptive) together. Pure and DOM-free; the play screen calls `tick` every frame.
  */
-import { CALM, regionFor, stationsFor, trackSettings, update, QUICK_SECONDS, type Change, type Region, type Skill, type TrackSettings } from './adaptive.ts';
+import { CALM, regionFor, stationsFor, trackSettings, update, QUICK_SECONDS, TRACK_MIN, type Change, type Region, type Skill, type TrackSettings } from './adaptive.ts';
 import { topicById, type Group, type Task, type TopicId } from './content/index.ts';
-import { addTrain, createEngine, depart, removeTrain, step, toggle, type EngineState, type ToggleResult, type Train } from './engine.ts';
+import { addTrain, createEngine, depart, removeTrain, setHeld, step, toggle, type EngineState, type ToggleResult, type Train } from './engine.ts';
 import { layoutsWith } from './layouts.ts';
 import { orient, settingFor, stationsOf, switchesOf, type Layout, type Orientation, type SwitchStates } from './network.ts';
 import { createRng, type Rng } from './rng.ts';
@@ -13,6 +13,8 @@ import { createTimetable, nextGroup, record, summarize, type Result, type Summar
 
 /** Seconds an arrived train stays at its station. */
 export const LINGER = 1.6;
+/** Seconds two trains that bumped into each other stay on the crossing before their cargo comes again. */
+export const CRASH_LINGER = 2.4;
 
 export interface Cargo {
   task: Task;
@@ -50,6 +52,7 @@ export type SessionEvent =
   | { type: 'train'; train: Train; cargo: Cargo }
   | { type: 'departed'; train: Train }
   | { type: 'arrived'; train: Train; cargo: Cargo; stationId: string; label: string; correct: boolean; result: Result | null; changes: Change[]; tooFast: boolean }
+  | { type: 'crash'; trains: [Train, Train]; cargo: Cargo[]; changes: Change[]; x: number; y: number }
   | { type: 'removed'; trainId: number }
   | { type: 'done'; summary: Summary };
 
@@ -69,7 +72,9 @@ export interface SessionOptions {
 export function createSession(o: SessionOptions): Session {
   const topic = topicById(o.topic);
   const stations = Math.min(stationsFor(o.skill.lang), topic.maxStations);
-  const options = layoutsWith(stations);
+  // Crossing lines only when two trains may be out at once, so stopping one makes sense.
+  const crossings = !o.calm && trackSettings(o.skill.track).onLine > 1;
+  const options = layoutsWith(stations, crossings);
   const base = options[o.variant % options.length] ?? options[0];
   if (!base) throw new Error(`no layout for ${stations} stations`);
   const layout = orient(base, o.orientation);
@@ -140,6 +145,11 @@ export function routeTo(s: Session, stationId: string): 'switched' | 'same' | 'l
   return locked ? 'locked' : changed ? 'switched' : 'same';
 }
 
+/** Stop a train on its way (to let another one over the crossing first), or let it go on. */
+export function holdTrain(s: Session, trainId: number, held: boolean): boolean {
+  return setHeld(s.engine, trainId, held);
+}
+
 export function departNow(s: Session): Train | null {
   const t = waitingTrain(s);
   if (!t || !depart(s.engine, t.id)) return null;
@@ -165,6 +175,24 @@ export function tick(s: Session, dt: number): SessionEvent[] {
     if (e.type === 'departed') {
       s.departedAt.set(e.train.id, e.train.age);
       events.push(e);
+      continue;
+    }
+    if (e.type === 'crash') {
+      // Not a grammar mistake: the cargo comes again as it was, and only the track dial slows down.
+      const cargo = e.trains
+        .flatMap((t) => {
+          const c = s.cargo.get(t.id);
+          return c ? [c] : [];
+        })
+        .sort((a, b) => a.number - b.number);
+      s.pending.unshift(...cargo);
+      for (const t of e.trains) s.linger.set(t.id, CRASH_LINGER);
+      const changes: Change[] = [];
+      if (s.skill.track > TRACK_MIN) {
+        s.skill = { ...s.skill, track: s.skill.track - 1, quickRun: 0 };
+        changes.push('slower');
+      }
+      events.push({ type: 'crash', trains: e.trains, cargo, changes, x: e.x, y: e.y });
       continue;
     }
     const cargo = s.cargo.get(e.train.id);
@@ -213,7 +241,9 @@ export function tick(s: Session, dt: number): SessionEvent[] {
   const running = onLine.filter((t) => t.state === 'running').length;
   const waiting = onLine.some((t) => t.state === 'waiting');
   const next = s.pending[0];
-  if (next && !waiting && running < settings.onLine) {
+  // After a bump the line is cleared first; then the cargo comes again.
+  const blocked = s.engine.trains.some((t) => t.state === 'crashed');
+  if (next && !waiting && !blocked && running < settings.onLine) {
     s.pending.shift();
     // With no other train on its way, every new train finds the switches in a random position, so
     // "flip it once" never works by itself: the route has to be read each time.

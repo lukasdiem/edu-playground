@@ -2,7 +2,7 @@
  * Track networks: a tree that starts in the tunnel, splits at switches and ends at stations.
  * Every node owns the piece of track that leads to it from its parent (or from the tunnel).
  */
-import { length, transpose, type Pt } from './geometry.ts';
+import { length, sample, transpose, type Pt } from './geometry.ts';
 
 export type SwitchState = 0 | 1;
 
@@ -129,4 +129,41 @@ export function branchSide(layout: Layout, sw: SwitchNode, index: SwitchState): 
   if (!start || !probe) return 'straight';
   const delta = (probe[cross] ?? 0) - (start[cross] ?? 0);
   return delta < -2 ? 'minus' : delta > 2 ? 'plus' : 'straight';
+}
+
+/** A place where two pieces of track cross on the level, with the distance along each piece. */
+export interface Crossing {
+  a: TrackNode;
+  da: number;
+  b: TrackNode;
+  db: number;
+  x: number;
+  y: number;
+}
+
+/** Level crossings of a network: pieces that are not neighbours at a switch but touch each other. */
+export function crossingsOf(layout: Layout): Crossing[] {
+  const pieces = nodes(layout.root);
+  const out: Crossing[] = [];
+  const STEP = 0.5;
+  for (let i = 0; i < pieces.length; i++) {
+    for (let j = i + 1; j < pieces.length; j++) {
+      const a = pieces[i] as TrackNode;
+      const b = pieces[j] as TrackNode;
+      const related = parentOf(layout, a) === parentOf(layout, b) || parentOf(layout, a) === b || parentOf(layout, b) === a;
+      if (related) continue;
+      const sa = sample(a.path, STEP);
+      const sb = sample(b.path, STEP);
+      let best = { d: 2, ia: -1, ib: -1 };
+      sa.forEach((p, ia) =>
+        sb.forEach((q, ib) => {
+          const d = Math.hypot(p.x - q.x, p.y - q.y);
+          if (d < best.d) best = { d, ia, ib };
+        }),
+      );
+      const p = sa[best.ia];
+      if (best.ia >= 0 && p) out.push({ a, da: best.ia * STEP, b, db: best.ib * STEP, x: p.x, y: p.y });
+    }
+  }
+  return out;
 }

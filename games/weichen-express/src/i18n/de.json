@@ -79,7 +79,13 @@
     "speed": "Tempo",
     "speedButton": "Tempo {{speed}}, ändern",
     "routeTo": "Weichen nach {{label}} stellen",
-    "routeLocked": "Gerade fährt ein Zug über eine Weiche. Warte kurz."
+    "routeLocked": "Gerade fährt ein Zug über eine Weiche. Warte kurz.",
+    "trains": "Züge (antippen zum Anhalten)",
+    "halt": "Halt",
+    "hold": "Zug {{n}} anhalten",
+    "go": "Zug {{n}} weiterfahren lassen",
+    "holding": "Zug {{n}} hält.",
+    "going": "Zug {{n}} fährt weiter."
   },
   "person": {
     "yo": "ich",
@@ -106,7 +112,10 @@
     "up": "Stark! Weiter auf Stufe {{level}}.",
     "down": "Regionalzug: Wir gehen einen Halt zurück auf Stufe {{level}}.",
     "faster": "Die Züge werden schneller.",
-    "slower": "Die Züge fahren jetzt gemütlicher."
+    "slower": "Die Züge fahren jetzt gemütlicher.",
+    "readyCrossing": "Achtung, Kreuzung! Tippe auf einen fahrenden Zug, damit er vor der Kreuzung hält, bis der andere durch ist.",
+    "crash": "Rumms! Zwei Züge auf der Kreuzung.",
+    "crashHint": "Halb so wild: Die Fracht kommt gleich noch einmal. Halte einen Zug an, bis der andere über die Kreuzung ist."
   },
   "rule": {
     "ending": "{{pronoun}}: {{infinitive}} bekommt die Endung {{ending}} → {{form}}",

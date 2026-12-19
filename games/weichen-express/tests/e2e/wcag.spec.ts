@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { expectAccessibleScreen } from '@edu/test-utils/e2e';
-import { playCalm, solveNext } from './helpers.ts';
+import { playCalm, playCrossing, solveNext } from './helpers.ts';
 
 // Every screen against WCAG 2.2 AA: axe (light, dark and high contrast), keyboard, reflow, text spacing and
 // reduced motion. Findings fail unless docs/accessibility/weichen-express.md accepts them.
@@ -28,6 +28,17 @@ test('in game, after an arrival', async ({ page }) => {
   await playCalm(page);
   await solveNext(page);
   await expect(page.locator('.feedback')).toContainText('Richtig zugestellt!');
+  await expectAccessibleScreen(page);
+});
+
+test('in game, line with a crossing, a train held', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('./');
+  await playCrossing(page);
+  await page.clock.runFor(4_000);
+  await page.getByRole('button', { name: /^Zug 1 anhalten:/ }).focus();
+  await page.keyboard.press('Space');
+  await expect(page.getByRole('button', { name: /^Zug 1 weiterfahren lassen:/ })).toBeVisible();
   await expectAccessibleScreen(page);
 });
 

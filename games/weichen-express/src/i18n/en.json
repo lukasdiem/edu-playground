@@ -79,7 +79,13 @@
     "speed": "Speed",
     "speedButton": "Speed {{speed}}, change",
     "routeTo": "Set the switches to {{label}}",
-    "routeLocked": "A train is crossing a switch right now. Wait a moment."
+    "routeLocked": "A train is crossing a switch right now. Wait a moment.",
+    "trains": "Trains (tap to stop)",
+    "halt": "Stop",
+    "hold": "Stop train {{n}}",
+    "go": "Let train {{n}} go on",
+    "holding": "Train {{n}} is stopped.",
+    "going": "Train {{n}} goes on."
   },
   "person": {
     "yo": "I",
@@ -106,7 +112,10 @@
     "up": "Great! On to level {{level}}.",
     "down": "Local train: we go back one stop to level {{level}}.",
     "faster": "The trains are getting faster.",
-    "slower": "The trains take it easier now."
+    "slower": "The trains take it easier now.",
+    "readyCrossing": "Careful, a crossing! Tap a moving train to stop it before the crossing until the other one is through.",
+    "crash": "Bump! Two trains on the crossing.",
+    "crashHint": "No harm done: the cargo comes again in a moment. Stop one train until the other is over the crossing."
   },
   "rule": {
     "ending": "{{pronoun}}: {{infinitive}} takes the ending {{ending}} → {{form}}",

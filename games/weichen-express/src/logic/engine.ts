@@ -4,7 +4,7 @@
  * still crossing a switch locks it.
  */
 import { poseAt, type Pose } from './geometry.ts';
-import { routeFrom, switchesOf, trackLength, type Layout, type SwitchNode, type SwitchState, type SwitchStates, type TrackNode } from './network.ts';
+import { crossingsOf, routeFrom, switchesOf, trackLength, type Crossing, type Layout, type SwitchNode, type SwitchState, type SwitchStates, type TrackNode } from './network.ts';
 
 /** Length of a train (engine + tender + wagons) in world pixels. */
 export const TRAIN_LENGTH = 60;
@@ -15,7 +15,10 @@ export const STOP_MARGIN = 4;
 /** A waiting train stands this far into the picture, just past the tunnel. */
 export const SIGNAL_AT = 30;
 
-export type TrainState = 'waiting' | 'running' | 'arrived';
+/** How close to a crossing (along the track) a train has to be to block it. */
+export const CROSSING_ZONE = 5;
+
+export type TrainState = 'waiting' | 'running' | 'arrived' | 'crashed';
 
 export interface Train {
   id: number;
@@ -32,6 +35,8 @@ export interface Train {
   age: number;
   /** Seconds since the train appeared when a switch was last set while this train was on its way (null: never). */
   lastDecision: number | null;
+  /** Stopped on the line by the student (to let another train cross first). */
+  held: boolean;
 }
 
 export interface EngineState {
@@ -39,19 +44,23 @@ export interface EngineState {
   switches: SwitchStates;
   trains: Train[];
   nextId: number;
+  crossings: Crossing[];
 }
 
-export type EngineEvent = { type: 'departed'; train: Train } | { type: 'arrived'; train: Train; stationId: string };
+export type EngineEvent =
+  | { type: 'departed'; train: Train }
+  | { type: 'arrived'; train: Train; stationId: string }
+  | { type: 'crash'; trains: [Train, Train]; x: number; y: number };
 
 export function createEngine(layout: Layout, switches?: SwitchStates): EngineState {
   const states: SwitchStates = {};
   for (const s of switchesOf(layout)) states[s.id] = switches?.[s.id] ?? 0;
-  return { layout, switches: states, trains: [], nextId: 1 };
+  return { layout, switches: states, trains: [], nextId: 1, crossings: crossingsOf(layout) };
 }
 
 /** A new train at the signal. `wait` seconds until it leaves by itself, or `null` to wait for `depart`. */
 export function addTrain(state: EngineState, ref: number, wait: number | null): Train {
-  const train: Train = { id: state.nextId++, ref, state: 'waiting', trail: [state.layout.root], d: SIGNAL_AT, waitLeft: wait, age: 0, lastDecision: null };
+  const train: Train = { id: state.nextId++, ref, state: 'waiting', trail: [state.layout.root], d: SIGNAL_AT, waitLeft: wait, age: 0, lastDecision: null, held: false };
   state.trains.push(train);
   return train;
 }
@@ -71,6 +80,32 @@ export function depart(state: EngineState, id: number): boolean {
 /** Another train is still on the first section, too close to leave safely. */
 function blockedAtSignal(state: EngineState, train: Train): boolean {
   return state.trains.some((t) => t !== train && t.state === 'running' && t.trail.length === 1 && t.d - TRAIN_LENGTH < SIGNAL_AT + 12);
+}
+
+/** Stop a train on the line, or let it go on. Only running trains can be held. */
+export function setHeld(state: EngineState, id: number, held: boolean): boolean {
+  const train = state.trains.find((t) => t.id === id);
+  if (!train || train.state !== 'running') return false;
+  train.held = held;
+  return true;
+}
+
+/** The part of `node` the train's body covers, as distances along the node, or null. */
+export function span(train: Train, node: TrackNode): [number, number] | null {
+  let left = TRAIN_LENGTH;
+  for (let i = train.trail.length - 1; i >= 0 && left > 0; i--) {
+    const n = train.trail[i] as TrackNode;
+    const to = i === train.trail.length - 1 ? train.d : trackLength(n);
+    const from = Math.max(0, to - left);
+    if (n === node) return [from, to];
+    left -= to - from;
+  }
+  return null;
+}
+
+function covers(train: Train, node: TrackNode, d: number): boolean {
+  const sp = span(train, node);
+  return sp !== null && sp[0] - CROSSING_ZONE <= d && d <= sp[1] + CROSSING_ZONE;
 }
 
 /** Where a train is `back` pixels behind its head (for wagons and the lock check). */
@@ -124,7 +159,7 @@ export function headingTo(state: EngineState, train: Train): string {
 export function step(state: EngineState, dt: number, speed: number): EngineEvent[] {
   const events: EngineEvent[] = [];
   for (const t of state.trains) {
-    if (t.state === 'arrived') continue;
+    if (t.state === 'arrived' || t.state === 'crashed') continue;
     t.age += dt;
     if (t.state === 'waiting') {
       if (t.waitLeft !== null) {
@@ -137,6 +172,7 @@ export function step(state: EngineState, dt: number, speed: number): EngineEvent
       }
       continue;
     }
+    if (t.held) continue;
     // Keep distance to a train ahead on the same piece of track.
     let move = speed * dt;
     const head = t.trail[t.trail.length - 1] as TrackNode;
@@ -161,6 +197,19 @@ export function step(state: EngineState, dt: number, speed: number): EngineEvent
       if (t.d < len) break;
       t.d -= len;
       t.trail.push(node.branches[state.switches[node.id] ?? 0]);
+    }
+  }
+  // Two trains on a crossing at the same time bump into each other.
+  for (const c of state.crossings) {
+    const onLine = state.trains.filter((t) => t.state === 'running');
+    const ta = onLine.find((t) => covers(t, c.a, c.da));
+    const tb = onLine.find((t) => t !== ta && covers(t, c.b, c.db));
+    if (ta && tb) {
+      ta.state = 'crashed';
+      tb.state = 'crashed';
+      ta.held = false;
+      tb.held = false;
+      events.push({ type: 'crash', trains: [ta, tb], x: c.x, y: c.y });
     }
   }
   return events;

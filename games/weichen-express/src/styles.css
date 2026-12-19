@@ -258,6 +258,17 @@ h1:focus, h2:focus, main:focus, .board:focus { outline: none; }
 }
 .bubble.is-focus { opacity: 1; box-shadow: 0 0 0 2px var(--kr-honig-80), var(--kr-elevation-2); }
 .bubble.is-arrived { opacity: 0; transition: opacity var(--kr-duration-long-1) linear; }
+.bubble__halt { display: none; }
+.bubble--button { pointer-events: auto; cursor: pointer; border: 0; text-align: start; min-height: var(--kr-target); align-items: center; opacity: 0.95; }
+.bubble--button:disabled { cursor: default; }
+.bubble.is-held { opacity: 1; box-shadow: 0 0 0 3px var(--kr-ziegel-40), var(--kr-elevation-2); }
+.bubble.is-held .bubble__halt {
+  display: inline-block; padding: 0 0.4em; border-radius: var(--kr-shape-xs); background: var(--kr-ziegel-40); color: var(--kr-n-98);
+  font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+}
+.bubble.is-crashed { animation: rumble var(--kr-duration-medium-2) linear 4; }
+@keyframes rumble { 25% { translate: -2px 1px; rotate: -2deg; } 75% { translate: 2px -1px; rotate: 2deg; } }
+@media (prefers-reduced-motion: reduce) { .bubble.is-crashed { animation: none; } }
 .bubble__n {
   display: inline-grid; place-items: center; min-width: 1.4em; height: 1.4em; border-radius: var(--kr-shape-full);
   background: var(--kr-donau-30); color: var(--kr-n-98); font-weight: 700;

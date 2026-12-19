@@ -7,7 +7,7 @@ import { createSkill, type Change } from '../logic/adaptive.ts';
 import { isLocked, poseOf, headingTo, type Train } from '../logic/engine.ts';
 import { stationsOf, switchesOf, type Orientation } from '../logic/network.ts';
 import { buildScenery, type Scenery } from '../logic/scenery.ts';
-import { createSession, departNow, labelOf, routeTo, tick, totalTrains, type Cargo, type Session, type SessionEvent } from '../logic/session.ts';
+import { createSession, departNow, holdTrain, labelOf, routeTo, tick, totalTrains, type Cargo, type Session, type SessionEvent } from '../logic/session.ts';
 import { createAmbient } from '../render/ambient.ts';
 import { createHerd, stepHerd, tapHerd } from '../logic/critters.ts';
 import { createCritterView } from '../render/critters.ts';
@@ -140,8 +140,12 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
   });
   const switchList = switchesOf(layout);
 
+  // On a line with a crossing every train's bubble is a button: tap it to stop the train, tap again to go on.
+  const crossing = s.engine.crossings.length > 0;
   const bubbles = new Map<number, HTMLElement>();
-  const bubbleLayer = h('div', { class: 'bubbles', attrs: { 'aria-hidden': 'true' } });
+  const bubbleLayer = crossing
+    ? h('div', { class: 'bubbles', attrs: { role: 'group', 'aria-label': t('play.trains') } })
+    : h('div', { class: 'bubbles', attrs: { 'aria-hidden': 'true' } });
 
   const overlay = h('div', { class: 'overlay' }, bubbleLayer, stationList);
   const stage = h(
@@ -269,13 +273,28 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
       seen.add(train.id);
       let b = bubbles.get(train.id);
       if (!b) {
-        b = h('div', { class: 'bubble', attrs: { lang: 'es' } }, h('span', { class: 'bubble__n', text: String(cargo.number) }), cueNode(cargo.task.cue, ''));
+        const parts = [h('span', { class: 'bubble__n', text: String(cargo.number) }), cueNode(cargo.task.cue, ''), h('span', { class: 'bubble__halt', text: t('play.halt'), attrs: { lang: ctx.lng } })];
+        if (crossing) {
+          const id = train.id;
+          // The action comes first in the name, then the visible text (WCAG 2.5.3 Label in Name).
+          const action = h('span', { class: 'visually-hidden bubble__action', attrs: { lang: ctx.lng } });
+          b = h('button', { class: 'bubble bubble--button', attrs: { type: 'button', lang: 'es', 'aria-pressed': 'false' }, on: { click: () => toggleHold(id) } }, action, ...parts);
+        } else b = h('div', { class: 'bubble', attrs: { lang: 'es' } }, ...parts);
         bubbles.set(train.id, b);
         bubbleLayer.append(b);
       }
       placeBubble(b, poseOf(train, 30));
       b.classList.toggle('is-focus', train === current);
       b.classList.toggle('is-arrived', train.state === 'arrived');
+      b.classList.toggle('is-held', train.held);
+      b.classList.toggle('is-crashed', train.state === 'crashed');
+      if (b instanceof HTMLButtonElement) {
+        const label = `${t(train.held ? 'play.go' : 'play.hold', { n: cargo.number })}:`;
+        const action = b.querySelector('.bubble__action');
+        if (action && action.textContent !== label) action.textContent = label;
+        b.setAttribute('aria-pressed', String(train.held));
+        b.disabled = train.state !== 'running';
+      }
     }
     for (const [id, b] of bubbles) {
       if (seen.has(id)) continue;
@@ -333,6 +352,10 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
           break;
         case 'train':
           if (e.train === focusTrain()) say.push(t('play.newTrain', { cue: spoken(e.cargo.task.cue) }));
+          break;
+        case 'crash':
+          showFeedback('info', [t('feedback.crash'), t('feedback.crashHint'), ...e.changes.map(changeText)]);
+          updateHud();
           break;
         case 'arrived': {
           const plaque = plaques.get(e.stationId);
@@ -409,6 +432,14 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
     if (lastHeading) ctx.announce(`${t('play.heading')} ${lastHeading}`);
   }
 
+  function toggleHold(trainId: number): void {
+    if (paused) return;
+    const train = s.engine.trains.find((tr) => tr.id === trainId);
+    const cargo = cargoOf(train ?? null);
+    if (!train || !cargo || !holdTrain(s, trainId, !train.held)) return;
+    ctx.announce(t(train.held ? 'play.holding' : 'play.going', { n: cargo.number }));
+  }
+
   function leave(): void {
     if (paused) return;
     if (departNow(s)) updateConsole();
@@ -480,7 +511,7 @@ export function renderPlay(ctx: Ctx, screen: Extract<Screen, { name: 'play' }>):
   };
   document.addEventListener('visibilitychange', onVisibility);
 
-  if (s.started === 0) showFeedback('info', [t(s.calm ? 'feedback.readyCalm' : 'feedback.ready')]);
+  if (s.started === 0) showFeedback('info', crossing ? [t('feedback.ready'), t('feedback.readyCrossing')] : [t(s.calm ? 'feedback.readyCalm' : 'feedback.ready')]);
   updatePlaques();
   updateHud();
   raf = requestAnimationFrame(frame);
