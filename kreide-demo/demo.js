@@ -67,6 +67,7 @@ import { tonalPalette } from './vendor/hct.js';
       'tune.primary': 'Primär (Donau)', 'tune.secondary': 'Sekundär (Tafel)', 'tune.accent': 'Akzent (Marille)',
       'tune.radius': 'Eckenradius', 'tune.ear': 'Eselsohr-Größe',
       footer: 'Kreide 0.1 · Teil von Edu Playground · Schriften und Icons lokal eingebunden, keine externen Anfragen, nichts gespeichert.',
+      legal: 'Rechtliches', imprint: 'Impressum', privacy: 'Datenschutz',
       theme: 'Farbschema: {m}', 'theme.auto': 'System', 'theme.light': 'Hell', 'theme.dark': 'Dunkel',
     },
     en: {
@@ -125,6 +126,7 @@ import { tonalPalette } from './vendor/hct.js';
       'tune.primary': 'Primary (Donau)', 'tune.secondary': 'Secondary (Tafel)', 'tune.accent': 'Accent (Marille)',
       'tune.radius': 'Corner radius', 'tune.ear': 'Dog-ear size',
       footer: 'Kreide 0.1 · part of Edu Playground · fonts and icons self-hosted, no external requests, nothing stored.',
+      legal: 'Legal', imprint: 'Imprint', privacy: 'Privacy',
       theme: 'Color scheme: {m}', 'theme.auto': 'System', 'theme.light': 'Light', 'theme.dark': 'Dark',
     },
   };
@@ -440,6 +442,9 @@ import { tonalPalette } from './vendor/hct.js';
     $$('[data-i18n-label]').forEach((el) => el.setAttribute('aria-label', t(el.dataset.i18nLabel)));
     $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang));
     $('#home-link').href = `../?lang=${lang}`;
+    // Site pages built by the portal (same paths as SITE_PAGES in packages/game-sdk), one folder up.
+    $('#imprint-link').href = lang === 'en' ? '../en/imprint/' : '../impressum/';
+    $('#privacy-link').href = lang === 'en' ? '../en/privacy/' : '../datenschutz/';
     renderStatic(); renderCatalog(); renderTuner(); applyTheme();
     const [n, k] = TASKS[game.i]; drawPizza(n, k);
     $('#feedback').innerHTML = '';
